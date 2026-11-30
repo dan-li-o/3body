@@ -7,6 +7,12 @@ toc: false
 
 # Welcome {.unnumbered}
 
+::: {.column-margin .widget-name}
+**Make a world that can survive.** Add suns to Earth's sky, one at a time, and keep its civilization alive for four years.
+:::
+
+{{< widget three-suns alt="The Sun with a close partner sun and a third sun far out, Earth circling the pair: a world that survives under three suns." >}}
+
 > "Physics has never existed, and will never exist." — Yang Dong, *The Three-Body Problem*
 
 In Liu Cixin's novel, the laws of physics stop working. This book asks how far that is from our own world, and how to live with that.
@@ -18,12 +24,6 @@ Science is not as absolute as one might think, even though it is taught as absol
 - **Part I, When Laws Fail:** what laws rest on, and where they give way.
 - **Part II, Modeling the Unlawful:** from ancient sky charts to climate models, predicting a world that won't sit still.
 - **Part III, Living Beyond Law:** science, society, and strategies for uncertain times.
-
-::: {.column-margin .widget-name}
-**Tame the Trisolaran sky.** Three suns pull on one another. Almost every start ends in a tangle; a rare few repeat.
-:::
-
-{{< widget trisolaran-sky alt="Left: a third sun pushed into a calm pair of suns, and the tangle of paths that follows. Right: three suns chasing each other around a figure-eight, which repeats." >}}
 
 Throughout the book, you run the experiments yourself instead of being told how they turn out.
 
