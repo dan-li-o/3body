@@ -1,0 +1,14 @@
+/* Make a world that can survive: the sky is the page itself (no panel). */
+ul-three-suns .ul-stage canvas { cursor: crosshair; touch-action: manipulation; }   /* a tap adds a sun; the page still scrolls */
+.three-suns-readout { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: .5rem 0 0; }
+.three-suns-readout b { color: var(--ul-ink); font-weight: 600; }
+.three-suns-readout b.three-suns-warn { color: var(--ul-accent); }
+.three-suns-dyk { font-size: .85em; color: var(--ul-grey); margin: .6rem 0 0; min-height: 1.5em; }
+.three-suns-dyk b { color: var(--ul-ink); font-weight: 600; }
+.three-suns-card { margin: 1rem 0 0; }
+.three-suns-card[hidden] { display: none; }
+.three-suns-card img { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--ul-rule); }
+.three-suns-cardnote { font-family: var(--ul-sans); font-size: .85rem; color: var(--ul-grey); margin: .5rem 0 0; }
+/* The closing appears once, at the very end; it does not keep its room before then
+   (the house default would leave a four-line gap under the figure for the whole game). */
+ul-three-suns .ul-closing[hidden] { display: none; }

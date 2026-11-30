@@ -43,7 +43,7 @@ book:
   image: assets/social-card.png
   open-graph:
     image: assets/social-card.png
-    image-alt: "Three bodies tracing a tangle across the sky"
+    image-alt: "Unlawful Laws: can your civilization survive three suns? Two suns close together, a third far out, Earth circling the pair."
   twitter-card:
     card-style: summary_large_image
     image: assets/social-card.png
