@@ -31,4 +31,23 @@ Throughout the book, you run the experiments yourself instead of being told how 
 [Start reading →](intro.qmd){.btn .btn-primary}
 :::
 
+::: {.reader-links}
+## New chapters by email {.unnumbered .unlisted}
+
+The book is written in the open, one chapter at a time. When a chapter is finished and polished, I'll send it to you, about once every three months.
+
+[Email me to join the list](mailto:danlibp0913@gmail.com?subject=Send%20me%20new%20chapters%20of%20Unlawful%20Laws&body=Please%20add%20me%20to%20the%20list%20for%20new%20chapters.){.btn .btn-primary}
+
+[Or write to danlibp0913 [at] gmail [dot] com with the subject "New chapters." To leave the list, just reply "unsubscribe."]{.fine}
+
+## Write to me {.unnumbered .unlisted}
+
+For collaboration, or just to talk about the book, feel free to email me or add me on WeChat.
+
+Email: danlibp0913 [at] gmail [dot] com\
+WeChat: Sibyl_Gray
+
+Book updates, reading notes, and talks or events I'll be at go on Bluesky: [\@dan-li-o.bsky.social](https://bsky.app/profile/dan-li-o.bsky.social).
+:::
+
 *Free to read and share ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)). A work in progress.*
