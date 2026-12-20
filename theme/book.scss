@@ -176,3 +176,13 @@ $ul-grid-narrow: [screen-start] minmax(1.25rem, 1fr) [screen-start-inset page-st
 @media (max-width: 991.98px) {
   body .page-columns, body #quarto-content.page-columns { grid-template-columns: $ul-grid-narrow !important; }
 }
+
+// Reader links: email signup and contact on the Welcome page, one line at a chapter's end (Dan, 2026-12-20).
+// No signup service: the button opens a prefilled email to Dan.
+.reader-links { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(127,127,127,.3); }
+.reader-links h2 { margin-top: 0; }
+.reader-links h2 + p, .reader-links p + h2 { margin-top: 0; }
+.reader-links h2:not(:first-child) { margin-top: 2.25rem; }
+.reader-links p { text-indent: 0 !important; text-align: left !important; margin-bottom: .9rem; }
+.reader-links .fine { font-family: $font-family-sans-serif; font-size: .82em; opacity: .75; }
+.reader-links.chapter-end { margin-top: 2.5rem; }
