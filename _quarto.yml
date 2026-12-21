@@ -18,6 +18,7 @@ book:
   chapters:
     - index.qmd
     - intro.qmd
+    - acknowledgments.qmd
 
     - part: "Part I - When Laws Fail"
       chapters: 
