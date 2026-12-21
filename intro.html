@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,7 +56,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./chapters/part1/ch1_physics-never-existed.html" rel="next">
+<link href="./acknowledgments.html" rel="next">
 <link href="./index.html" rel="prev">
 <link href="./assets/icons/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -335,6 +354,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
@@ -458,16 +483,159 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>I first read <em>The Three-Body Problem</em> in 2011, in college, in Chinese, before it was translated. I read it in two days and forgot about everything else. Then another two days for the sequel. It was magic.</p>
-<p>I didn’t find it too dry, partly because I was an engineering student. I started philosophy of science as a STEM student who could not find answers about science within science, and found them instead in philosophy. After my engineering degree, I went straight into philosophy, and finally found my way to the U.S., to a dual PhD in philosophy of science and informatics.</p>
-<p>It is still magic, over a decade later. I have re-read the novel every few years, and each time I see more of the philosophy behind it. My engineering education let me see how the world of <em>Three-Body</em> is plausible. My philosophy education let me see how that plausible world is nonetheless a version of reality. And informatics gives me the knowledge and tools, now enhanced by AI, to visualize the links between the fictional world and the actual one.</p>
-<p>When I took a career break for childcare, I thought this project could not keep going. Now it seems possible. I work on my phone; AI files my notes and builds the widgets. How fortunate it is to be born in a time like this: a stay-at-home mom can continue her intellectual project amid diaper changes, toddler screaming, and baby naps.</p>
-<p>There is a small irony, though. While I enjoy all the progress and convenience technology brings me, this book is, nonetheless, a caution against taking science as absolute truth.</p>
-<p>When Wang Miao first plays the <em>Three Body</em> game, he senses that its designers did the opposite of other game designers: instead of showing as much as possible, they compressed the information to hide a larger reality. Liu’s novel works the same way. Under the aliens and spaceships, it quietly asks about knowledge and civilization. It is almost a stress test for science. And the central argument of this book is, in fact, one about our reality: although our physical laws have not broken the way they do in the novel, our science faces similar challenges — fallibility, the inaccessibility of truth, the limits of computing and modeling, and fragility. None of this makes science less worth trusting. It asks us to trust it with our eyes open.</p>
-<p>I’m grateful. Thanks to my advisor, Lisa Lloyd, for really bringing me into the world of philosophy of science; to my husband, Ryan, for supporting me whenever and however I need it; to Millie, for going to school every weekday; to Lulu, for still taking naps every day; and to Claude, for turning my doodling into real work.</p>
-<p>I’d like to share what I see, the way I see it.</p>
+<p>On March 11, 2011, a magnitude-9 earthquake, the most powerful ever recorded in Japan, tore open the seabed off the country’s northeast coast. Less than an hour later, the sea came ashore. At the Fukushima Daiichi nuclear plant, the water rose nearly fifteen meters, as tall as a five-story building and more than twice the height the plant had been built to withstand. Farther north, it climbed almost forty meters up the hills. Seawater flooded the plant’s backup generators, the cooling stopped, and within three days three reactor cores had melted.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For decades, the plant’s operators and the government’s experts had told the public that Japan’s nuclear plants were safe; people even had a name for that confidence, the “safety myth.”<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Within a year, one in four Japanese who had trusted scientists no longer did.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Across the sea in China, where I was then an engineering student, the news was everywhere, and people panicked. Crowds emptied supermarket shelves of iodized salt, believing it would protect them from radiation.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> My alma mater, the University of Science and Technology of China, sent its physicists onto radio and television to calm the panic. It did not help.</p>
+<p>Around that time, I also read Liu Cixin’s <em>The Three-Body Problem</em> for the first time, in Chinese, years before it appeared in English. In the novel, it is the physicists who panic. Their experiments stop making sense, and one by one they take their own lives. I did not connect the novel to the salt shelves then. It took a second story, and many years of training in the history and philosophy of science, for me to see what they have in common.</p>
+<p>The second story came years later, in Beijing, where I had left engineering for philosophy and was a graduate student at Peking University. Chinese news at the time carried reports of new mothers collapsing from heatstroke during <em>zuo yuezi</em> (坐月子), the month of rest that Chinese mothers keep after giving birth. Their families had kept them bundled up, windows shut, through the summer heat. The reports were passed around as proof that traditional Chinese medicine was not just wrong but dangerous.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>One evening I went to a science communication talk by a speaker from Guokr (果壳网), a popular Chinese science website. He wore glasses and a plaid shirt, like the geeks on my old campus in Hefei, a sight I knew well. When the floor opened for questions, someone asked about <em>zuo yuezi</em>. He answered with calm confidence and no hedging. It is an outdated practice from traditional Chinese medicine, he said. Western medicine, now the standard, does not follow it. Western women even drink ice water right after giving birth.</p>
+<p>Let’s put the two stories side by side. In the first, people would not trust the scientists. In the second, a man spoke in the name of science and expected to be trusted. They look like opposites. But I think they are one story, and it is worth slowing down to see why.</p>
+<p>Start with the salt. The physicists could not calm anyone, for reasons that are probably obvious: scientists had just been wrong about the plant. Why trust these other scientists? And once physicists are on the air, they are asked about everything: radiation, but also ocean currents, seafood, drinking water. They are caught in a bind. “I don’t know” sounds like ignorance; an answer beyond their field may be only a guess. Either way, trust suffers. Yet the panic was not simply a rejection of science. Iodine tablets really do protect the thyroid from radioactive iodine. It’s just that iodized salt carries far too little iodine to help, and anyone who ate enough of it would be harmed by the salt first.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> The crowds were trusting a scrap of science, blindly.</p>
+<p>It was not until I came to the United States, for a doctorate in philosophy of science and informatics at Indiana University, that I saw the same pattern everywhere. In America, concerned parents who reject vaccines quote the website of the Centers for Disease Control and Prevention, the government’s own health agency, which says that a link between vaccines and autism has “not been ruled out.”<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> German protesters marched against COVID restrictions and social distancing mandates in the name of “true science.”<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Climate skeptics have said for decades that “the science isn’t settled.”<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Back in China, many older people held back from COVID vaccines, afraid a shot would make their chronic illnesses worse.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p>Most of these people do not reject science outright. They quote it against itself, seizing on the moments when it admits it does not know, disagrees with itself, or turns out to be wrong. That move works only if science was supposed to be the final word, knowledge that cannot fail. That pedestal is dangerous, for science as much as for anyone: once science is supposed to be infallible, every admission of uncertainty looks like proof that it was never to be believed. More science education does not fix this on its own; the most scientifically literate are often the most polarized. And when science admits uncertainty, it persuades least the people who expected it to deliver absolute truth.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p>Now the science communication talk in Beijing. The pedestal can be stood on, too. The speaker never defined the practice of <em>zuo yuezi</em>, and he was not comparing like with like. Western medicine also cares for new mothers after birth; what differs is the advice. Keeping warm and avoiding cold water made sense where the practice came from: clean water was scarce, so boiled water was safer, and homes had no double-pane windows or heating, so winters were bitterly cold. Nor was the speaker a health professional. He spoke with authority anyway, borrowed from a ranking that Chinese internet users call the chain of disdain (鄙视链): Western medicine looks down on Chinese medicine, modern science looks down on tradition, and the expert looks down on the grandmother. From the side of science, he dismissed in one sentence a practice that generations had built from experience.</p>
+<p>And the heatstroke reports? They were not about Chinese medicine at all. Doctors, Chinese and Western alike, warn against bundling up a new mother in the summer heat.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> The pressure came from older relatives who believed blindly in “keeping warm.” One story, blind belief on both sides. The Chinese word for superstition, 迷信, says it exactly: to believe while lost (迷而信之). By that measure, 迷信科学也是迷信: believing in science that way is superstition too.</p>
+<p>The chain of disdain is not only a Chinese habit. In North America and Australia, Indigenous peoples managed land with deliberate, low-intensity fires for thousands of years. Modern fire policy dismissed the practice and put out every fire it could. I felt the cost before I understood it. We moved to New York in 2022, and the next June, smoke from wildfires burning across Canada turned the sky over the city orange.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> I was cooped up at home with an infant, nauseous and hopeless, sure it was doomsday: a sky gone wrong, like the one Wang Miao sees in the novel when the universe itself begins to flicker. Only later did I learn that in many forests a century of putting out every fire, together with a warming climate, has helped make today’s fires bigger, and that fire agencies now study cultural burning and work with Indigenous fire practitioners.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> After decades of ever bigger wildfires, the grandmothers’ wisdom is finally at work.</p>
+<p>Blind belief in science and blind belief against it are the same mistake. Experts are caught in it too, worshipped one day and mocked the next. A public that will not accept “I don’t know” asks professors to speak with authority, in the name of science, on matters they may or may not be qualified to comment on, as the physicists sent to calm the salt panic were asked to; then Chinese netizens turn 教授 (jiàoshòu), “professor,” into 叫兽 (jiàoshòu), “howling beast.”<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> What we need is a healthy skepticism, including a healthy skepticism toward our own skepticism.</p>
+<p>This is why I keep returning to <em>The Three-Body Problem</em>. Liu intentionally saves little ink for his aliens and spaceships, I believe, exactly because the novel is, in fact, one that asks about our own knowledge and civilization; it is a stress test for science in human society. He also hides things on purpose: Wang Miao comes to feel that the virtual-reality game he keeps logging into is only pretending to be a game, while it hides some deep reality.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> Its premise is also extreme: the laws of physics stop working, and experiments that should repeat give different results every time. One of the physicists who take their own lives, Yang Dong, leaves a note: “Physics has never existed, and will never exist.”<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> She had held the laws as absolute, so when they failed, nothing was left.</p>
+<p>Late in the novel we learn that the failures were engineered. An alien civilization preparing to invade Earth is scrambling our physicists’ experiments to stop our science before its fleet arrives. Early on, the detective Shi Qiang, one of the novel’s protagonists, had already guessed the strategy: the most effective way is to scramble your minds; kill a scientist and another takes his place, but once their minds are all in disarray, science is finished.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> The salt shelves and the lecture room show how easily minds are scrambled, no aliens required.</p>
+<p>So this book asks a question that I suspect many readers share: what kind of trust in science can survive science’s own uncertainty? And how can a society live with a science that errs? These are not idle questions. A society that will not trust its science cannot face a pandemic or a warming planet; a society that trusts it blindly cannot notice when it errs, and will be led and misled. The rest of this preface explains the title and maps where the book goes.</p>
+<p>Let’s start with the title. A law of nature is supposed to hold everywhere and always; that is what makes it a law. “Unlawful” means not following the law. The novel takes the extreme case: its laws fail repeatedly and yet, somehow, unpredictably. Our world is less dramatic, but it shares the same basic feature. Our laws are bets made from limited experience, products of how we chose to describe the world, not Truth with a capital T. The laws give us real knowledge and real power, but some of them will encounter exceptions. If that sounds unsettling, it should. Why should laws with exceptions be good enough, and what kind of progress can we hope for without certainty? Those are the questions the rest of the book works through, and the answer I hope you reach is that we can still work and make progress within that uncertainty. Hence <em>Unlawful Laws</em>.</p>
+<p>The book follows the novel scene by scene and pairs each scene with real episodes from the history of science, from ancient astronomers to today’s climate scientists. You do not have to take my word for any of it. Every chapter comes with interactive widgets that let you run the experiments yourself and watch how they turn out.</p>
+<p>My book starts with physics, for a reason: physics is what the novel’s aliens choose to attack. The novel shares an assumption with many science lovers, that physics is the queen of the sciences, the foundation on which the rest are built, and that one day a single theory will explain everything. Break physics, and the whole edifice falls. That confidence belongs to an era. In 1945 the world watched, with no small irony, as the most destructive weapon ever built helped bring a war to its end. That same year, Vannevar Bush’s report to the American president called science “the endless frontier.”<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> My alma mater was founded in 1958 to train the scientists that a young People’s Republic needed for its bombs and satellites. That same year the United States, stung by Sputnik, created NASA and poured money into science education; the Soviet Union was building a city of scientists in Siberia, and India its Institutes of Technology. China tested its first atomic bomb in 1964; Americans walked on the moon in 1969.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> Sending physicists to answer every question about a nuclear accident, from ocean currents to drinking water and food chains, was that confidence at work. This book presents a little pushback.</p>
+<p>Part I, <em>When Laws Fail</em>, starts where that confidence is strongest. Even physics has cracked in the last century. In 1930, Wolfgang Pauli saved the law that energy is never created or destroyed by proposing a particle nobody could detect. In 1956, Chien-Shiung Wu showed that parity, a fundamental symmetry that physicists had trusted for decades (the idea that nature plays by the same rules in a mirror), really is broken.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Neither crisis ended physics, because the physicists who lived through them treated laws as bets that could be lost. Chapter 1 tells those stories, beginning with Yang Dong’s note. Chapter 2 asks whether the bet can be checked at all. The novel imagines that a being far above us could set our laws at will; the French polymath Henri Poincaré imagined a world where every ruler shrinks toward the edge and no one inside can tell.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> Both suggest that some of what we take as facts about space and time are choices we made, which no experiment from the inside can check. Chapter 3, which grows out of my doctoral research, moves from people learning from experience to machines learning from data: many models fit the same data equally well, yet disagree about the future.</p>
+<p>Part II, <em>Modeling the Unlawful</em>, turns from laws to models. In the novel’s virtual-reality game, a world swings between stable and chaotic eras under three suns. King Wen offers the <em>I Ching</em> to forecast them; Mozi and Copernicus try later but to no avail; every model fails. In Chapter 4, I follow the real history of astronomy, East and West, and set these models of the sky side by side as rivals, not as rungs on a ladder that ends in modern science. Every model of the heavens, Newton’s included, is a “false heaven,” judged by how well it serves its purpose. Netflix’s adaptation gives the <em>I Ching</em> scene to a modern physicist, who tells the emperor, “This is prophecy, not prediction,” and “It’s beautiful, but it’s not scientific”: the chain of disdain again.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> Chapter 5 explains why three suns cannot be tamed, with Poincaré, chaos, and a pocket calculator that loses its way. Chapter 6 draws on my work with climate scientists. It follows weather and climate models as they try to breach the wall that chaos erects, about two weeks for a forecast, and shows how climate science, unable to predict next month’s weather, can still say how much warmer the planet will get as carbon dioxide rises.</p>
+<p>Part III, <em>Living Beyond Law</em>, turns to society. In the game, civilizations rise, are wiped out, and start again, each time getting a little further. So does science. Chapter 7 argues that being wrong is not the danger; being wrong without moving forward is. A science on a pedestal is fragile, like a ball balanced on a hilltop: one push, and it falls. A science that expects to err grows stronger from its mistakes. Chapter 8 begins where the novel begins, with the physicist Ye Zhetai beaten to death during the Chinese Cultural Revolution for teaching relativity, and sets science attacked by power beside science used as power. Looked at closely, science is not that special: knowledge is knowledge, and science is one way of knowing among others, set apart by its willingness to revise (at least, ideally). Chapter 9 ends with the detective Shi Qiang, who trusts evidence, stays skeptical, and keeps working: the cautious confidence I hope this book leaves you with.</p>
+<p>I read the novel with three kinds of training. Engineering showed me that its world is plausible. Philosophy showed me that this plausible world is nevertheless a reflection of our own. Informatics, now with AI’s help, gives me the tools to make the links between the two visible. This book shows what I see, the way I see it. Any view is someone’s view. That does not make it less worth hearing.</p>
+<p>There is a small irony here. I write this book on my phone, between naps and diaper changes, and AI files my notes and builds the widgets. I enjoy every convenience technology gives me. Yet this book is a caution against taking science as absolute truth.</p>
+<p>None of this makes science less worth trusting. It asks us to trust it with our eyes open.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ap2011salt" class="csl-entry" role="listitem">
+Associated Press. 2011. <em>Radiation Fears Lead to Run on Table Salt in Stores</em>. <a href="https://www.washingtontimes.com/news/2011/mar/17/radiation-fears-lead-to-run-on-table-salt-in-store/">https://www.washingtontimes.com/news/2011/mar/17/radiation-fears-lead-to-run-on-table-salt-in-store/</a>.
+</div>
+<div id="ref-netflix2024redcoast" class="csl-entry" role="listitem">
+Benioff, David, D. B. Weiss, and Alexander Woo. 2024. <em>Red Coast</em>. <em>3 Body Problem</em>, season 1, episode 2, Netflix.
+</div>
+<div id="ref-vanderbles2020effects" class="csl-entry" role="listitem">
+Bles, Anne Marthe van der, Sander van der Linden, Alexandra L. J. Freeman, and David J. Spiegelhalter. 2020. <span>“The Effects of Communicating Uncertainty on Public Trust in Facts and Numbers.”</span> <em>Proceedings of the National Academy of Sciences</em> 117 (14): 7672–83. <a href="https://doi.org/10.1073/pnas.1913678117">https://doi.org/10.1073/pnas.1913678117</a>.
+</div>
+<div id="ref-brown1978idea" class="csl-entry" role="listitem">
+Brown, Laurie M. 1978. <span>“The Idea of the Neutrino.”</span> <em>Physics Today</em> 31 (9): 23.
+</div>
+<div id="ref-bush1945endless" class="csl-entry" role="listitem">
+Bush, Vannevar. 1945. <em>Science, the Endless Frontier: A Report to the President</em>. United States Government Printing Office. <a href="https://nsf-gov-resources.nsf.gov/2023-04/EndlessFrontier75th_w.pdf">https://nsf-gov-resources.nsf.gov/2023-04/EndlessFrontier75th_w.pdf</a>.
+</div>
+<div id="ref-cbs2023nycsmoke" class="csl-entry" role="listitem">
+CBS News. 2023. <em>See It in Photos: Smoke from <span>Canadian</span> Wildfires Engulfs <span>NYC</span> in Hazy Blanket</em>. <a href="https://www.cbsnews.com/news/pictures-new-york-city-nyc-smoke-canada-wildfire-haze/">https://www.cbsnews.com/news/pictures-new-york-city-nyc-smoke-canada-wildfire-haze/</a>.
+</div>
+<div id="ref-cbs2023suppression" class="csl-entry" role="listitem">
+CBS News. n.d. <em>A Century of Fire Suppression Is Worsening Wildfires and Hurting Forests</em>. <a href="https://www.cbsnews.com/news/fires-destroy-forests">https://www.cbsnews.com/news/fires-destroy-forests</a>.
+</div>
+<div id="ref-cdc2025autism" class="csl-entry" role="listitem">
+Centers for Disease Control and Prevention. 2025. <em>Autism and Vaccines</em>. <a href="https://www.cdc.gov/vaccine-safety/about/autism.html">https://www.cdc.gov/vaccine-safety/about/autism.html</a>.
+</div>
+<div id="ref-chinadaily2011salt" class="csl-entry" role="listitem">
+China Daily. 2011. <em>[Report on Panic Buying of Iodized Salt]</em>. <a href="https://global.chinadaily.com.cn/business/2011-03/18/content_12191710_4.htm">https://global.chinadaily.com.cn/business/2011-03/18/content_12191710_4.htm</a>.
+</div>
+<div id="ref-cnn2015confinement" class="csl-entry" role="listitem">
+CNN. 2015. <em>No Showers or Going Outdoors: Why the <span>Chinese</span> Put Mothers into <span>“Confinement”</span></em>. <a href="https://www.cnn.com/2015/08/11/china/chinese-postpartum-confinement/index.html">https://www.cnn.com/2015/08/11/china/chinese-postpartum-confinement/index.html</a>.
+</div>
+<div id="ref-deverell2023bigburn" class="csl-entry" role="listitem">
+Deverell, William, and Elizabeth A. Logan. n.d. <em>Big Fires Demand a Big Response: How 1910’s <span>Big Burn</span> Can Help Us Think Smarter about Fighting Wildfires and Living with Fire</em>. <a href="https://dornsife.usc.edu/news/stories/big-fires-big-response/">https://dornsife.usc.edu/news/stories/big-fires-big-response/</a>.
+</div>
+<div id="ref-foxweather2023nyc" class="csl-entry" role="listitem">
+FOX Weather. 2023. <em>See Eerie Orange Skies over <span>New York City</span> as <span>Canadian</span> Wildfire Smoke Blankets Northeast</em>. <a href="https://www.foxweather.com/weather-news/photos-wildfire-smoke-new-york-city-northeast">https://www.foxweather.com/weather-news/photos-wildfire-smoke-new-york-city-northeast</a>.
+</div>
+<div id="ref-fraserbaxter2023quebec" class="csl-entry" role="listitem">
+Fraser-Baxter, Sam Ezra. 2023. <em>Scientists Uncover the Role of Climate Change in Devastating <span>East Canada</span> Fires</em>. <a href="https://www.imperial.ac.uk/news/247154/scientists-uncover-role-climate-change-devastating/">https://www.imperial.ac.uk/news/247154/scientists-uncover-role-climate-change-devastating/</a>.
+</div>
+<div id="ref-icanps2012final" class="csl-entry" role="listitem">
+Investigation Committee on the Accident at the Fukushima Nuclear Power Stations of Tokyo Electric Power Company. 2012. <em>Final Report</em>. Cabinet Secretariat, Government of Japan. <a href="https://www.cas.go.jp/jp/seisaku/icanps/eng/final-report.html">https://www.cas.go.jp/jp/seisaku/icanps/eng/final-report.html</a>.
+</div>
+<div id="ref-kahan2012polarizing" class="csl-entry" role="listitem">
+Kahan, Dan M., Ellen Peters, Maggie Wittlin, et al. 2012. <span>“The Polarizing Impact of Science Literacy and Numeracy on Perceived Climate Change Risks.”</span> <em>Nature Climate Change</em> 2: 732–35. <a href="https://doi.org/10.1038/nclimate1547">https://doi.org/10.1038/nclimate1547</a>.
+</div>
+<div id="ref-hko2022antidote" class="csl-entry" role="listitem">
+Leung, Ho-ming, and Shuk-ming Lee. 2022. <em>Is There an Antidote to Radiation!?</em> <a href="https://www.hko.gov.hk/en/education/radiation/radiation-protection/00677-Is-there-an-antidote-to-radiation.html">https://www.hko.gov.hk/en/education/radiation/radiation-protection/00677-Is-there-an-antidote-to-radiation.html</a>.
+</div>
+<div id="ref-liu2016three" class="csl-entry" role="listitem">
+Liu, Cixin. (2008) 2016. <em>The Three-Body Problem</em>. Translated by Ken Liu. Tor Books.
+</div>
+<div id="ref-mext2012whitepaper" class="csl-entry" role="listitem">
+Ministry of Education, Culture, Sports, Science and Technology. 2012. <em>White Paper on Science and Technology 2012: Toward a Robust and Resilient Society, Lessons from the <span>Great East Japan Earthquake</span></em>. MEXT. <a href="https://www.mext.go.jp/component/english/__icsFiles/afieldfile/2013/01/15/1329765_05.pdf">https://www.mext.go.jp/component/english/__icsFiles/afieldfile/2013/01/15/1329765_05.pdf</a>.
+</div>
+<div id="ref-ncei2011tohoku" class="csl-entry" role="listitem">
+NOAA National Centers for Environmental Information. n.d. <em>On This Day: 2011 <span>Tohoku</span> Earthquake and Tsunami</em>. <a href="https://www.ncei.noaa.gov/news/day-2011-japan-earthquake-and-tsunami">https://www.ncei.noaa.gov/news/day-2011-japan-earthquake-and-tsunami</a>.
+</div>
+<div id="ref-oreskes2010merchants" class="csl-entry" role="listitem">
+Oreskes, Naomi, and Erik M. Conway. 2010. <em>Merchants of Doubt: How a Handful of Scientists Obscured the Truth on Issues from Tobacco Smoke to Global Warming</em>. Bloomsbury Press.
+</div>
+<div id="ref-poincare1902science" class="csl-entry" role="listitem">
+Poincaré, Henri. 1902. <em>La Science Et l’hypothèse</em>. Flammarion.
+</div>
+<div id="ref-rabinovich2012unquestioned" class="csl-entry" role="listitem">
+Rabinovich, Anna, and Thomas A. Morton. 2012. <span>“Unquestioned Answers or Unanswered Questions: Beliefs about Science Guide Responses to Uncertainty in Climate Change Risk Communication.”</span> <em>Risk Analysis</em> 32 (6): 992–1002. <a href="https://ideas.repec.org/a/wly/riskan/v32y2012i6p992-1002.html">https://ideas.repec.org/a/wly/riskan/v32y2012i6p992-1002.html</a>.
+</div>
+<div id="ref-naiic2012report" class="csl-entry" role="listitem">
+The National Diet of Japan Fukushima Nuclear Accident Independent Investigation Commission. 2012. <em>The Official Report of the <span>Fukushima</span> Nuclear Accident Independent Investigation Commission: Executive Summary</em>. The National Diet of Japan. <a href="https://www.preventionweb.net/publication/official-report-fukushima-nuclear-accident-independent-investigation-commission">https://www.preventionweb.net/publication/official-report-fukushima-nuclear-accident-independent-investigation-commission</a>.
+</div>
+<div id="ref-tepco2011tsunami" class="csl-entry" role="listitem">
+Tokyo Electric Power Company. 2011. <em>Results of the Investigation Regarding Tsunami Arrived in <span>Fukushima Daiichi</span> Nuclear Power Station and <span>Fukushima Daini</span> Nuclear Power Station</em>. <a href="https://www4.tepco.co.jp/en/press/corp-com/release/11040910-e.html">https://www4.tepco.co.jp/en/press/corp-com/release/11040910-e.html</a>.
+</div>
+<div id="ref-wang2023determinants" class="csl-entry" role="listitem">
+Wang, Gewei, Yao Yao, Yafeng Wang, et al. 2023. <span>“Determinants of <span>COVID</span>-19 Vaccination Status and Hesitancy Among Older Adults in <span>China</span>.”</span> <em>Nature Medicine</em> 29 (3): 623–31. <a href="https://doi.org/10.1038/s41591-023-02241-7">https://doi.org/10.1038/s41591-023-02241-7</a>.
+</div>
+<div id="ref-wei2023covid" class="csl-entry" role="listitem">
+<span class="nocase">Wei, Lu, Wu Zeng, Yangyang Huang, Guoxin Ye, Ying Chen, et al.</span> 2023. <span>“<span>COVID</span>-19 Vaccination Coverage and Its Cognitive Determinants Among Older Adults in <span>Shanghai</span>, <span>China</span>, During the <span>COVID</span>-19 Epidemic.”</span> <em>Frontiers in Public Health</em> 11: 1163616. <a href="https://doi.org/10.3389/fpubh.2023.1163616">https://doi.org/10.3389/fpubh.2023.1163616</a>.
+</div>
+<div id="ref-wu1957experimental" class="csl-entry" role="listitem">
+Wu, C. S., E. Ambler, R. W. Hayward, D. D. Hoppes, and R. P. Hudson. 1957. <span>“Experimental Test of Parity Conservation in Beta Decay.”</span> <em>Physical Review</em> 105 (4): 1413–15. <a href="https://doi.org/10.1103/PhysRev.105.1413">https://doi.org/10.1103/PhysRev.105.1413</a>.
+</div>
+<div id="ref-zinnatullin2026evidence" class="csl-entry" role="listitem">
+Zinnatullin, Aidar, Lukas Fock, and Berend Barkela. 2026. <span>“Evidence in the Service of Dissent: Strategic Communication of Science by <span>German</span> Corona-Protest Movements.”</span> <em>Journal of Science Communication</em> 25 (1): A04. <a href="https://doi.org/10.22323/225220251221034603">https://doi.org/10.22323/225220251221034603</a>.
+</div>
+<div id="ref-chinanews2017yuezi" class="csl-entry" role="listitem">
+中国新闻网. 2017. <em>[遇上三伏天坐月子：省妇幼保健院谈传统做法的弊端]</em>. <a href="https://www.chinanews.com/jk/2017/07-19/8281921.shtml">https://www.chinanews.com/jk/2017/07-19/8281921.shtml</a>.
+</div>
+<div id="ref-xinhua2026ustc" class="csl-entry" role="listitem">
+新华网. 2026. <em>向新之翼｜还得是，中国科学技术大学！</em>. <a href="https://www.news.cn/tech/20260906/6ab049fc72de40e5801d5f25123bc192/c.html">https://www.news.cn/tech/20260906/6ab049fc72de40e5801d5f25123bc192/c.html</a>.
+</div>
+<div id="ref-gao2017zibo" class="csl-entry" role="listitem">
+高倩. 2017. <em>山东淄博一产妇坐月子中暑身亡：家人不让开风扇空调还盖被子</em>. <a href="https://www.thepaper.cn/newsDetail_forward_1734169">https://www.thepaper.cn/newsDetail_forward_1734169</a>.
+</div>
+<div id="ref-huang2026yuezi" class="csl-entry" role="listitem">
+黄倩. 2026. <em>初夏坐月子别再<span>“捂”</span>了！</em>. <a href="https://news.qq.com/rain/a/20260526A08DHM00">https://news.qq.com/rain/a/20260526A08DHM00</a>.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><span class="citation" data-cites="tepco2011tsunami">Tokyo Electric Power Company (<a href="data/references.html#ref-tepco2011tsunami" role="doc-biblioref">2011</a>)</span>; <span class="citation" data-cites="ncei2011tohoku">NOAA National Centers for Environmental Information (<a href="data/references.html#ref-ncei2011tohoku" role="doc-biblioref">n.d.</a>)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><span class="citation" data-cites="naiic2012report">The National Diet of Japan Fukushima Nuclear Accident Independent Investigation Commission (<a href="data/references.html#ref-naiic2012report" role="doc-biblioref">2012</a>)</span>; <span class="citation" data-cites="icanps2012final">Investigation Committee on the Accident at the Fukushima Nuclear Power Stations of Tokyo Electric Power Company (<a href="data/references.html#ref-icanps2012final" role="doc-biblioref">2012</a>)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><span class="citation" data-cites="mext2012whitepaper">Ministry of Education, Culture, Sports, Science and Technology (<a href="data/references.html#ref-mext2012whitepaper" role="doc-biblioref">2012</a>)</span>. In an online survey in October–November 2011, 64.2 percent of respondents trusted scientists to some degree, down from 84.5 percent a year earlier: about a quarter of those who had trusted them.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><span class="citation" data-cites="ap2011salt">Associated Press (<a href="data/references.html#ref-ap2011salt" role="doc-biblioref">2011</a>)</span>. That my university sent its physicists onto radio and television is my own memory.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>For example, <span class="citation" data-cites="gao2017zibo">高倩 (<a href="data/references.html#ref-gao2017zibo" role="doc-biblioref">2017</a>)</span>; <span class="citation" data-cites="cnn2015confinement">CNN (<a href="data/references.html#ref-cnn2015confinement" role="doc-biblioref">2015</a>)</span>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><span class="citation" data-cites="chinadaily2011salt">China Daily (<a href="data/references.html#ref-chinadaily2011salt" role="doc-biblioref">2011</a>)</span>; <span class="citation" data-cites="hko2022antidote">Leung and Lee (<a href="data/references.html#ref-hko2022antidote" role="doc-biblioref">2022</a>)</span>.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><span class="citation" data-cites="cdc2025autism">Centers for Disease Control and Prevention (<a href="data/references.html#ref-cdc2025autism" role="doc-biblioref">2025</a>)</span>. The update reversed the agency’s long-standing position.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><span class="citation" data-cites="zinnatullin2026evidence">Zinnatullin et al. (<a href="data/references.html#ref-zinnatullin2026evidence" role="doc-biblioref">2026</a>)</span>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><span class="citation" data-cites="oreskes2010merchants">Oreskes and Conway (<a href="data/references.html#ref-oreskes2010merchants" role="doc-biblioref">2010</a>)</span>.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><span class="citation" data-cites="wang2023determinants">Wang et al. (<a href="data/references.html#ref-wang2023determinants" role="doc-biblioref">2023</a>)</span>; <span class="citation" data-cites="wei2023covid"><span class="nocase">Wei et al.</span> (<a href="data/references.html#ref-wei2023covid" role="doc-biblioref">2023</a>)</span>.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>On science literacy and polarization, <span class="citation" data-cites="kahan2012polarizing">Kahan et al. (<a href="data/references.html#ref-kahan2012polarizing" role="doc-biblioref">2012</a>)</span>; on beliefs about science and responses to uncertainty, <span class="citation" data-cites="rabinovich2012unquestioned">Rabinovich and Morton (<a href="data/references.html#ref-rabinovich2012unquestioned" role="doc-biblioref">2012</a>)</span>; see also <span class="citation" data-cites="vanderbles2020effects">Bles et al. (<a href="data/references.html#ref-vanderbles2020effects" role="doc-biblioref">2020</a>)</span>.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>For example, <span class="citation" data-cites="chinanews2017yuezi">中国新闻网 (<a href="data/references.html#ref-chinanews2017yuezi" role="doc-biblioref">2017</a>)</span>; <span class="citation" data-cites="huang2026yuezi">黄倩 (<a href="data/references.html#ref-huang2026yuezi" role="doc-biblioref">2026</a>)</span>.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><span class="citation" data-cites="cbs2023nycsmoke">CBS News (<a href="data/references.html#ref-cbs2023nycsmoke" role="doc-biblioref">2023</a>)</span>; <span class="citation" data-cites="foxweather2023nyc">FOX Weather (<a href="data/references.html#ref-foxweather2023nyc" role="doc-biblioref">2023</a>)</span>.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>On a century of fire suppression in the United States, <span class="citation" data-cites="cbs2023suppression">CBS News (<a href="data/references.html#ref-cbs2023suppression" role="doc-biblioref">n.d.</a>)</span> and <span class="citation" data-cites="deverell2023bigburn">Deverell and Logan (<a href="data/references.html#ref-deverell2023bigburn" role="doc-biblioref">n.d.</a>)</span>; on the role of a warming climate in Canada’s 2023 fires, <span class="citation" data-cites="fraserbaxter2023quebec">Fraser-Baxter (<a href="data/references.html#ref-fraserbaxter2023quebec" role="doc-biblioref">2023</a>)</span>.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>A common pun on the Chinese internet: the two words sound the same.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><span class="citation" data-cites="liu2016three">Liu (<a href="data/references.html#ref-liu2016three" role="doc-biblioref">[2008] 2016, 149</a>)</span>.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><span class="citation" data-cites="liu2016three">Liu (<a href="data/references.html#ref-liu2016three" role="doc-biblioref">[2008] 2016, 61</a>)</span>.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><span class="citation" data-cites="liu2016three">Liu (<a href="data/references.html#ref-liu2016three" role="doc-biblioref">[2008] 2016, 137</a>)</span>; Shi Qiang first lays out the plan on p.&nbsp;135. Ken Liu renders the key line as “the most effective technique remains disrupting your thoughts.” My paraphrase follows the Chinese original: 「最有效的办法还是扰乱你们的思想，人死了还会有别人，但思想乱了，科学就完了。」<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><span class="citation" data-cites="bush1945endless">Bush (<a href="data/references.html#ref-bush1945endless" role="doc-biblioref">1945</a>)</span>.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>On my alma mater’s founding for the “two bombs, one satellite” program, <span class="citation" data-cites="xinhua2026ustc">新华网 (<a href="data/references.html#ref-xinhua2026ustc" role="doc-biblioref">2026</a>)</span>.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p><span class="citation" data-cites="brown1978idea">Brown (<a href="data/references.html#ref-brown1978idea" role="doc-biblioref">1978</a>)</span>; <span class="citation" data-cites="wu1957experimental">Wu et al. (<a href="data/references.html#ref-wu1957experimental" role="doc-biblioref">1957</a>)</span>. Wu’s experiment ran in late 1956; its results appeared in February 1957. Chapter 1 tells both stories.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><span class="citation" data-cites="poincare1902science">Poincaré (<a href="data/references.html#ref-poincare1902science" role="doc-biblioref">1902</a>, ch.&nbsp;4)</span>.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><span class="citation" data-cites="netflix2024redcoast">Benioff et al. (<a href="data/references.html#ref-netflix2024redcoast" role="doc-biblioref">2024</a>)</span>.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -1188,8 +1356,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapters/part1/ch1_physics-never-existed.html" class="pagination-link" aria-label="Physics has never existed">
-        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Physics has never existed</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./acknowledgments.html" class="pagination-link" aria-label="Acknowledgments">
+        <span class="nav-page-text">Acknowledgments</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
