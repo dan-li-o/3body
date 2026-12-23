@@ -11,6 +11,7 @@ resources:
   - "!widgets/core/tuner.js"
   - css/**
   - assets/**
+  - google58f45f5f357148a5.html   # Google Search Console ownership check; keep
 
 book:
   title: "Unlawful Laws"

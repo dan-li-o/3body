@@ -7,6 +7,7 @@ pagetitle: "The Three-Body Problem and the Philosophy of Science"   # Quarto add
 description: "A free, interactive book by philosopher Dan Li. It uses Liu Cixin's The Three-Body Problem to ask what science can know when its laws break, and how to live with that uncertainty."
 include-in-header:
   - file: theme/book-jsonld.html
+  - text: '<meta name="google-site-verification" content="UTRCYhQtEhL3hc3RRPw6Ut5vgN6_o6QtY09mm1ts7uQ" />'   # Google Search Console; keep
 ---
 
 # Welcome {.unnumbered}
