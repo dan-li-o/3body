@@ -21,7 +21,7 @@ class Flatland extends ULWidget {
     invite: 'Something is about to pass through Flatland. What is it?',
     label: 'Above, the line a Flatlander sees. Below, the ground: a walker, and a hidden patch. Arrow keys walk north, south, east and west.',
     intro: 'Nothing here yet. Slide time forward.', nothing: 'Nothing here now.',
-    here: 'Something is here. You can stop time and walk around it.',
+    here: 'Something is here. Stop time and walk around it. Boldest is nearest.',
     end: 'You can turn it. A Flatlander cannot: there is no up to look from.',
     see: 'what a Flatlander sees', walkHint: 'press to walk', turnHint: 'drag to turn', time: 'Time',
     round: '{i} of 3', right: 'right: <b>{n}</b>', next: 'Next →', again: 'Play again', yes: 'Yes, ', no: 'No, ',
