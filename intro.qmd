@@ -1,3 +1,7 @@
+---
+description: "From the iodized-salt panic after Fukushima to vaccine doubt: why treating science as infallible backfires, and why this book turns to The Three-Body Problem."
+---
+
 # Preface {.unnumbered}
 
 ::: {.callout-note appearance="minimal"}

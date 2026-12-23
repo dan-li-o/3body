@@ -1,3 +1,7 @@
+---
+description: "Thanks behind Unlawful Laws, a book on The Three-Body Problem and the philosophy of science written during a career break for childcare."
+---
+
 # Acknowledgments {.unnumbered}
 
 I first read *The Three-Body Problem* in college, in Chinese, before it was translated. I read it in two days and forgot about everything else. Then another two days for the sequel. It was magic.
