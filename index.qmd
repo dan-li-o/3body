@@ -11,17 +11,23 @@ include-in-header:
 
 # Welcome {.unnumbered}
 
+> "Physics has never existed, and will never exist." — Yang Dong, *The Three-Body Problem*
+
+In Liu Cixin's novel, the laws of physics stop working. This book asks how far that is from our own world, and how to live with that.
+
+::: {.content-visible when-format="html" unless-format="epub"}
+[Start reading →](intro.qmd){.btn .btn-primary}
+
+*The Preface and Chapter 1 are ready. New chapters come about every three months.*
+:::
+
 ::: {.column-margin .widget-name}
 **Make a world that can survive.** Add suns to Earth's sky, one at a time, and keep its civilization alive for four years.
 :::
 
 {{< widget three-suns alt="The Sun with a close partner sun and a third sun far out, Earth circling the pair: a world that survives under three suns." >}}
 
-> "Physics has never existed, and will never exist." — Yang Dong, *The Three-Body Problem*
-
-In Liu Cixin's novel, the laws of physics stop working. This book asks how far that is from our own world, and how to live with that.
-
-Science is not as absolute as one might think, even though it is taught as absolute facts in the curriculum. Behind the novel's alien invasion, we follow real scientists through history as they keep hitting walls: broken symmetries, the problem of induction, chaos, the untamable weather. Reaching a wall is real progress but also a lesson in humility: our natural laws, it turns out, are not as lawful as we thought. The book ends with suggestions to live with the uncertainty that remains: "cautious confidence."
+Science is often taught as settled fact. Behind the novel's alien invasion, we follow real scientists through history as they hit walls: broken symmetries, the problem of induction, chaos, untamable weather. Each wall is progress, and a lesson in humility: our natural laws are not as lawful as we thought. The book ends with a way to live with the uncertainty that remains: "cautious confidence."
 
 ## Inside {.unnumbered .unlisted}
 
@@ -34,6 +40,8 @@ Throughout the book, you run the experiments yourself instead of being told how 
 ::: {.content-visible when-format="html" unless-format="epub"}
 [Start reading →](intro.qmd){.btn .btn-primary}
 :::
+
+*Dan Li is a philosopher of science who works on computational methods in climate science.* [More about the author →](author.qmd)
 
 ::: {.reader-links}
 ## New chapters by email {.unnumbered .unlisted}
