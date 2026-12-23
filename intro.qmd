@@ -4,10 +4,6 @@ description: "From the iodized-salt panic after Fukushima to vaccine doubt: why 
 
 # Preface {.unnumbered}
 
-::: {.callout-note appearance="minimal"}
-This preface is a work in progress.
-:::
-
 On March 11, 2011, a magnitude-9 earthquake, the most powerful ever recorded in Japan, tore open the seabed off the country's northeast coast. Less than an hour later, the sea came ashore. At the Fukushima Daiichi nuclear plant, the water rose nearly fifteen meters, as tall as a five-story building and more than twice the height the plant had been built to withstand. Farther north, it climbed almost forty meters up the hills. Seawater flooded the plant's backup generators, the cooling stopped, and within three days three reactor cores had melted.^[@tepco2011tsunami; @ncei2011tohoku.] For decades, the plant's operators and the government's experts had told the public that Japan's nuclear plants were safe; people even had a name for that confidence, the "safety myth."^[@naiic2012report; @icanps2012final.] Within a year, one in four Japanese who had trusted scientists no longer did.^[@mext2012whitepaper. In an online survey in October–November 2011, 64.2 percent of respondents trusted scientists to some degree, down from 84.5 percent a year earlier: about a quarter of those who had trusted them.]
 
 Across the sea in China, where I was then an engineering student, the news was everywhere, and people panicked. Crowds emptied supermarket shelves of iodized salt, believing it would protect them from radiation.^[@ap2011salt. That my university sent its physicists onto radio and television is my own memory.] My alma mater, the University of Science and Technology of China, sent its physicists onto radio and television to calm the panic. It did not help.
