@@ -4,11 +4,11 @@ description: "Dan Li is a philosopher of science who works on AI, machine learni
 
 # About the Author {.unnumbered}
 
-Dan Li is a philosopher of science who works on artificial intelligence, machine learning and climate science. She trained first as an engineer at the University of Science and Technology of China, then studied the history of science at Peking University, and earned a dual PhD in philosophy of science and informatics at Indiana University Bloomington.
+Dan Li is a philosopher of science who works on artificial intelligence, machine learning and climate science. She trained first as an engineer at the University of Science and Technology of China, then studied the history of science at Peking University, and earned a dual PhD in philosophy of science and informatics at Indiana University Bloomington. She first read *The Three-Body Problem* in Chinese as an engineering student, years before it appeared in English.
 
 Her papers have appeared in *Minds and Machines*, *Climatic Change*, *Synthese* and *Geoscientific Model Development*. She has taught philosophy at Baruch College and Queens College, CUNY, including a 2026 course on *The Three-Body Problem*.
 
-She lives in New York and is writing *Unlawful Laws* in the open, one chapter at a time.
+She lives in New York with her husband and their two young children. She is writing *Unlawful Laws* in the open, one chapter at a time, much of it on her phone between naps and school runs.
 
 - **Homepage:** [dan-li-o.github.io](https://dan-li-o.github.io/)
 - **CV:** [dan-li-o.github.io/cv](https://dan-li-o.github.io/cv/)
