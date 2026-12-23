@@ -3,6 +3,10 @@ subtitle: "How to Live with Scientific Uncertainties"
 author: "Dan Li"
 title-block-banner: true
 toc: false
+pagetitle: "Unlawful Laws: The Three-Body Problem and the Philosophy of Science"
+description: "A free, interactive book by philosopher Dan Li. It uses Liu Cixin's The Three-Body Problem to ask what science can know when its laws break, and how to live with that uncertainty."
+include-in-header:
+  - file: theme/book-jsonld.html
 ---
 
 # Welcome {.unnumbered}
