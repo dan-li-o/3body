@@ -1,6 +1,7 @@
 // <ul-one-ship>  Ch2 "Diskoland", in the margin beside the note on coordinates.
 // One ship, two addresses: (x, y) on a street grid, (r, θ) from a lighthouse. Drag the ship in
-// either picture and both follow. DEMO: the attribute `overlaid` draws both on one picture instead.
+// either picture and both follow. The attribute `overlaid` draws both on one
+// picture instead (kept in reserve, not used).
 // Model: ./model.js (tests/widgets/one-ship.test.mjs).
 import { ULWidget, define, el, useStyles } from '../core/core.js';
 import { createStage } from '../core/stage.js';
