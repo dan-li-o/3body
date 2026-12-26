@@ -11,7 +11,7 @@ import { layout, drawScene } from './draw.js';
 const SECONDS = 1.15, HOLD = 0.35;   // seconds for one unit of time (lamp to wall, in the car); a breath at the end
 
 class WhoseNow extends ULWidget {
-  static status = ['intro', 'flying', 'still', 'done', 'moved'];
+  static status = ['intro', 'flying', 'still', 'done', 'moved', 'shorter'];
   static buttons = ['flash', 'again'];
   static strings = { en: {
     invite: 'A lamp flashes in a moving train. Which end does its light reach first?',
@@ -21,6 +21,7 @@ class WhoseNow extends ULWidget {
     still: 'Standing still, you agree: both ends at the same moment. Now let it move.',
     done: 'For her, the same moment. For you, the back first. Neither of you is wrong.',
     moved: 'A new speed. Flash again: what changes for her, and what for you?',
+    shorter: 'To you, a moving car really is shorter. To her, it is not. Now press Flash.',
     car: 'in the car, with her', platform: 'from the platform, with you', you: 'you', hers: 'her clocks', yours: 'your clocks',
     back: 'back', front: 'front', both: 'back and front', backFront: 'back, front', speed: 'Speed', of: '{n}% of light', flash: 'Flash', again: 'Flash again',
   } };
@@ -29,7 +30,7 @@ class WhoseNow extends ULWidget {
     this.stage = createStage(document.createDocumentFragment(), { aspect: '16 / 10.4', phoneAspect: '1 / 1.12', label: t('label') });
     this.status = new StatusLine({ gap: 0, hold: 0 }); this.status.reserve(this.constructor.status.map(t));
     this.v = 0.6; this.time = null; this.run = false;
-    const s = slider({ label: t('speed'), min: 0, max: 75, step: 1, value: 60, format: (n) => t('of').replace('{n}', n), onInput: (n) => { this.v = n / 100; const had = this.time !== null; this.time = null; this.run = false; this.pause(); this.btn.label = t('flash'); this.status.set(t(had || this.seen ? 'moved' : 'intro'), 0); this.draw(); } });
+    const s = slider({ label: t('speed'), min: 0, max: 75, step: 1, value: 60, format: (n) => t('of').replace('{n}', n), onInput: (n) => { this.v = n / 100; const had = this.time !== null; this.time = null; this.run = false; this.pause(); this.btn.label = t('flash'); this.status.set(t(this.v >= 0.3 ? 'shorter' : had || this.seen ? 'moved' : 'intro'), 0); this.draw(); } });
     this.btn = button(t('flash'), () => this.flash(), { labels: [t('again')] });
     const r1 = el('div', { className: 'ul-controls' }), r2 = el('div', { className: 'ul-controls' }); r1.append(s); r2.append(this.btn);
     this.replaceChildren(el('p', { className: 'ul-invite', textContent: t('invite') }), this.stage.box, this.status.el, r1, r2);

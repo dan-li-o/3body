@@ -1,39 +1,47 @@
 // <ul-many-parallels>  Ch2 "Diskoland", in the margin beside "Third, triangles".
-// Euclid's line, twice: through the orange point, how many straight lines never meet the black one?
-// By our ruler, one. By the Diskolanders', a whole fan. Drag the point in either picture.
-// Model: ../engines/disko.js (tests/engines/disko.test.mjs, "parallels").
+// Turn one line about a point: can it miss the black line? On a flat page, in one direction only. In
+// Diskoland, in a whole range; every direction that works stays on the picture, so a fan builds up.
+// Model: ./model.js and ../engines/disko.js (tests/widgets/many-parallels.test.mjs).
 import { ULWidget, define, el, useStyles } from '../core/core.js';
 import { createStage } from '../core/stage.js';
-import { norm, through, apart } from '../engines/disko.js';
-import { RATIO, LINE, START, layout, draw } from './draw.js';
+import { to } from '../engines/disko.js';
+import { POINT, START, STEP, settle, wrap, missesFlat, missesThere } from './model.js';
+import { RATIO, layout, handles, draw } from './draw.js';
 
 useStyles(new URL('../one-ship/one-ship.css', import.meta.url));   // the margin figures share one stylesheet
-const L = through(...LINE, 200);
+export const WORDS = { page: 'on a flat page', there: 'in Diskoland', meets: 'meets the black line', off: 'meets it, off the page', never: 'never meets it', nor: 'never meets it, nor do these' };
 
 class ManyParallels extends ULWidget {
-  static strings = { en: { label: 'One black line and an orange point, twice. With our ruler, one straight line through the point misses the black line. With the Diskolanders’ ruler, a whole fan of straight lines does.',
-    point: 'The orange point. Arrow keys move it.', hint: 'drag', ours: 'our ruler: one line misses', theirs: 'their ruler: all of these miss' } };
+  static strings = { en: { ...WORDS, hint: 'turn the line', turn: 'Turn the line. Left and right arrow keys turn it.',
+    label: 'A black line, and a second straight line that turns about a point beside it. On a flat page it misses the black line in one direction only; in Diskoland, in a whole range of directions.' } };
   mount() {
-    this.p = [...START]; this.moved = false; const aspect = `1 / ${RATIO}`; this.classList.add('ul-margin-figure');
+    this.a = START; this.moved = false; this.found = [new Set(), new Set()]; const aspect = `1 / ${RATIO}`; this.classList.add('ul-margin-figure');
     this.stage = createStage(document.createDocumentFragment(), { aspect, phoneAspect: aspect, label: this.t('label') });
-    this.grips = [0, 1].map((k) => this.grip(k)); this.stage.box.append(...this.grips); this.replaceChildren(this.stage.box); this.c = this.colors();
+    this.grips = [0, 1].map((k) => this.grip(k)); this.said = el('span'); this.said.setAttribute('aria-live', 'polite'); this.said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+    this.stage.box.append(...this.grips, this.said); this.replaceChildren(this.stage.box); this.c = this.colors();
   }
   grip(k) {
-    const g = el('button', { type: 'button', className: 'os-ship' }); g.setAttribute('aria-label', this.t('point'));
-    const at = (e) => { const r = this.stage.canvas.getBoundingClientRect(), D = this.G.disks[k]; return [(e.clientX - r.left - D.x) / this.G.R, (D.y - (e.clientY - r.top)) / this.G.R]; };
-    g.addEventListener('pointerdown', (e) => { g.setPointerCapture(e.pointerId); const z = at(e); this.off = [this.p[0] - z[0], this.p[1] - z[1]]; });
-    g.addEventListener('pointermove', (e) => { if (!this.off) return; const z = at(e); this.go([z[0] + this.off[0], z[1] + this.off[1]]); });
-    const up = () => { this.off = null; }; g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
-    g.addEventListener('keydown', (e) => { const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!d) return; e.preventDefault(); this.go(this.p.map((v, i) => v + d[i] * 0.05)); });
+    const g = el('button', { type: 'button', className: 'os-ship' }); g.setAttribute('aria-label', this.t('turn'));
+    const angle = (e) => { const r = this.stage.canvas.getBoundingClientRect(), G = this.G, x = e.clientX - r.left, y = e.clientY - r.top; if (!k) return Math.atan2(G.page.y - y, x - G.page.x); let z = [(x - G.disk.x) / G.R, (G.disk.y - y) / G.R]; const d = Math.hypot(...z); if (d > 0.97) z = z.map((v) => v / d * 0.97); const w = to(POINT, z); return Math.atan2(w[1], w[0]); };
+    g.addEventListener('pointerdown', (e) => { g.setPointerCapture(e.pointerId); this.on = true; });
+    g.addEventListener('pointermove', (e) => { if (this.on) this.turn(angle(e)); });
+    const up = () => { this.on = false; this.say(); }; g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+    g.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return; e.preventDefault(); this.turn(this.a + d * STEP / 2); this.say(); });
     return g;
   }
-  go(z) { const d = norm(z), q = d > 0.9 ? z.map((v) => v / d * 0.9) : z; if (Math.abs(q[1] - LINE[0][1]) < 0.06 || Math.min(...L.map((x) => apart(x, q))) < 0.12) return; this.p = q; this.moved = true; this.draw(); }
+  // `full` keeps the handle on the side the finger is on; what counts is the line, which has no front
+  turn(full) {
+    const s = settle(full), flip = Math.round((full - wrap(full)) / Math.PI) * Math.PI, was = this.a, now = s + flip; let d = now - was; d = Math.atan2(Math.sin(d), Math.cos(d));
+    for (let i = 0; i <= 12; i++) { const n = Math.round((was + d * i / 12) / STEP) * STEP, t = +wrap(n).toFixed(6); if (Math.abs(was + d * i / 12 - n) < STEP / 2 && missesThere(t)) this.found[1].add(t); }
+    if (missesFlat(now)) this.found[0].add(0); this.a = now; this.moved = true; this.draw();
+  }
+  say() { this.said.textContent = `${this.t('page')}: ${this.t(missesFlat(this.a) ? 'never' : 'meets')}. ${this.t('there')}: ${this.t(missesThere(this.a) ? 'never' : 'meets')}.`; }
   resize() { this.stage.fit(); this.draw(); }
   retune() { this.c = this.colors(); this.draw(); }
   draw() {
     if (!this.c || !this.stage.w) return; const { ctx, w } = this.stage, G = (this.G = layout(w)); this.stage.clear();
-    draw(ctx, this.c, G, this.p, { hint: this.moved ? '' : this.t('hint'), words: { ours: this.t('ours'), theirs: this.t('theirs') } });
-    this.grips.forEach((g, k) => { g.style.left = `${G.disks[k].x + this.p[0] * G.R}px`; g.style.top = `${G.disks[k].y - this.p[1] * G.R}px`; });
+    draw(ctx, this.c, G, { a: this.a, found: this.found.map((s) => [...s]), hint: this.moved ? '' : this.t('hint'), words: Object.fromEntries(Object.keys(WORDS).map((k) => [k, this.t(k)])) });
+    handles(G, this.a).forEach(([x, y], k) => { this.grips[k].style.left = `${x}px`; this.grips[k].style.top = `${y}px`; });
   }
 }
 define('ul-many-parallels', ManyParallels);

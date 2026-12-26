@@ -2,7 +2,8 @@
 
 Unnumbered margin figure, sister of One Ship (they share `one-ship/one-ship.css`).
 
-- **Does:** drags the orange point in either picture (arrow keys work too).
-- **Sees:** by our ruler, one straight line through the point misses the black line; by the Diskolanders', a whole fan of them (shaded; seven drawn).
-- **The point:** Euclid's line about parallels, the one the chapter turns on, holds or fails with the ruler.
-- By our ruler the other lines all meet the black one, some of them beyond the rim: the picture shows only the one that never does.
+- **Does:** turns one line about a point (drag its handle in either picture; arrow keys work too). Both pictures turn together.
+- **Sees:** on a flat page the line misses the black one in a single direction. In Diskoland it misses in a whole range; each direction that works stays, so the reader builds the fan.
+- **The point:** Euclid's line about parallels is true of a flat page, not of every world.
+- **Why it changed** (Dan, 2026-12-26: "Somehow it feels off to me"): the first version drew our straight lines inside the disk, where the rim cuts them short. There, many of them miss the black line, so the picture contradicted its caption. Euclid's line now lives on an open page, and every line in the disk is a Diskolander's straight line, the black one included.
+- **The grid** (Dan's idea): both pictures lie on graph paper. In both, four square corners meet at every crossing. On the flat page that leaves squares; in Diskoland it leaves five-sided tiles, because squares do not exist there. The black line is a line of the grid in both.

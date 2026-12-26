@@ -1,22 +1,38 @@
-// Many Parallels: drawing, for the margin. Canvas 2D, CSS pixels. Above, our ruler; below, theirs.
-import { shrink, ours, through, fan, along } from '../engines/disko.js';
-const TAU = 2 * Math.PI;
-const alpha = (hex, a) => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
-export const RATIO = 1.77, LINE = [[-0.55, -0.4], [0.55, -0.4]], START = [0.08, 0.2];
-export function layout(w) { const R = w * 0.375, cap = w * 0.11, d = 2 * R + cap; return { w, R, fs: Math.max(13, w / 15.5), cap, disks: [{ x: w / 2, y: R + 2 }, { x: w / 2, y: R + 2 + d + 4 }] }; }
-export function draw(ctx, c, G, p, { hint = '', words }) {
-  const [a, b] = LINE, u = [1, 0], chord = (q) => { const m = q[0] * u[0] + q[1] * u[1], s = Math.sqrt(Math.max(0, m * m + shrink(q))); return ours([q[0] + u[0] * (-m - s), q[1] + u[1] * (-m - s)], [q[0] + u[0] * (-m + s), q[1] + u[1] * (-m + s)], 2); };
-  G.disks.forEach((D, k) => {
-    const path = (L) => L.forEach((z, i) => ctx[i ? 'lineTo' : 'moveTo'](D.x + z[0] * G.R, D.y - z[1] * G.R)), line = (L, col, w) => { ctx.beginPath(); path(L); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); };
-    ctx.save(); ctx.beginPath(); ctx.arc(D.x, D.y, G.R, 0, TAU); ctx.clip();
-    if (k) {
-      const [f0, f1] = fan(p, a, b), A = along(p, f0), B = along(p, f1), rim = Array.from({ length: 25 }, (_, i) => along(p, f0 + (f1 - f0) * i / 24, 2)); ctx.fillStyle = alpha(c.accent, 0.11);
-      for (const [q, r, e] of [[A.slice(0, 49).reverse(), B.slice(0, 49), 0], [A.slice(48), B.slice(48).reverse(), 2]]) { ctx.beginPath(); path([...q, ...rim.map((l) => l[e]), ...r]); ctx.closePath(); ctx.fill(); }
-      for (let i = 0; i < 7; i++) line(along(p, f0 + (f1 - f0) * (i + 0.5) / 7), c.accent, c.line * 0.75); line(through(a, b), c.ink, c.line * 1.3);
-    } else { line(chord(p), c.accent, c.line * 1.1); line(chord(a), c.ink, c.line * 1.3); }
-    ctx.restore(); ctx.strokeStyle = c.grey; ctx.lineWidth = c.line * 0.8; ctx.beginPath(); ctx.arc(D.x, D.y, G.R, 0, TAU); ctx.stroke();
-    ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(D.x + p[0] * G.R, D.y - p[1] * G.R, c.bob * 0.9, 0, TAU); ctx.fill();
-    ctx.font = `italic ${G.fs}px "EB Garamond", serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillStyle = c.grey; ctx.fillText(k ? words.theirs : words.ours, D.x, D.y + G.R + G.cap * 0.55);
-    if (hint && !k) { ctx.fillStyle = c.accent; ctx.textAlign = 'right'; ctx.fillText(hint, G.w, D.y - G.R + 8); }
-  });
+// Many Parallels: drawing, for the margin. Canvas 2D, CSS pixels. Above, a flat page (no edge); below, Diskoland.
+import { back, through, along, grid } from '../engines/disko.js';
+import { POINT, LINE, missesFlat, missesThere, meetsFlat, meetsThere } from './model.js';
+const TAU = 2 * Math.PI, REACH = Math.tanh(0.62);   // how far along the line its handle sits, in Diskoland
+const THEIRS = grid(...LINE).map(([p, q]) => through(p, q, 64));
+export const RATIO = 1.52;
+export function layout(w) {
+  const fs = Math.max(13, w / 15.5), cap = w * 0.2, H = w * 0.36, R = w * 0.37;
+  return { w, fs, R, page: { top: fs * 1.4, h: H, x: w / 2, y: fs * 1.4 + H * 0.36, high: H * 0.42, arm: w * 0.2 }, disk: { x: w / 2, y: fs * 1.4 + H + cap + R } };
+}
+// (when the line is steep the handle slides in, so that it never leaves the page)
+export const handles = (G, a) => { const arm = Math.min(G.page.arm, G.page.h * 0.3 / Math.max(0.01, Math.sin(a)), G.page.h * 0.58 / Math.max(0.01, -Math.sin(a))); const z = back(POINT, [Math.cos(a) * REACH, Math.sin(a) * REACH]); return [[G.page.x + Math.cos(a) * arm, G.page.y - Math.sin(a) * arm], [G.disk.x + z[0] * G.R, G.disk.y - z[1] * G.R]]; };
+// a: the turn; found: turns tried so far that never meet the black line, for each picture
+export function draw(ctx, c, G, { a, found, hint = '', words }) {
+  const { page: P, disk: D, R, w } = G, say = (t, x, y, col, al = 'center') => { ctx.font = `italic ${G.fs}px "EB Garamond", serif`; ctx.textBaseline = 'middle'; ctx.textAlign = al; ctx.fillStyle = col; ctx.fillText(t, x, y); };
+  const dot = (x, y, r, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }, stroke = (col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); };
+  const [h0, h1] = handles(G, a), freeA = missesFlat(a), freeB = missesThere(a);
+  // ----- a flat page: the lines run off it on both sides
+  ctx.save(); ctx.beginPath(); ctx.rect(0, P.top, w, P.h); ctx.clip();
+  const flat = (t, col, lw) => { const l = 2 * w; ctx.beginPath(); ctx.moveTo(P.x - Math.cos(t) * l, P.y + Math.sin(t) * l); ctx.lineTo(P.x + Math.cos(t) * l, P.y - Math.sin(t) * l); stroke(col, lw); };
+  const s = P.high; ctx.beginPath(); for (let i = -9; i <= 9; i++) { ctx.moveTo(P.x + (i + 0.5) * s, P.top); ctx.lineTo(P.x + (i + 0.5) * s, P.top + P.h); ctx.moveTo(0, P.y + (i + 1) * s); ctx.lineTo(w, P.y + (i + 1) * s); } stroke(c.rule, c.line * 0.55);   // the grid: four square corners at every crossing
+  ctx.globalAlpha = 0.45; for (const t of found[0]) flat(t, c.accent, c.line * 0.7); ctx.globalAlpha = 1;
+  flat(a, freeA ? c.accent : c.grey, c.line * (freeA ? 1.6 : 1.1)); ctx.beginPath(); ctx.moveTo(0, P.y + P.high); ctx.lineTo(w, P.y + P.high); stroke(c.ink, c.line * 1.4);
+  const x = meetsFlat(a, P.high), on = x !== null && Math.abs(x) < w / 2 - 3; if (on) dot(P.x + x, P.y + P.high, c.bob * 0.62, c.ink);
+  ctx.restore();
+  // ----- Diskoland: the same turn, with their straight lines
+  const path = (L) => { ctx.beginPath(); L.forEach((z, i) => ctx[i ? 'lineTo' : 'moveTo'](D.x + z[0] * R, D.y - z[1] * R)); };
+  for (const L of THEIRS) { path(L); stroke(c.rule, c.line * 0.55); }
+  ctx.globalAlpha = 0.45; for (const t of found[1]) { path(along(POINT, t)); stroke(c.accent, c.line * 0.7); } ctx.globalAlpha = 1;
+  path(along(POINT, a)); stroke(freeB ? c.accent : c.grey, c.line * (freeB ? 1.6 : 1.1)); path(through(...LINE)); stroke(c.ink, c.line * 1.4);
+  ctx.beginPath(); ctx.arc(D.x, D.y, R, 0, TAU); stroke(c.grey, c.line * 0.8);
+  const z = meetsThere(a); if (z) dot(D.x + z[0] * R, D.y - z[1] * R, c.bob * 0.62, c.ink);
+  // ----- the point the line turns about, the handle, the words
+  for (const [px, py, h] of [[P.x, P.y, h0], [D.x + POINT[0] * R, D.y - POINT[1] * R, h1]]) { dot(px, py, c.bob * 0.62, c.ink); dot(...h, c.bob * 0.95, c.accent); }
+  say(words.page, 0, G.fs * 0.6, c.grey, 'left'); if (hint) say(hint, w, G.fs * 0.6, c.accent, 'right');
+  say(freeA ? words.never : on ? words.meets : words.off, w / 2, P.top + P.h + G.fs * 0.8, freeA ? c.accent : c.grey);
+  say(words.there, 0, D.y - R - G.fs * 0.25, c.grey, 'left'); say(freeB ? (found[1].length > 3 ? words.nor : words.never) : words.meets, w / 2, D.y + R + G.fs * 0.9, freeB ? c.accent : c.grey);
 }

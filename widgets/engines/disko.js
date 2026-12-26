@@ -142,3 +142,20 @@ export function pacer(path) {
 }
 // The view of somebody standing at p. Directions there are the same as in the disk (the cold shrinks all ways alike).
 export function standing(p, home) { const w = walker(home), d = 2 * Math.atanh(norm(p)); if (d > 1e-9) { const u = unit(p), n = Math.ceil(d / 0.2); for (let i = 0; i < n; i++) walk(w, u, d / n); } w.units = 0; w.trail = []; return w; }
+
+// ----- their grid
+// On a flat page straight lines can cross four square corners at a time and leave squares between them. In Diskoland
+// they can do that too, but what they leave between them has five sides (the {5,4} pattern). The grid that has the
+// line through a and b as one of its lines, with a five-sided tile's side centred at the line's point nearest the middle.
+const mirror = ([a, b], z) => { const u = unit(to(a, b)), w = to(a, z), d = 2 * (w[0] * u[0] + w[1] * u[1]); return back(a, [d * u[0] - w[0], d * u[1] - w[1]]); };
+export function grid(a, b, reach = 2.6) {
+  const L = through(a, b, 2000), foot = L.reduce((p, z) => (norm(z) < norm(p) ? z : p)), v = unit(to(foot, b)), r = Math.acosh(Math.cos(Math.PI / 4) / Math.sin(Math.PI / 5));
+  let up = [-v[1], v[0]]; if (norm(back(foot, toward(up, r))) > norm(back(foot, toward([-up[0], -up[1]], r)))) up = [-up[0], -up[1]];
+  const mid = back(foot, toward(up, r)), down = Math.atan2(...to(mid, foot).reverse());
+  const side = (i) => { const t = down + i * TAU / 5, f = toward([Math.cos(t), Math.sin(t)], r), n = [-Math.sin(t), Math.cos(t)]; return [back(mid, back(f, toward(n, 0.3))), back(mid, back(f, toward([-n[0], -n[1]], 0.3)))]; };
+  const near = ([p, q]) => { const u = unit(to(p, q)), o = to(p, [0, 0]), s = 2 * (o[0] * u[1] - o[1] * u[0]) / shrink(o); return Math.asinh(Math.abs(s)); };
+  const ends = ([p, q]) => { const u = unit(to(p, q)); return [back(p, u), back(p, [-u[0], -u[1]])].map((z) => `${Math.round(Math.atan2(z[1], z[0]) * 1e4)}`).map((s) => (s === '-31416' ? '31416' : s)).sort().join(); };
+  const sides = [0, 1, 2, 3, 4].map(side), out = [...sides], seenBefore = new Set(out.map(ends));
+  for (let i = 0; i < out.length && out.length < 400; i++) for (const m of sides) { const l = out[i].map((z) => mirror(m, z)); if (near(l) > reach) continue; const k = ends(l); if (!seenBefore.has(k)) { seenBefore.add(k); out.push(l); } }
+  return out;
+}
