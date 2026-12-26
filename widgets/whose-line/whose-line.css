@@ -1,0 +1,4 @@
+/* Whose Straight Line?: only the points catch the finger. */
+ul-whose-line .ul-stage canvas { cursor: default; touch-action: none; }
+ul-whose-line .wl-read { min-height: 1.5em; margin: .35rem 0 0; }
+ul-whose-line .wl-read b { color: var(--ul-ink); font-weight: 600; }
