@@ -2,7 +2,8 @@
 // The cold: at distance r from the middle a ruler shrinks to (1 - r²) of its length there.
 // Points are [x, y]. By the Diskolanders' rulers, lengths are |dz| · 2/(1 - r²), in "units";
 // one ruler is RULER units, and at the middle it is RULER/2 of the disk's radius by our ruler.
-export const RULER = 0.25;
+// This ruler is chosen so that near the edge each step covers a tenth of what is left.
+export const RULER = -Math.log(0.9);
 const mul = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c];
 const div = ([a, b], [c, d]) => { const m = c * c + d * d; return [(a * c + b * d) / m, (b * c - a * d) / m]; };
 export const norm = ([x, y]) => Math.hypot(x, y);
@@ -60,15 +61,15 @@ const TAU = 2 * Math.PI, HALF = 0.5452748, CORNER = 0.6206717;   // units: middl
 export const SIDES = Array.from({ length: 7 }, (_, i) => toward([Math.cos(i * TAU / 7), Math.sin(i * TAU / 7)], HALF));
 export const flip = (m, z) => { const w = to(m, z); return back(m, [-w[0], -w[1]]); };   // half a turn about m: carries the town onto itself
 export function town(reach) {   // houses and trees within `reach` units of a house at the middle
-  const houses = [], trees = [], seen = new Set(), key = ([x, y]) => `${Math.round(x * 1e5)},${Math.round(y * 1e5)}`;
+  const houses = [], trees = [], tiles = [{ moves: [] }], seen = new Set(), key = ([x, y]) => `${Math.round(x * 1e5)},${Math.round(y * 1e5)}`;
   const queue = [[]], at = (moves, z) => moves.reduceRight((w, i) => flip(SIDES[i], w), z);
   const add = (list, z) => { const k = key(z); if (seen.has(k) || 2 * Math.atanh(Math.min(norm(z), 1 - 1e-12)) > reach) return false; seen.add(k); list.push(z); return true; };
   add(houses, [0, 0]);
   for (let q = 0; q < queue.length; q++) {
     for (let i = 0; i < 7; i++) add(trees, at(queue[q], toward([Math.cos((i + 0.5) * TAU / 7), Math.sin((i + 0.5) * TAU / 7)], CORNER)));
-    for (let i = 0; i < 7; i++) { const m = [...queue[q], i]; if (add(houses, at(m, [0, 0]))) queue.push(m); }
+    for (let i = 0; i < 7; i++) { const m = [...queue[q], i]; if (add(houses, at(m, [0, 0]))) { queue.push(m); tiles.push({ moves: m }); } }
   }
-  return { houses, trees };
+  return { houses, trees, tiles };
 }
 
 // ----- the walker
@@ -99,4 +100,25 @@ export function walk(w, u, d) {   // d units in direction u, as she sees it
 export function outside(w) {
   const m = norm(w.disk.a) ** 2, q = div([-w.disk.b[0], -w.disk.b[1]], w.disk.a), size = 1 / m;
   return { at: q, size, gap: size / (1 + norm(q)), units: 2 * Math.acosh(Math.sqrt(Math.max(1, m))) };
+}
+
+// ----- what she sees
+// Poincaré's world is a ball; the disk is its floor, and light in it runs along the shortest paths.
+// So the picture in an eye can be worked out exactly. An eye floats `up` units above the floor,
+// `behind` units behind her, looking level, the way she faces (angle `way`, in her view of the floor).
+// A thing at the place z, `high` units above the floor, appears at { x, y } (tangents: right, up); far = depth.
+export function sight(z, high, { way, up, behind }) {
+  const s = shrink(z), c = Math.cos(way), n = Math.sin(way), H = Math.cosh(high);
+  let t = (2 / s - 1) * H, f = 2 * (z[0] * c + z[1] * n) / s * H; const side = 2 * (z[0] * n - z[1] * c) / s * H; let y = Math.sinh(high);
+  [t, f] = [t * Math.cosh(behind) + f * Math.sinh(behind), f * Math.cosh(behind) + t * Math.sinh(behind)];
+  [t, y] = [t * Math.cosh(up) - y * Math.sinh(up), y * Math.cosh(up) - t * Math.sinh(up)];
+  return { x: side / f, y: y / f, far: f };
+}
+// Where the floor ends in that picture: it never does. This is the line the floor sinks towards.
+export const horizon = (x, { up }) => -Math.sinh(up) * Math.hypot(1, x);
+// More things for the town: seven of each round every house, the same everywhere.
+export function scatter(seed, houses, reach) {
+  const out = [], step = TAU / 7;
+  for (const { moves } of houses) for (let i = 0; i < 7; i++) { const a = i * step, z = moves.reduceRight((w, k) => flip(SIDES[k], w), [seed[0] * Math.cos(a) - seed[1] * Math.sin(a), seed[0] * Math.sin(a) + seed[1] * Math.cos(a)]); if (2 * Math.atanh(Math.min(norm(z), 1 - 1e-12)) < reach) out.push(z); }
+  return out;
 }
