@@ -25,7 +25,7 @@ class RubberSheet extends ULWidget {
     small: 'The sheet is curved, but this triangle is too small or too thin to tell.',
     square: 'Three square corners, near enough. This is the walker’s triangle: 270.',
     dare: 'Can you make a triangle with three square corners?',
-    sum: 'sum of the angles', stretch: 'Stretch', reset: 'Reset', cornerHint: 'drag a corner', turnHint: 'or drag the sheet to turn it',
+    sum: 'sum of the angles', stretch: 'Stretch the sheet', reset: 'Reset', cornerHint: 'drag a corner', turnHint: 'or drag the sheet to turn it',
     flatName: 'flat', ballName: 'ball', saddleName: 'saddle',
   } };
 
@@ -34,13 +34,17 @@ class RubberSheet extends ULWidget {
     this.stage = createStage(document.createDocumentFragment(), { aspect: '16 / 10', phoneAspect: '1 / 1', label: t('label'), focusable: true });
     this.status = new StatusLine({ gap: 0, hold: 0 });
     this.status.reserve(this.constructor.status.map(t));
-    this.slide = slider({ label: t('stretch'), min: -1, max: 1, step: 0.01, value: 0, format: (v) => t(`${kind(this.snap(v))}Name`), onInput: (v) => { this.touched = true; this.bend = this.snap(v); this.update(); } });
-    this.range = this.slide.querySelector('input');
+    this.slide = slider({ label: t('saddleName'), min: -1, max: 1, step: 0.01, value: 0, format: () => t('ballName'), onInput: (v) => { this.touched = true; this.bend = this.snap(v); this.name(); this.update(); } });
+    // the house slider, with its two ends named (saddle, ball) and flat marked in the middle
+    this.range = this.slide.querySelector('input'); this.range.setAttribute('aria-label', t('stretch'));
+    const track = el('div', { className: 'rs-track' }); this.range.replaceWith(track); track.append(this.range);
+    el('span', { textContent: t('flatName') }, track).setAttribute('aria-hidden', 'true');
     const r = el('div', { className: 'ul-controls' }); r.append(this.slide, button(t('reset'), () => this.reset(), { kind: 'quiet' }));
     this.replaceChildren(el('p', { className: 'ul-invite', textContent: t('invite') }), this.stage.box, this.status.el, r, el('p', { className: 'ul-closing', textContent: t('dare') }));
     this.input(this.stage.canvas);
     this.c = this.colors(); this.reset();
   }
+  name() { this.range.setAttribute('aria-valuetext', this.t(`${kind(this.bend)}Name`)); }
   snap(v) { return Math.abs(v) < SNAP ? 0 : v; }   // flat is easy to find again
   reset() {
     this.P = START.map((p) => [...p]); this.yaw = YAW; this.tilt = TILT; this.held = -1; this.moved = false; this.turned = false; this.bend = 0;

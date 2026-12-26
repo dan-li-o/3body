@@ -1,3 +1,9 @@
 /* The Rubber Sheet: one finger moves a corner or turns the sheet. */
 ul-rubber-sheet .ul-stage { touch-action: none; }
 ul-rubber-sheet .ul-stage canvas { cursor: grab; touch-action: none; }
+/* The slider: its ends are named (saddle, ball), and flat is marked under the middle. */
+ul-rubber-sheet .ul-field output { font-family: var(--ul-serif); font-style: italic; font-size: 1.05rem; color: var(--ul-grey); min-width: 0; }
+ul-rubber-sheet .rs-track { position: relative; flex: 1 1 auto; min-width: 6rem; display: flex; }
+ul-rubber-sheet .rs-track::before { content: ""; position: absolute; left: calc(50% - .5px); top: 15px; width: 1px; height: 14px; background: var(--ul-ghost); }
+ul-rubber-sheet .rs-track .ul-range { position: relative; }
+ul-rubber-sheet .rs-track span { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); font-family: var(--ul-serif); font-style: italic; font-size: .85rem; line-height: 1; color: var(--ul-grey); pointer-events: none; }
