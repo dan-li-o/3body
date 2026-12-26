@@ -122,3 +122,23 @@ export function scatter(seed, houses, reach) {
   for (const { moves } of houses) for (let i = 0; i < 7; i++) { const a = i * step, z = moves.reduceRight((w, k) => flip(SIDES[k], w), [seed[0] * Math.cos(a) - seed[1] * Math.sin(a), seed[0] * Math.sin(a) + seed[1] * Math.cos(a)]); if (2 * Math.atanh(Math.min(norm(z), 1 - 1e-12)) < reach) out.push(z); }
   return out;
 }
+
+// ----- two roads to the same place
+// A road along a path: its two edges, `wide` units apart, and planks across it, every `gap` rulers by their count.
+export function road(path, wide, gap) {
+  const edge = (p, u) => { const k = wide / 2 * shrink(p) / 2; return [[p[0] - u[1] * k, p[1] + u[0] * k], [p[0] + u[1] * k, p[1] - u[0] * k]]; };
+  const way = path.map((p, i) => { const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)]; return unit([b[0] - a[0], b[1] - a[1]]); });
+  const E = path.map((p, i) => edge(p, way[i]));
+  const marks = ticks(path, 'theirs'), side = (p, u, k) => { const m = k * shrink(p) / 2; return [p[0] - u[1] * m, p[1] + u[0] * m]; };
+  return { path, L: E.map((e) => e[0]), R: E.map((e) => e[1]), planks: marks.filter((_, i) => (i + 1) % gap === 0).map(({ p, u }) => [...edge(p, u), p, u]),
+    // a numbered sign every ten rulers, just off the road: `off` units to its left (or right, if negative)
+    signs: (off) => marks.flatMap(({ p, u }, i) => ((i + 1) % 10 ? [] : [{ n: i + 1, p, u, at: side(p, u, off) }])) };
+}
+// Somebody walking along a path at an even pace, by their rulers. at(d): the place d units from its start, and the way ahead.
+export function pacer(path) {
+  const sum = [0]; for (let i = 1; i < path.length; i++) sum.push(sum[i - 1] + measure([path[i - 1], path[i]], 'theirs') * RULER);
+  const total = sum.at(-1);
+  return { total, at: (d) => { d = Math.max(0, Math.min(total, d)); let lo = 0, hi = sum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (sum[m] <= d) lo = m; else hi = m; } const t = (d - sum[lo]) / (sum[hi] - sum[lo] || 1), a = path[lo], b = path[hi]; return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], u: unit([b[0] - a[0], b[1] - a[1]]) }; } };
+}
+// The view of somebody standing at p. Directions there are the same as in the disk (the cold shrinks all ways alike).
+export function standing(p, home) { const w = walker(home), d = 2 * Math.atanh(norm(p)); if (d > 1e-9) { const u = unit(p), n = Math.ceil(d / 0.2); for (let i = 0; i < n; i++) walk(w, u, d / n); } w.units = 0; w.trail = []; return w; }

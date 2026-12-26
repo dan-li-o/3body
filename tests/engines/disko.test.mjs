@@ -44,3 +44,17 @@ test('sight: the floor goes on and on and never reaches the horizon line', () =>
 test('sight: the horizon stays put however far she walks (it does not depend on where she is)', () => { const w = walker(); for (let i = 0; i < 200; i++) walk(w, [1, 0], RULER); const T = town(5).houses.map((h) => sight(seen(w.tile, h), 0, EYE)).filter((s) => s.far > 0.3); assert.ok(T.length > 60); for (const s of T) assert.ok(s.y < horizon(s.x, EYE)); });
 test('sight: she herself is straight ahead, and things dwindle with distance', () => { const h = (d) => sight(ahead(d), 0.1, EYE).y - sight(ahead(d), 0, EYE).y; assert.ok(Math.abs(sight([0, 0], 0, EYE).x) < 1e-12); assert.ok(h(0) > h(1) && h(1) > h(2) && h(2) > h(4)); });
 test('scattered things look the same round every house', () => { const T = town(3.4), S = scatter([0.12, 0.05], T.tiles, 3.4), round = (h) => S.map((z) => norm(to(h, z))).filter((d) => d < 0.4).sort((a, b) => a - b), A = round(T.houses[0]); for (const h of T.houses.slice(1, 8)) { const B = round(h); assert.equal(A.length, B.length); A.forEach((d, i) => near(d, B[i], 1e-6)); } });
+
+// ----- two roads
+import { road, pacer, standing } from '../../widgets/engines/disko.js';
+const pair = () => { let a, b; do { a = any(); b = any(); } while (apart(a, b) < 2 || Math.abs(a[0] * b[1] - a[1] * b[0]) / Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.12); return [a, b]; };
+test('two roads: hers never bends to her, and points at the same spot all the way; his always bends to the same side', () => {
+  for (let i = 0; i < 12; i++) { const [a, b] = pair(), H = pacer(theirs(a, b, 600)), S = pacer(ours(a, b, 600)); let side = 0;
+    for (const f of [0.1, 0.4, 0.7]) {
+      const h = H.at(H.total * f), w = standing(h.p), q = seen(w.disk, b); near(Math.atan2(h.u[0] * q[1] - h.u[1] * q[0], h.u[0] * q[0] + h.u[1] * q[1]), 0, 0.01);
+      const s = S.at(S.total * f), v = standing(s.p), z = seen(v.disk, S.at(S.total * f + 0.6).p), t = Math.sign(s.u[0] * z[1] - s.u[1] * z[0]); assert.ok(!side || t === side); side = t; }
+  }
+});
+test('the race: at the same pace she is always there first', () => { for (let i = 0; i < 40; i++) { const [a, b] = pair(); assert.ok(pacer(theirs(a, b, 400)).total < pacer(ours(a, b, 400)).total); } });
+test('through the middle the two roads are the same', () => { const a = [0.6, 0.3], b = [-0.8, -0.4]; near(pacer(theirs(a, b, 300)).total, pacer(ours(a, b, 300)).total, 1e-3); assert.ok(theirs(a, b, 60).every((z) => Math.abs(z[0] * a[1] - z[1] * a[0]) < 1e-9)); });
+test('standing at p: p is at her feet, and an even road has even planks', () => { const p = [0.7, -0.5]; near(norm(seen(standing(p).disk, p)), 0, 1e-9); const R = road(theirs([-0.7, -0.6], [0.7, -0.6], 500), 0.05, 4).planks; for (let i = 1; i < R.length; i++) near(apart(R[i - 1][2], R[i][2]), 4 * RULER, 2e-3); });

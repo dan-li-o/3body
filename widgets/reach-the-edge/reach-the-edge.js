@@ -6,14 +6,13 @@
 import { ULWidget, define, el, reducedMotion, useStyles } from '../core/core.js';
 import { button, row, StatusLine } from '../core/controls.js';
 import { createStage } from '../core/stage.js';
-import { RULER, norm, to, seen, town, scatter, walker, walk, outside } from '../engines/disko.js';
+import { RULER, norm, to, seen, walker, walk, outside } from '../engines/disko.js';
+import { HOME } from '../diskoland/scene.js';
 import { layout, drawScene } from './draw.js';
 
 useStyles(new URL('./reach-the-edge.css', import.meta.url));
 const PACE = 0.7, TURN = 4;   // units a second; how quickly the eye swings round behind her
 const BEAT = 0.52, WAIT = 0.9;  // seconds: a beat of the dance; how long she stands before she starts
-const HOME = [0.2, -0.17];   // she starts in the open, not on a doorstep
-let FAR, NEAR;    // the town, worked out once per page
 
 class ReachTheEdge extends ULWidget {
   static status = ['intro', 'going', 'smaller', 'almost', 'never'];
@@ -30,11 +29,7 @@ class ReachTheEdge extends ULWidget {
     walk: 'Keep walking', stop: 'Stop', reset: 'Start again', hint: 'press to walk',
   } };
   mount() {
-    const t = (k) => this.t(k); if (!FAR) {
-      const T = town(5.8), slid = (L) => L.map((z) => to(HOME, z)), N = town(5), few = N.tiles.slice(0, 24);
-      FAR = { houses: slid(T.houses), trees: slid(T.trees) };
-      NEAR = { houses: N.houses, trees: [...N.trees, ...scatter([0.17, 0.06], N.tiles.slice(0, 260), 4.4)], tufts: [[0.07, 0.02], [0.11, -0.05], [0.16, 0.1], [0.2, -0.02], [0.24, 0.05], [0.13, 0.03], [0.26, -0.08]].flatMap((z) => scatter(z, few, 1.9)) };
-    }
+    const t = (k) => this.t(k);
     this.stage = createStage(document.createDocumentFragment(), { aspect: '16 / 8.4', phoneAspect: '1 / 1.3', label: t('label'), focusable: true });
     this.status = new StatusLine({ gap: 0, hold: 0 }); this.status.reserve(this.constructor.status.map(t));
     this.auto = button(t('walk'), () => { this.on = !this.on; if (this.on) { this.begun = true; this.play(); } this.sync(); }, { labels: [t('stop')] });
@@ -77,7 +72,7 @@ class ReachTheEdge extends ULWidget {
   draw() {
     if (!this.c || !this.stage.w || !this.w) return;
     const { ctx, w, h } = this.stage, t = (k) => this.t(k); this.G = layout(w, h); this.stage.clear();
-    drawScene(ctx, this.c, this.G, { w: this.w, near: NEAR, far: FAR, way: this.look, dpr: Math.min(2, devicePixelRatio || 1), dance: this.idle > WAIT ? (this.idle - WAIT) / BEAT : null, hint: this.begun ? '' : t('hint'), words: { outside: t('outside'), beside: t('beside'), way: t('way'), steps: t('steps') } });
+    drawScene(ctx, this.c, this.G, { w: this.w, way: this.look, dpr: Math.min(2, devicePixelRatio || 1), dance: this.idle > WAIT ? (this.idle - WAIT) / BEAT : null, hint: this.begun ? '' : t('hint'), words: { outside: t('outside'), beside: t('beside'), way: t('way'), steps: t('steps') } });
   }
 }
 define('ul-reach-the-edge', ReachTheEdge);
