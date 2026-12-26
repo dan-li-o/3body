@@ -1,0 +1,3 @@
+/* The Rubber Sheet: one finger moves a corner or turns the sheet. */
+ul-rubber-sheet .ul-stage { touch-action: none; }
+ul-rubber-sheet .ul-stage canvas { cursor: grab; touch-action: none; }
