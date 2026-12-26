@@ -1,6 +1,6 @@
-/* One Ship: a small figure for the margin. Only the ship itself catches the finger, so a phone still scrolls past it. */
-ul-one-ship.ul-widget { margin: 0 0 .5rem; max-width: 280px; }
-ul-one-ship .ul-stage { aspect-ratio: var(--ul-aspect); }
-ul-one-ship .os-ship { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
-ul-one-ship .os-ship:active { cursor: grabbing; }
-ul-one-ship .os-ship:focus-visible { outline: 2px solid var(--ul-accent); outline-offset: -8px; }
+/* Small figures for the margin (One Ship, Many Parallels). Only the orange dot catches the finger, so a phone still scrolls past it. */
+ul-one-ship.ul-widget, .ul-margin-figure.ul-widget { margin: 0 0 .5rem; max-width: 280px; }
+ul-one-ship .ul-stage, .ul-margin-figure .ul-stage { aspect-ratio: var(--ul-aspect); }
+.os-ship { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.os-ship:active { cursor: grabbing; }
+.os-ship:focus-visible { outline: 2px solid var(--ul-accent); outline-offset: -8px; }
