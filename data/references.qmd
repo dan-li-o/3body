@@ -1,6 +1,7 @@
 ---
 nocite: |
   @*
+description: "Works cited in Unlawful Laws, Dan Li's open book on The Three-Body Problem and the philosophy of science."
 ---
 # References {.unnumbered .unlisted}
 ::: {#refs}

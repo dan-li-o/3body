@@ -1,5 +1,6 @@
 ---
 title: "Physics has never existed"
+description: "Why do the laws of physics hold everywhere and always? A pool table from The Three-Body Problem leads to symmetry, Noether's theorem, Pauli's ghost particle and Chien-Shiung Wu's broken mirror."
 ---
 
 Yang Dong was a physicist. A string theorist. And she killed herself.

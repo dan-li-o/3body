@@ -1,4 +1,7 @@
 ---
 title: "Modeling Earth's Climate"
+# Not written yet: kept out of search results until the chapter is published (remove these lines then)
+include-in-header:
+  - text: '<meta name="robots" content="noindex">'
 ---
 

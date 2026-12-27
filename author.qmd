@@ -1,0 +1,16 @@
+---
+description: "Dan Li is a philosopher of science who works on computational methods in climate science, and the author of Unlawful Laws, an open book on The Three-Body Problem."
+---
+
+# About the Author {.unnumbered}
+
+Dan Li is a philosopher of science who works on computational methods in climate science. She trained first as an engineer at the University of Science and Technology of China, then studied the history of science at Peking University, and earned a dual PhD in philosophy of science and informatics at Indiana University Bloomington. She first read *The Three-Body Problem* in Chinese as an engineering student, years before it appeared in English. Only years later did she realize how much history and philosophy of science is intentionally hidden in the trilogy. This book is an effort to explicate it.
+
+Her papers have appeared in *Minds and Machines*, *Climatic Change*, *Synthese* and *Geoscientific Model Development*. She has taught philosophy at the City University of New York.
+
+She lives in New York with her husband and their two young children. She is writing *Unlawful Laws* in the open, one chapter at a time, much of it on her phone, between diaper changes and naps.
+
+- **Homepage:** [dan-li-o.github.io](https://dan-li-o.github.io/)
+- **CV:** [dan-li-o.github.io/cv](https://dan-li-o.github.io/cv/)
+- **Bluesky:** [\@dan-li-o.bsky.social](https://bsky.app/profile/dan-li-o.bsky.social)
+- **ORCID:** [0000-0002-5745-9838](https://orcid.org/0000-0002-5745-9838)

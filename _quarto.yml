@@ -1,5 +1,7 @@
 project:
   type: book
+  post-render:
+    - tools/tidy-sitemap.py   # sitemap lists finished pages only
 
 resources: 
   - widgets/**
@@ -9,6 +11,7 @@ resources:
   - "!widgets/core/tuner.js"
   - css/**
   - assets/**
+  - google58f45f5f357148a5.html   # Google Search Console ownership check; keep
 
 book:
   title: "Unlawful Laws"
@@ -19,6 +22,7 @@ book:
     - index.qmd
     - intro.qmd
     - acknowledgments.qmd
+    - author.qmd
 
     - part: "Part I - When Laws Fail"
       chapters: 
