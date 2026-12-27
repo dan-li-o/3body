@@ -7,3 +7,7 @@ ul-rubber-sheet .rs-track { position: relative; flex: 1 1 auto; min-width: 6rem;
 ul-rubber-sheet .rs-track::before { content: ""; position: absolute; left: calc(50% - .5px); top: 15px; width: 1px; height: 14px; background: var(--ul-ghost); }
 ul-rubber-sheet .rs-track .ul-range { position: relative; }
 ul-rubber-sheet .rs-track span { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); font-family: var(--ul-serif); font-style: italic; font-size: .85rem; line-height: 1; color: var(--ul-grey); pointer-events: none; }
+/* On a phone, Reset stays on the slider's line. */
+ul-rubber-sheet .ul-field { flex-basis: 8rem; }
+ul-rubber-sheet .rs-track { min-width: 4rem; } ul-rubber-sheet .rs-track .ul-range { min-width: 0; }
+@media (max-width: 640px) { ul-rubber-sheet .ul-controls { flex-wrap: nowrap; } ul-rubber-sheet .ul-field { gap: .5rem; } }

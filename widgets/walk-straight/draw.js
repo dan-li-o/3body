@@ -36,7 +36,6 @@ export function drawMap(ctx, c, G, pts, me, word) {
   ctx.strokeStyle = c.ink; ctx.lineWidth = c.line; ctx.lineJoin = ctx.lineCap = 'round';
   ctx.beginPath(); [[0, 0], ...pts, me.p].forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...at(p))); ctx.stroke();
   ring(ctx, c, ...at([0, 0]), 5); arrow(ctx, c, ...at(me.p), Math.atan2(me.f[0], me.f[1]), 5.5);
-  ctx.strokeStyle = c.rule; ctx.lineWidth = c.line * 0.7; ctx.beginPath(); ctx.moveTo(0, G.top - 3); ctx.lineTo(G.w, G.top - 3); ctx.stroke();
   ctx.restore();
 }
 function ring(ctx, c, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = c.paper; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = c.line; ctx.stroke(); }
@@ -89,7 +88,6 @@ export function drawGround(ctx, c, G, w, { me, trail, stops, stones, e, turn, wo
     }
     ctx.globalAlpha = 1;
   }
-  if (e < 1) { ctx.globalAlpha = 1 - e; ctx.setLineDash([5, 5]); ctx.strokeStyle = c.ghost; ctx.lineWidth = c.line * 0.7; ctx.beginPath(); ctx.arc(G.cx, G.cy, G.r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
   ctx.fillStyle = c.ghost;
   for (const s of stones ?? flatPebbles(me.p, Math.min(9, C.reach))) {
     if (s.keep !== undefined && s.keep > lerp(1, 0.12, e)) continue;

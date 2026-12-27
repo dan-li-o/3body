@@ -1,6 +1,6 @@
 // Reach the Edge: drawing. The disk and the plain themselves are in ../diskoland/scene.js.
 import { shrink, outside, RULER } from '../engines/disko.js';
-import { TAU, alpha, italic, TALL, person, drawMap, drawGround } from '../diskoland/scene.js';
+import { TAU, alpha, italic, sans, TALL, person, drawMap, drawGround } from '../diskoland/scene.js';
 
 export function layout(w, h) {
   const fs = Math.max(14, Math.min(17, w / 40));
@@ -20,10 +20,10 @@ export function drawScene(ctx, c, G, { w, way, hint, words, dance = null, dpr = 
   // ----- what she sees
   const seenAt = drawGround(ctx, c, V, { w, way, dance });
   // ----- words: whose picture it is, and what each ruler says
-  const steps = Math.floor(w.units / RULER + 1e-6), P = words.way.replace('{p}', share(o.gap)), Q = words.steps.replace('{n}', steps); italic(ctx, G.fs); ctx.textBaseline = 'middle';
-  const put = (t, x, y, col, align) => { ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(t, x, y); };
-  if (G.side) { put(words.outside, 0, 10, c.grey, 'left'); put(P, G.w, A.y + R - 6, c.ink, 'right'); put(words.beside, 0, V.y + 10, c.grey, 'left'); put(Q, G.w, V.y + 10, c.ink, 'right'); }
-  else { put(words.outside, A.x, A.y - R - G.fs * 0.9, c.grey, 'center'); put(P, A.x, A.y + R + G.fs, c.ink, 'center'); put(words.beside, V.cx, A.y - R - G.fs * 0.9, c.grey, 'center'); put(Q, V.cx, A.y + R + G.fs, c.ink, 'center'); }
+  const steps = Math.floor(w.units / RULER + 1e-6), P = words.way.replace('{p}', share(o.gap)), Q = words.steps.replace('{n}', steps); ctx.textBaseline = 'middle'; ctx.fillStyle = c.grey;
+  const put = (t, x, y, face, align) => { face(ctx, G.fs); ctx.textAlign = align; ctx.fillText(t, x, y); };
+  if (G.side) { put(words.outside, 0, 10, italic, 'left'); put(P, G.w, A.y + R - 6, sans, 'right'); put(words.beside, 0, V.y + 10, italic, 'left'); put(Q, G.w, V.y + 10, sans, 'right'); }
+  else { const top = A.y - R - G.fs * 0.9, low = A.y + R + G.fs; put(words.outside, 0, top, italic, 'left'); put(P, A.x, low, sans, 'center'); put(words.beside, V.x, top, italic, 'left'); put(Q, V.x + V.w, top, sans, 'right'); }
   if (hint) { italic(ctx, G.fs + 1); ctx.fillStyle = c.accent; ctx.textAlign = 'left'; const [x, y] = seenAt.at([0, 0], TALL / 2); ctx.strokeStyle = c.paper; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(hint, x + 24, y); ctx.fillText(hint, x + 24, y); }
   ctx.restore();
 }

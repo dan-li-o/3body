@@ -74,6 +74,24 @@ thing the reader must notice (often "yours"); trails and ghosts fade rather
 than cut off; colours and weights only from `tokens.css`; controls quiet but
 real, 44 px touch areas, visible focus.
 
+**The same everywhere** (settled on the eight Ch2 figures, Dan, 2026-12-27)
+- **Name of a picture** ("from outside", "your map"): grey serif italic, at its
+  top left. Never orange, black or centred.
+- **Live number in a picture** ("41 rulers walked"): small grey sans.
+- **Hint** ("drag a corner"): orange serif italic, at the bottom right, unless it
+  points at the thing; gone after the first use.
+- **Orange is for one thing:** the reader's own walker, or the light, or the line
+  to watch. Other people and things are ink or grey.
+- **A region of possibilities is a shade** (the accent at about 17%), not a
+  bundle of lines.
+- **No tinted ground, no dividing rules, no scenery** that does not show the point:
+  if a tree can go and the point stays, it goes.
+- **The quiet button at the right is always "Reset".**
+- **Counts agree:** numbers shown in a picture must add up to the number in the
+  status line.
+- **A person:** a dot in Flatland, an arrowhead seen from above when the way it
+  faces matters, a small figure seen from the side.
+
 **Words** — one invitation line above; a status line that narrates in plain
 words (`StatusLine`: standing state + passing remarks, never flickering);
 one closing line. Dry wit is welcome where it makes the argument.

@@ -5,13 +5,14 @@ export const TAU = 2 * Math.PI, clamp = (v) => Math.max(0, Math.min(1, v));
 export const alpha = (hex, a) => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 export const blend = (p, q, t) => { const n = (h) => { const v = parseInt(h.replace('#', '').slice(0, 6), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; }, A = n(p), B = n(q); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 export const italic = (ctx, px) => { ctx.font = `italic ${px}px "EB Garamond", serif`; };
+export const sans = (ctx, px) => { ctx.font = `${px * 0.92}px "Source Sans 3", system-ui, sans-serif`; };   // live numbers
 // Heights and lengths by their rulers, in units.
 export const HOME = [0.2, -0.17];   // where in the town the middle of the disk is: in the open, not on a doorstep
 export const TALL = 0.056, HOUSE = 0.085, TREE = 0.06, EYE = { up: 0.125, behind: 0.27 };
 
 // Everything stands upright; u is a unit of its own size, in pixels.
 function house(ctx, c, x, y, u) {   // 2u tall
-  if (u < 0.35) return;
+  if (u < 0.6) return;
   ctx.fillStyle = c.paper; ctx.strokeStyle = c.grey; ctx.lineWidth = Math.min(1.5, u * 0.16); ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(x - u, y); ctx.lineTo(x - u, y - 1.1 * u); ctx.lineTo(x, y - 2 * u); ctx.lineTo(x + u, y - 1.1 * u); ctx.lineTo(x + u, y); ctx.closePath(); ctx.fill(); ctx.stroke();
   if (u > 3) { ctx.beginPath(); ctx.moveTo(x - 0.25 * u, y); ctx.lineTo(x - 0.25 * u, y - 0.7 * u); ctx.lineTo(x + 0.25 * u, y - 0.7 * u); ctx.lineTo(x + 0.25 * u, y); ctx.stroke(); }
@@ -41,14 +42,15 @@ export function person(ctx, c, x, y, u, stride, dance = null) {   // 10.5u tall
   go([-1.7, 0], p.lk, [p.hip, 3.9], p.rk, [1.7, 0]); go([p.hip, 3.9], n); go(p.lh, p.le, n, p.re, p.rh); ctx.stroke();
   ctx.beginPath(); ctx.arc(x + p.hip * 0.1 * u, y - 8.9 * u, 1.55 * u, 0, TAU); ctx.fill();
 }
-// The town in the disk never changes: drawn once, and again only when the size or the theme changes.
+// The town in the disk: houses only, so that nothing competes with their shrinking. Drawn once, and again only when the
+// size, the theme or the roads change. clear: paths in the disk that no house may stand on.
 const sheets = new Map();
-export function map(c, G, far, dpr) {
-  const key = [G.R, dpr, c.ink].join(); if (sheets.has(key)) return sheets.get(key);
+export function map(c, G, far, dpr, clear = []) {
+  const key = [G.R, dpr, c.ink, ...clear.map((L) => [L[0], L[L.length >> 1], L.at(-1)].flat().map((v) => v.toFixed(3)))].join(); if (sheets.has(key)) return sheets.get(key);
   const cv = document.createElement('canvas'), S = 2 * G.R + 4; cv.width = cv.height = Math.round(S * dpr); const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   const m = S / 2, R = G.R, g = ctx.createRadialGradient(m, m, 0, m, m, R); g.addColorStop(0, alpha(c.accent, 0.13)); g.addColorStop(0.8, alpha(c.accent, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m, m, R, 0, TAU); ctx.fill();
-  const things = [...far.trees.map((z) => [z, tree, 0.75]), ...far.houses.map((z) => [z, house, 1])].sort((p, q) => q[0][1] - p[0][1]);
-  for (const [z, f, k] of things) f(ctx, c, m + z[0] * R, m - z[1] * R, R * 0.072 * k * shrink(z));   // signs, as on any map: drawn larger than life
+  const inTheWay = (z, u) => clear.some((L) => L.some((p, i) => i % 4 === 0 && Math.hypot((p[0] - z[0]) * R, (p[1] - z[1]) * R - u) < u * 1.3 + 19));
+  for (const z of [...far.houses].sort((p, q) => q[1] - p[1])) { const u = R * 0.072 * shrink(z); if (!inTheWay(z, u)) house(ctx, c, m + z[0] * R, m - z[1] * R, u); }   // signs, as on any map: drawn larger than life
   ctx.strokeStyle = c.ink; ctx.lineWidth = c.line; ctx.beginPath(); ctx.arc(m, m, R, 0, TAU); ctx.stroke();
   if (sheets.size > 5) sheets.clear(); sheets.set(key, cv); return cv;
 }
@@ -58,13 +60,13 @@ export function map(c, G, far, dpr) {
 let far, near;
 export function theTown() {
   if (!far) {
-    const T = town(5.8), slid = (L) => L.map((z) => to(HOME, z)), N = town(5), few = N.tiles.slice(0, 24);
-    far = { houses: slid(T.houses), trees: slid(T.trees) };
-    near = { houses: N.houses, trees: [...N.trees, ...scatter([0.17, 0.06], N.tiles.slice(0, 260), 4.4)], tufts: [[0.07, 0.02], [0.11, -0.05], [0.16, 0.1], [0.2, -0.02], [0.24, 0.05], [0.13, 0.03], [0.26, -0.08]].flatMap((z) => scatter(z, few, 1.9)) };
+    const T = town(5.8), slid = (L) => L.map((z) => to(HOME, z)), N = town(5);
+    far = { houses: slid(T.houses) };
+    near = { houses: N.houses, trees: [...N.trees, ...scatter([0.17, 0.06], N.tiles.slice(0, 260), 4.4)].filter((_, i) => i % 2) };
   }
   return { far, near };
 }
-export function drawMap(ctx, c, { x, y, R }, dpr) { const S = 2 * R + 4; ctx.drawImage(map(c, { R }, theTown().far, dpr), x - S / 2, y - S / 2, S, S); }
+export function drawMap(ctx, c, { x, y, R }, dpr, clear) { const S = 2 * R + 4; ctx.drawImage(map(c, { R }, theTown().far, dpr, clear), x - S / 2, y - S / 2, S, S); }
 
 // What the walker w sees over a shoulder, facing `way`: a plain with no end. roads: [{ L, R, planks, fill, line }], as
 // places in the whole disk; more: other people and things, [{ z (as the walker sees it), high, draw(x, y, tall) }].
@@ -73,8 +75,6 @@ export function drawGround(ctx, c, V, { w, way, dance = null, eye: E = EYE, road
   ctx.save(); ctx.beginPath(); ctx.rect(V.x, V.y, V.w, V.h); ctx.clip();
   const eye = { ...E, way }, level = V.sky + horizon(0, eye) * V.F, at = (s) => [V.cx + s.x * V.F, level - s.y * V.F];
   const line = Array.from({ length: 25 }, (_, i) => { const x = (i / 24 - 0.5) * V.w / V.F; return at({ x, y: horizon(x, eye) }); });
-  const g = ctx.createLinearGradient(0, V.sky, 0, V.y + V.h); g.addColorStop(0, alpha(c.ink, 0.015)); g.addColorStop(1, alpha(c.ink, 0.075)); ctx.fillStyle = g;
-  ctx.beginPath(); line.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...p)); ctx.lineTo(V.x + V.w, V.y + V.h); ctx.lineTo(V.x, V.y + V.h); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = c.ghost; ctx.lineWidth = c.line * 0.5; ctx.beginPath(); line.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...p)); ctx.stroke();
   for (const r of roads) {
     const see = (p) => sight(seen(w.disk, p), 0, eye), Ls = r.L.map(see), Rs = r.R.map(see); ctx.fillStyle = r.fill; ctx.beginPath();
@@ -83,17 +83,17 @@ export function drawGround(ctx, c, V, { w, way, dance = null, eye: E = EYE, road
     ctx.beginPath(); for (const [l, q] of r.planks) { const a = see(l), b = see(q); if (a.far > 0.06 && b.far > 0.06 && Math.abs(at(a)[1] - level + horizon(a.x, eye) * V.F) > 1.2) { ctx.moveTo(...at(a)); ctx.lineTo(...at(b)); } } ctx.stroke();
   }
   const pale = blend(c.ghost, c.paper, 0.45), items = [], add = (z, kind, high) => { const s = sight(z, 0, eye); if (s.far < 0.1) return; const [x, y] = at(s), tall = (sight(z, high, eye).y - s.y) * V.F; if (tall < 0.5 || x < V.x - tall * 2 || x > V.x + V.w + tall * 2) return; items.push({ x, y, tall, kind, far: s.far }); };
-  for (const z of near.tufts) add(seen(w.tile, z), 'tuft', 0.014);
   for (const z of near.trees) add(seen(w.tile, z), 'tree', TREE);
   for (const z of near.houses) add(seen(w.tile, z), 'house', HOUSE);
   for (const z of w.trail) add(z, 'print', 0.013);
   for (const m of more) { const s = sight(m.z, 0, eye); if (s.far > 0.1) { const [x, y] = at(s); items.push({ x, y, tall: (sight(m.z, m.high, eye).y - s.y) * V.F, kind: 'more', far: s.far, draw: m.draw }); } }
   add([0, 0], 'her', TALL);
   items.sort((p, q) => q.far - p.far);
+  const hers = Math.sinh(E.behind);
   for (const { x, y, tall, kind, far: f, draw } of items) {
-    ctx.globalAlpha = kind === 'her' || kind === 'more' ? 1 : clamp((f - 0.1) / 0.1) * clamp(tall / 2.2) * (f < Math.sinh(E.behind) - 0.005 && kind !== 'print' ? 0.45 : 1);   // what passes between her and us turns faint
+    // nothing comes between her and us: a house or a tree fades out as she passes it
+    ctx.globalAlpha = kind === 'her' || kind === 'more' ? 1 : clamp((f - 0.1) / 0.1) * clamp(tall / 2.2) * (kind === 'print' ? 1 : clamp((f - hers) / 0.12));
     if (kind === 'more') draw(x, y, tall); else if (kind === 'house') house(ctx, c, x, y, tall / 2); else if (kind === 'tree') tree(ctx, c, x, y, tall / 2, pale);
-    else if (kind === 'tuft') { ctx.strokeStyle = c.ghost; ctx.lineWidth = Math.min(1.4, tall * 0.2); ctx.beginPath(); for (const k of [-0.5, 0, 0.5]) { ctx.moveTo(x, y); ctx.lineTo(x + k * tall, y - tall * (k ? 0.8 : 1)); } ctx.stroke(); }
     else if (kind === 'print') { ctx.fillStyle = alpha(c.accent, 0.55); ctx.beginPath(); ctx.ellipse(x, y, tall * 0.42, tall * 0.18, 0, 0, TAU); ctx.fill(); }
     else if (!ruler) person(ctx, c, x, y, tall / 10.5, stride, dance);
     else {   // she, and beside her on the ground the ruler, one step long

@@ -1,6 +1,6 @@
 // The Rubber Sheet: drawing. Canvas 2D, CSS pixels. Above, the sum on a scale; below, the sheet.
 import { EDGE, place, kind } from '../engines/sheet.js';
-const TAU = 2 * Math.PI, RINGS = 12, SPOKES = 48;
+const TAU = 2 * Math.PI, RINGS = 18, SPOKES = 72;
 const rgb = (hex) => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const alpha = (hex, a) => `rgba(${rgb(hex).join(',')},${a})`;
 const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join(',')})`; };
@@ -57,13 +57,13 @@ export function drawSheet(ctx, c, G, cam, t, tri, { held = -1, hint = '', turn =
     const q = [grid[i][j], grid[i + 1][j], grid[i + 1][j1], grid[i][j1]], a = q[2].map((v, k) => v - q[0][k]), b = q[3].map((v, k) => v - q[1][k]);
     const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n), top = cam.deep(n) > 0;
     const light = Math.abs(n[0] * -0.4 + n[1] * 0.3 + n[2] * 0.87) / l;
-    items.push({ d: q.reduce((s, p) => s + cam.deep(p), 0) / 4, q, tone: mix(c.paper, c.ink, 0.045 + 0.3 * (1 - light) + (top ? 0 : 0.1)) });
+    items.push({ d: q.reduce((s, p) => s + cam.deep(p), 0) / 4, q, tone: mix(c.paper, c.ink, 0.03 + 0.13 * (1 - light) + (top ? 0 : 0.05)) });
   }
   // rings and spokes printed on the rubber, and the sheet's own edge
   for (let i = 0; i < RINGS; i++) for (let j = 0; j < SPOKES; j++) {
-    const p = grid[i][j], q = grid[i + 1][j], r = grid[i + 1][(j + 1) % SPOKES], put = (a, b, edge) => items.push({ d: (cam.deep(a) + cam.deep(b)) / 2 + 0.08, a, b, edge, print: true });
-    if (j % 4 === 0 && (i > 1 || j % 12 === 0)) put(p, q);
-    if ((i + 1) % 3 === 0) put(q, r, i === RINGS - 1);
+    const p = grid[i][j], q = grid[i + 1][j], r = grid[i + 1][(j + 1) % SPOKES], put = (a, b, edge) => items.push({ d: (cam.deep(a) + cam.deep(b)) / 2 + (edge ? 0.2 : 0.08), a, b, edge, print: true });
+    if (j % 9 === 0) put(p, q);
+    if ((i + 1) % 6 === 0) put(q, r, i === RINGS - 1);
   }
   const segs = tri.sides.flatMap((s) => s.pts.slice(1).map((p, k) => [s.pts[k], p]));
   for (const [a, b] of segs) items.push({ d: (cam.deep(a) + cam.deep(b)) / 2 + 0.13, a, b });
@@ -85,7 +85,7 @@ export function drawSheet(ctx, c, G, cam, t, tri, { held = -1, hint = '', turn =
     sans(ctx, 14.5, 600); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeStyle = c.paper; ctx.lineWidth = 4; const s = `${Math.round(tri.angles[k])}°`; ctx.strokeText(s, X, Y); ctx.fillStyle = c.ink; ctx.fillText(s, X, Y);
   });
   ctx.fillStyle = c.accent; italic(ctx, G.fs + 1); ctx.textBaseline = 'middle';
-  if (hint) { ctx.textAlign = 'left'; ctx.fillText(hint, 0, G.h - 14); }
+  if (hint) { ctx.textAlign = 'right'; ctx.fillText(hint, G.w - 2, G.h - 14); }
   if (turn) { ctx.textAlign = 'right'; ctx.fillText(turn, G.w - 2, G.h - 14); }
   ctx.restore();
 }

@@ -26,7 +26,7 @@ class ReachTheEdge extends ULWidget {
     almost: 'From outside, she is almost there. To her, the horizon is as far as ever.',
     never: 'She can walk for ever. There is always as much ahead of her as before.',
     outside: 'from outside', beside: 'what she sees', way: '{p} of the way', steps: '{n} rulers walked',
-    walk: 'Keep walking', stop: 'Stop', reset: 'Start again', hint: 'press to walk',
+    walk: 'Keep walking', stop: 'Stop', reset: 'Reset', hint: 'press to walk',
   } };
   mount() {
     const t = (k) => this.t(k);

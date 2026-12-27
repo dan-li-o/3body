@@ -1,93 +1,378 @@
 ---
 title: "Induction on edge"
-description: "The shooter and farmer hypotheses from The Three-Body Problem, Russell's turkey, Hume's problem of induction and Poincaré's geometry: why past patterns can't prove the future."
+description: "Why past patterns can't prove the future: Russell's turkey, Hume's problem, Poincaré's disk and Einstein's clocks, starting from the shooter and the farmer in The Three-Body Problem."
 ---
 
-All night long, Wang Miao dreamed of pool balls. They flew in the dark without any patterns. He woke up in a sweat and thought of the shooter hypothesis and the farmer hypothesis, something that the members of the Frontiers of Science often discussed. Both involve the fundamental nature of the laws of the universe. 
+All night long, Wang Miao dreamed of pool balls. They flew in the dark without any pattern. He woke up in a sweat and thought of the shooter hypothesis and the farmer hypothesis, which the members of the Frontiers of Science often discussed. Both are about the fundamental nature of the laws of the universe.
 
 > In the shooter hypothesis, a good marksman shoots at a target, creating a hole every ten centimeters. Now suppose the surface of the target is inhabited by intelligent, two-dimensional creatures. Their scientists, after observing the universe, discover a great law: "There exists a hole in the universe every ten centimeters." They have mistaken the result of the marksman's momentary whim for an unalterable law of the universe.
 >
-> The farmer hypothesis, on the other hand, has the flavor of a horror story: Every morning on a turkey farm, the farmer comes to feed the turkeys. A scientist turkey, having observed his pattern to hold without change for almost a year, makes the following discovery: "Every morning at eleven, food arrives." On the morning of Thanksgiving, the scientist announces this law to the other turkeys. But that morning at eleven, food doesn't arrive; instead, the farmer comes and kills the entire flock.
+> The farmer hypothesis, on the other hand, has the flavor of a horror story: Every morning on a turkey farm, the farmer comes to feed the turkeys. A scientist turkey, having observed his pattern to hold without change for almost a year, makes the following discovery: "Every morning at eleven, food arrives." On the morning of Thanksgiving, the scientist announces this law to the other turkeys. But that morning at eleven, food doesn't arrive; instead, the farmer comes and kills the entire flock.^[@liu2016three [p. 74].]
 
 Wang felt the ground beneath his feet shift like quicksand. Everything seemed to wobble and sway. What was it about these two hypotheses that made Wang faint?
 
-## Inductivist Turkey
+## Inductivist Turkey {#sec-inductivist-turkey}
 
-The farmer hypothesis borrows from Bertrand Russell’s cruel parable of chicken---fed every day until the morning it becomes dinner. The turkey scientist did nothing “wrong.” He observed, and he observed diligently. Each morning’s meal seemed to confirm the law: at eleven, food arrives. The more he recorded, the stronger his confidence grew. Until confidence itself was his undoing.
+The farmer hypothesis borrows from Bertrand Russell's cruel parable of the chicken, fed every day until the morning it becomes dinner.^[@russell1912problems, chapter 6, "On Induction." The turkey, often still credited to Russell, comes from later retellings, among them Alan Chalmers's in *What Is This Thing Called Science?* [-@chalmers1976thing], where the turkey dies on Christmas Eve. Nassim Nicholas Taleb made it famous again in *The Black Swan* [-@taleb2007swan].] The turkey scientist did nothing "wrong." He observed, and he observed diligently. Each morning's meal seemed to confirm the law: at eleven, food arrives. The more he recorded, the stronger his confidence grew, until confidence itself was his undoing.
 
-This is induction in its rawest form: the animal instinct that tomorrow will echo today. The more we see, the stronger the habit grips us. A thousand sunrises persuade us of the next. A thousand billiard shots reassure us of Newton’s mechanics. A thousand experiments across every branch of physics harden our trust in Noether’s theorem---that symmetry begets conservation. All of these, fundamentally, is no different from "at eleven, food arrives." As Russell quipped, “Our instincts certainly cause us to believe that the sun will rise tomorrow, but we may be in no better a position than the chicken which unexpectedly has its neck wrung.”
+This is [induction]{.term} in its rawest form: the expectation that tomorrow will echo today. Even animals have it, by instinct. A thousand sunrises persuade us of the next. A thousand shots on a pool table reassure us of Newton's mechanics. Take away the telescope and the pool cue, and both make the same move as "at eleven, food arrives." As Russell quipped, "Our instincts certainly cause us to believe that the sun will rise tomorrow, but we may be in no better a position than the chicken which unexpectedly has its neck wrung."
 
-At the shallowest level, the story teaches that induction is fallible: expectation built from repetition can betray. To rely on induction blindly is to live as animals do—entranced by habit, unarmed against surprise. The cruelty of the farmer is philosophy’s reminder: what feels like law may only be routine, one axe-blow away from collapse. 
-
-Induction can go wrong---not a revelation that philosophy is proud to offer. The real lesson cuts deeper. Hume drew a brutal conclusion: reason has no authority here. Habit does. We are animals of expectation, not creatures of proof. We are not guided by reason but by psychological inertia. And here is why. 
-
-## Hume’s Problem 
-
-Induction is the act of reasoning from repeated past observations to expectations about the future---to expect tomorrow will echo today. Philosophy calls it a form of logic, yet there is no proof---it is muscle memory dressed as credence. 
-
-David Hume stripped induction to its bare bones. *Why* trust induction? He asked. One might say, "because it has worked in the past." But this answer relies on induction again---the very act of reasoning on trial. A circular argument, like a snake swallowing its own tail. 
-
-Another answer, "because nature resembles itself." But how do we know? Because it always has. Once more, the circle closes. 
-
-To break the circle, we have to stop somewhere. Either we fully embrace induction, no question asked; or we accept, without further doubt, that nature resembles itself---the Principle of the Uniformity of Nature. Either way, we are placing a bet. We wager that the world is consistent across space and time so that induction can help us learn something useful from this consistent world. 
-
-To believe in science is to place such a bet. That symmetry is not a trick and gives us conservation---Noether's Theorem. That invariance will endure beneath noise---Uniformity Principle. That regularity outruns randomness---the law of large numbers. It is faith disguised as laws. Philosopher C. D. Broad concludes, induction is "the glory of science and the scandal of philosophy." 
-
-Uniformity of nature is the invisible credit card science swipes every day, with no guarantee the bank won't suddenly decline. In the end, we are no different from the turkey scientist, and we might very well get our necks wrung when nature ceases behaving uniformly. This is why Wang Miao staggered---he glimpsed that science rests not on proof, but on habit, or worse, on faith, as fragile as a turkey's routine. 
-
-## The Flatland Perspective
-
-If uniformity is not a law but a bet, what abyss does that open? The farmer hypothesis includes a farmer, a powerful being who can change any laws in turkey science at a whim. But at least, turkey scientists, if they survive, can observe the farmer's axe and learn that their "laws of nature" were conditional all along. 
-
-The shooter hypothesis suggests a worse possibility---the imperceptibility of such an omnipotent being. 
-
-When the shooter casually changes his shots, all that 2D scientists can observe is that the distance between “holes” changes. What are these observations like? 
-
-::: {.todo}
-Old widget removed (2026-11-23): `flat-rotate` (Flatland shape rotation). Rebuild it on the new widget core (`widgets/`), then restore this paragraph and a `wid` block.
-Paragraph that introduced it: "Now try it yourself. What do you see? A line? An ellipse? Science is built on such shadows."
-Caption was: "Imagine you are a Flatland scientist."
+::: {.column-margin}
+*Induction*: learning from what has happened to infer what will happen, or from the cases we have seen to the ones we have not. Every forecast, every lab result we expect to hold tomorrow, and every prediction made by a machine that learns from data is a result of induction.
 :::
 
-Edwin Abbott made the point in his *Flatland* (1885): a coin becomes a circle from above, an oval at an angle, a line at the edge. Flatlanders see only the line, never the circle. 
+Induction can go wrong: not a revelation that philosophy is proud to offer. The real lesson cuts deeper. The turkey was not just unlucky. He had no good reason to expect breakfast in the first place, and neither do we. Instinct is not a good reason for belief. Here is why.
 
-Flatland scientists lack words for circles or holes. Those are three‑dimensional luxuries. To them, a shooter’s hole is not a circle but an edge—an irregular boundary where things vanish. A line that swallows matter and light. 
+## Hume's Problem {#sec-humes-problem}
 
-Observation is tethered to perspectives.
+Why trust induction? The Scottish philosopher David Hume asked that question in the eighteenth century, and to the dismay of generations of philosophers after him, he could not find a good answer.^[The argument is in the *Treatise* [@hume2000treatise, Book 1, Part 3], and more briefly in *An Enquiry Concerning Human Understanding* [@hume1748enquiry, section 4].]
 
-## Plane vs. Sphere
+Could logic alone tell us that the sun will rise tomorrow? No. Whether the sun rises is a question about the sun and about tomorrow, not about logic. Nothing about a dark morning is a contradiction. It is just hard to imagine. By contrast, a New York bus that comes late takes no imagination at all. A New York winter without snow takes some. A morning without a sunrise takes a great deal. What separates the three is their track record. The bus has let us down many times, and the sun never has. Our imagination about the future is bounded largely by our experience, much like the turkey that expects breakfast, or the physicists who expected symmetry.
 
-For the flatlanders, geometry isn’t a system of axioms—it’s instinct. They live in the flat, breathe it, never question it. Every triangle they draw closes perfectly; every straight line feels honest. To them, flatness isn’t an assumption—it’s the air they breathe, the rhythm of their universe. Only from above would anyone suspect the ground itself might be curved.
+Then let experience decide. Here is the argument, one step at a time.
 
-They might picture themselves living in what we call a **Euclidean** plane, an infinite marble floor—smooth, predictable, obedient. Draw two straight lines and they will never meet, no matter how far they run. Triangles close neatly—their angles always summing to 180°; the world behaves. It’s the geometry we inherit without knowing, the quiet default of our thinking—even in middle school, we learned it without question: parallel lines never meet, and space feels obediently flat, both on paper and in our three‑dimensional imagination.
+1. The sun has risen every morning so far.
+2. Tomorrow will be like the mornings so far.
+3. So the sun will rise tomorrow.
 
-From the shooter’s perch, things might look completely different. What the flatlander calls straight, the shooter sees as curved; what they call certainty, he calls projection. The surface itself might swell and bow, following **Riemannian** geometry, a curved world where straight lines bend and the rules of triangles change. On a sphere, for instance, the shortest paths ("geodesics") curve along the surface, and the angles of a triangle can add up to more than 180°. To a flatlander, these deviations are invisible; every triangle still looks straight. To the shooter, the distortion is obvious.
+Step 2 does all the work. Why believe it? "Because every day so far has turned out like the days before it." Look closely at that answer. It uses the past to vouch for the future, which is exactly what step 2 was supposed to justify. We have tried to prove induction by using induction.
 
-::: {.todo}
-Old widget removed (2026-11-23): `flatland` (Euclidean vs. Riemannian explorer). Rebuild it on the new widget core, then restore this paragraph and a `wid` block after the next one.
-Paragraph that introduced it: "In the widget below, you can toggle between these two geometries—Euclidean and Riemannian—and witness how the same world appears under different assumptions. Draw a line. Make a triangle. Send Johnny the Walker on this flatland to keep going straight. See what happens from these two views respectively."
-Caption was: "Observation in different geometry from different perspectives."
+::: {.column-margin}
+"Like" the days before it, but in what way? No two mornings are the same in every respect. Chapter 1 asked you to keep an eye on the word "same." Keep the other eye on "like."
 :::
 
-What looks law‑like and straight from within may curve and warp from above.
+We could reach for something bigger: nature is uniform, so tomorrow will be like today. But how do we know that nature is uniform? Because it has been uniform so far. The same move again. Induction is reasonable only if nature is uniform, and we believe nature is uniform only because induction has worked. This is the circle that Hume pointed out, like a snake swallowing its own tail.
 
-## Geometry as Convention
+Proofs do not rescue us, either. We have met two great ones. Bernoulli proved that averages settle down, if every toss is a fair copy of every other. Noether proved that energy is conserved, if the laws are the same today as tomorrow. A proof carries us from its starting point to its conclusion. It does not prove the starting point. And whether the world honors that "if" is exactly what Hume was asking.
 
-Wang’s vertigo deepens: if geometry itself can change with perspective, what else can? Henri Poincaré once asked the same question and reached a scandalous answer—that geometry is not discovered but chosen. The shape of space is a matter of convenience, not truth.
+To break the circle, we have to stop at one end and accept it without proof. Accept that nature is uniform, and induction becomes a smart move. Thus knowledge can accumulate. We do it all the time, whether or not we are aware of it. I drop my daughter off at school at nine because nine was right yesterday; I do not call the teacher every morning to check. Ding Yi expects his pool ball to roll the same way here as over there. Bernoulli's coin is assumed to be a fair copy of itself, toss after toss. And a machine that learns from last year's data assumes that next year will look like last year. A starting point like the uniformity of nature, one we cannot prove and cannot do without, is called a [postulate]{.term}. The hope we met under three names now has a name for the job it does.
 
-We measure, compare, and claim that rulers stay constant, yet the decision to treat space as Euclidean or curved is a convention—a bet on simplicity and convenience. The difference between straight and curved is not in nature but in our bookkeeping. 
-
-[Now try another widget.]{.todo} This was Poincaré's thought experiment. Flatlanders now live on a disk, but with a special caveat. As one moves away from the center towards the periphery, everything---including one's own size and the ruler in hand---shrinks. 
-
-::: {.todo}
-Old widget removed (2026-11-23): `disk` (Poincaré disk). Rebuild it on the new widget core, then restore a `wid` block here and the hidden "Now try another widget." above.
-Caption was: "Poincarites that live on a disk. Everything shrinks as they move away from the center."
+::: {.column-margin}
+A *postulate* is a guess of a special kind. We cannot test it without assuming it first, and we cannot get started without it. Every other guess stands on it.
 :::
 
-In our view, flatlanders live on a disk, flat, bounded, except that things shrink as they move away from the center; In the flatlander’s view, they live in an infinite and unbounded world. Both systems work, each internally consistent. The only test of geometry is usefulness.
+We hold on to the uniformity of nature tightly. Even if the sun did not rise tomorrow, we would question our observations: our eyes, our telescopes, our satellites. We might even question our old belief that the sun rises every day. We would seldom question the uniformity of nature. Remember the ghost particle. When energy went missing in beta decay, few physicists were willing to doubt the law, let alone the symmetry behind it. Pauli would sooner imagine a particle that no one could see.
 
-This was Poincaré’s quiet revolution. The laws we take as fundamental are often the shorthand of creatures limited by their vantage point. Experiment does not reveal which geometry is true, only which is comfortable. As he wrote, “[Experiment] tells us not what is the truest, but what is the most convenient geometry.”
+If neither logic nor experience can justify induction, what keeps us going? Habit, said Hume. We are animals of expectation, not creatures of proof.
 
-[Try toggling the above widgets again.]{.todo} What you see is not two worlds, but two grammars for describing one. Euclidean geometry tells a simple story of flat obedience; Riemannian, a more complex tale of curvature and connection. Neither owns reality—they are translations. And every science, whether physics or cosmology, writes its truths in one dialect or another.
+Maybe that is why the philosopher C. D. Broad, at a celebration of Francis Bacon in 1926, called inductive reasoning "the glory of Science" and "the scandal of Philosophy" in the same breath.^[@broad1926bacon [p. 67], an address at the Bacon tercentenary. He closes by hoping that "Inductive Reasoning, which has long been the glory of Science, will have ceased to be the scandal of Philosophy." The often-quoted line "Induction is the glory of science and the scandal of philosophy" is a paraphrase.] The uniformity of nature is the invisible credit card that science swipes every day, with no guarantee that the bank will not suddenly decline. This is why Wang Miao staggered. He glimpsed that science rests not on proof but on mere habit, as fragile as a turkey's routine.
 
-To the shooter, the world curves; to the flatlander, it doesn’t. Both are right, and both are wrong. That is the quiet horror Poincaré handed down to modern science: even the ground beneath reason can be merely a matter of convention.
+## The Shooter's Edge {#sec-shooters-edge}
+
+The farmer can change the laws of turkey science on a whim. But at least he shows himself in the end. The turkeys, if any survive, can see his axe and learn that their "laws of nature" were conditional all along.
+
+The shooter is worse, because he never appears to the two-dimensional scientists. When he changes his aim, all they can observe is that the distance between the holes has changed.
+
+What would that look like from inside? In *Flatland* (1884), Edwin Abbott asks his readers to put a penny on a table.^[@abbott1884flatland, section 1.] From above, it is a circle. Lower your eye toward the table, and the circle flattens into an oval. Bring your eye level with the edge of the table, and only a straight line is left. That last view is the only one a Flatlander ever has.
+
+Now you try. Something is passing through Flatland. Walk around it: north, south, east, west. Slide time forward and back. What is it? Make your guess before you turn it around in the third dimension.
+
+::: {#wid-flatland}
+{{< widget flatland alt="Above, the thin line a Flatlander sees. Below, the ground from above: a walker, and a hidden round patch with a question mark that something is passing through." >}}
+
+**What Passed Through?** From inside, a solid is a shape that changes for no reason you can see.
+:::
+
+::: {.column-margin}
+To work out the whole from a slice of it is a trick worth remembering. In Chapter 5, the mathematician Henri Poincaré slices through the motion of three bodies to find order, and chaos.
+:::
+
+If you guessed wrong, do not feel bad. And if you guessed right, remember that you had help. You already knew that there was a third dimension to guess about. No Flatlander does.
+
+So to a Flatlander, the shooter's hole does not look like a hole. It is an edge, a line where matter and light vanish, something like what we call a black hole. Observation is tethered to perspective.
+
+The Flatland scientists are smart, and they get to work. They walk all the way around the edge, measure it, and conclude that it is round, like hikers circling the rim of a volcano who can never look down into it. They send in probes, and the probes disappear. They know how to bend a line, so they come up with wild theories about folded space. They map hole after hole and announce a great law: one every ten centimeters. All of this is nothing but good science.
+
+But there is a question they do not even know how to ask: which direction did the hole come from? The bullet came *through*, and nothing in Flatland goes through anything. The Flatlanders have north, south, east, and west. They have no up or down.
+
+It would take an extraordinary imagination to propose a shooter outside their world. Indeed, it would look like more than imagination: superstition, even. And if someone did propose him, what could Flatland science do with the hypothesized shooter? If the spacing of the holes ever changed, they would notice. But nothing they observe could tell them whether a shooter had changed his mind or their law had simply changed. We have found the boundary of Flatland science. However smart its scientists are, everything they can learn is bounded by the experiences they have in their world.
+
+So is everything we can learn. Could our physicists be the two-dimensional scientists, mistaking a shooter's whim for the laws of nature? How would we know? Science cannot say yes, and it cannot say no, based purely on what we can observe in this world. For an answer, we would have to go back to where people looked before science, to the religious and the supernatural. Unless, of course, the shooter sends us a message.^[Fair warning, if you have not finished the novel: this note gives away its last chapters. The message comes by sophon, a computer built into a single proton, which the Trisolarans send to Earth.]
+
+That is what makes Wang Miao dizzy. The turkey was wrong about tomorrow. The Flatlanders can be right about every hole they ever measure, and still not know what a hole is, or why it is there. And if there is a shooter who can change our physical laws at will, then we are just his pets, and unless he chooses to tell us, we have no sane way of knowing it.
+
+## The Ground Under Their Feet {#sec-ground}
+
+Fine, you may say: the shooter is hidden from the Flatlanders, so what? At least they can learn a great deal about their own world. Well: maybe, yes, and no. Start with the most basic thing they could learn, the shape of the ground they stand on.
+
+For the Flatlanders, geometry is not a system of axioms. It is instinct. They live in the flat, breathe it, and never question it. Their world is an infinite marble floor: smooth, predictable, obedient. Every triangle they draw closes perfectly, and every straight line promises to run on forever.
+
+We are no different. In middle school we learned that parallel lines never meet, and that the angles of a triangle add up to 180 degrees, and we learned it without question. This is [Euclidean geometry]{.term}, the geometry of a flat page, and the quiet default of our thinking.
+
+From the shooter's perch, things might look completely different. What if his target is not a flat sheet but the surface of an enormous ball? The Flatlanders would feel no different. What they call straight, the shooter would see as curved.
+
+Could the Flatland scientists ever find out? This time, yes, and without leaving home. Send one of them for a walk. She starts at the north pole and walks straight ahead until she reaches the equator. She makes a square left turn and walks a quarter of the way around the world. She makes another square left turn, walks straight ahead, and arrives back at the pole, at a right angle to the path she left on. Three straight legs. Three right angles. Her triangle adds up to 270 degrees.
+
+The ball has other surprises. Two friends set out from the equator side by side, both walking due north, both perfectly straight, perfectly parallel to each other. They never turn toward each other, and still they bump into each other at the pole. And if the walker never turns at all, she does not walk off into the distance. She comes back to where she started, and starts again, like a guest in a haunted hotel who can never find the way out. Her world has no edge, and yet it is finite.
+
+Your turn. You have been dropped somewhere, and nobody will tell you whether it is flat or a ball. Walk straight, make a square left turn, and walk on. Keep an eye on your map, which takes the ground to be flat. If the map and the ground disagree, believe the ground.
+
+::: {#wid-walk-straight}
+{{< widget walk-straight alt="Above, a map that draws every leg straight and every corner square. Below, the ball the walker was on all along, with her dotted trail: three legs, three square corners, and home." >}}
+
+**Walk Straight.** Your map takes the ground to be flat. Does the ground agree?
+:::
+
+::: {.column-margin}
+You have seen this on a seat-back screen. The shortest way from New York to Beijing does not run west across the map. It runs north, over the Arctic. On the map it looks like a detour. On the globe it is as straight as a path can be.
+:::
+
+So the shape of the ground is not hidden the way the shooter is. It leaves traces inside the world: walk a big enough triangle, and it gives itself away.^[Carl Friedrich Gauss proved in 1827 that the curvature of a surface can be worked out from measurements made entirely within it [@gauss1828disquisitiones]. The general theory of curved spaces is Bernhard Riemann's, from a lecture of 1854 [@riemann1868hypothesen].] Flatland science has won something back.
+
+Or has it? The walker took one thing for granted: that every step she took was as long as the last. Remember her. She comes back in "[Whose Ruler?](#sec-whose-ruler)"
+
+## Out of Nothing {#sec-out-of-nothing}
+
+Flat or curved, a geometry has to start somewhere. The oldest one we still teach starts with Euclid.
+
+Around 300 BC, Euclid built all of geometry from a handful of starting points, called axioms. Most of them are too plain to argue with: you can join any two points with a straight line; all right angles are equal. One of them always stood out. In plain words: take a straight line, and a point that is not on it. Through that point, exactly one line can be drawn that never meets the first.^[This version is usually credited to the Scottish mathematician John Playfair (1795); Euclid's wording is longer. It is Euclid's fifth "postulate," an unlucky name for this chapter: we have just used "postulate" for something we cannot do without, and Euclid's turned out to be optional. The close of the chapter comes back to this.]
+
+It certainly looks true. But it does not sound like a place to start. It sounds like something that ought to be proved. So for some two thousand years, mathematicians tried to prove it from the others. Every proof failed, and often for the same reason: somewhere inside it, the author had slipped in the very thing to be proved. Hume would have recognized its shape.
+
+Around 1820, a young Hungarian named János Bolyai took up the problem. His father Farkas, who had lost years to it himself, begged him to leave it alone. "I know this way to the very end," he warned.^[Farkas Bolyai to János (1820) and János to Farkas (November 3, 1823), in the commonly reprinted English translations. The *Dictionary of Scientific Biography* translates both a little differently [@dsbBolyai].] The son was seventeen, so of course he did not listen. But he stopped trying to prove that parallel lines behave. He asked what would happen if they did not.
+
+Nothing broke. Out came a whole new geometry, in which many lines through the point never meet the first, and the angles of every triangle add up to less than 180 degrees. In 1823 he wrote to his father: "Out of nothing I have created a strange new universe." In Russia, Nikolai Lobachevsky was doing the same, and published first. Gauss, the most famous mathematician in Europe, said he had been there before them both, and had told almost no one.^[Lobachevsky published in 1829. Bolyai's work appeared in 1832, as an appendix to a book by his father. The Italian priest Giovanni Saccheri had come close in 1733, and turned back. That no contradiction is hiding in the new geometry was shown only in 1868, by Eugenio Beltrami: if Euclid's geometry is safe, so is Bolyai's.]
+
+That makes three geometries, and a sheet of rubber can show all three. Keep the sheet flat, and the angles of a triangle add up to exactly 180 degrees, with exactly one parallel through the point. Stretch it over a ball, as the walker found, and triangles come out over 180, with no parallels at all. Stretch it the other way, into a saddle, curving up in one direction and down in the other, and you have a piece of Bolyai's world: triangles fall short of 180, and parallels come in crowds.^[A saddle shows only a patch of Bolyai's geometry. David Hilbert proved in 1901 that the whole of it cannot be built as a smooth surface in our three-dimensional space. Poincaré's disk, in the next section, is one way to draw all of it at once.]
+
+One sheet, one triangle. Stretch the sheet one way into a saddle, or the other way into a ball, and watch the three angles as you go. Then a dare: can you make a triangle with three square corners?
+
+::: {#wid-rubber-sheet}
+{{< widget rubber-sheet alt="A triangle on a round sheet stretched over a ball. Above it, a scale from 0 to 540 degrees marks the sum of its angles, well past 180." >}}
+
+**The Rubber Sheet.** Every side is straight: the shortest way across the sheet. Only the sheet changes.
+:::
+
+::: {.column-margin}
+Starting points of this kind are not only for mathematicians. In *The Dark Forest*, the second novel of the trilogy, Ye Wenjie gives Luo Ji two axioms for a "cosmic sociology": survival is the primary need of a civilization, and civilizations grow while the matter in the universe stays fixed. Much of the trilogy follows from them.
+:::
+
+This is what it takes to imagine the impossible. Can ten plus four make two? It looks like a wrong answer. Now look at a clock: four hours after ten, it is two. Nobody broke arithmetic. A clock starts over after twelve, and that one change is enough. Non-Euclidean geometry was imagined in much the same way. Change a starting point, and see what still stands.
+
+Hume's circle ended in something we cannot do without: nature must be uniform, or nothing can be learned from the past. Geometry ended differently. Euclid's line turned out to be a starting point we *can* do without. We just get another world.
+
+Three geometries, then, and none of them contradicts itself. Which one is ours?
+
+## Diskoland {#sec-diskoland}
+
+Before we answer that, take an easier case. "Meet me at Forty-Second Street and Fifth Avenue." Two numbers, and any New Yorker can find you. Now put a keeper in a lighthouse and ask her where the ship is. "Two miles, northeast." Also two numbers, but of another kind: how far, and which way. Any spot can be described in either system. In a city of blocks, the grid is easier. But ask for every place two miles from the lighthouse, and the keeper needs three words, "two miles, anywhere," while the grid needs an equation. Neither system is truer than the other. You pick the one that makes the job easier.
+
+::: {.column-margin}
+{{< widget one-ship alt="The same ship on two maps with a lighthouse at the center: a street grid, with its distances x and y, and rings and spokes, with its distance r and its angle θ." >}}
+
+Mathematicians call the street grid [Cartesian coordinates]{.term}, (*x*, *y*), after René Descartes, and the lighthouse [polar coordinates]{.term}, (*r*, *θ*): a distance and an angle. Drag the ship, and watch both descriptions follow it.
+:::
+
+Everyone accepts this much about maps. But Wang's vertigo is about to deepen, because the French mathematician Henri Poincaré said it about geometry itself.
+
+Over a hundred years ago, Poincaré imagined a world inside a great ball.^[@poincare1905hypothesis, chapter 4, "Space and Geometry." In his version the temperature falls in proportion to *R*² − *r*², where *R* is the radius of the ball and *r* the distance from its center, and every body expands and contracts with temperature in the same way.] To make it easier to draw, let us flatten the ball into a disk, and, for fun, call it Diskoland. Diskoland is warm at the center and colder toward the edge, and at the edge itself the cold is absolute. Everything shrinks as it cools: people, houses, trees, and the ruler in your hand, all in the same proportion. No Diskolander can feel it, because they shrink too.
+
+Now walk toward the edge with your ruler, and measure as you go. Each step is shorter than the last. But so are your legs, and so is the ruler, so every step measures the same. You keep walking. Will you ever arrive at the boundary of the disk? Try to answer before reading on.
+
+Walk a Diskolander to the rim. One picture shows her from outside. The other shows what she sees. Keep walking. (Leave her alone for a moment, and she will start to dance.)
+
+::: {#wid-reach-the-edge}
+{{< widget reach-the-edge alt="The same walk twice. From outside, a trail of shrinking steps towards the rim of a disk full of shrinking houses. As she sees it, an open plain with a level horizon." >}}
+
+**Reach the Edge.** The same walk, seen from outside, and as she sees it.
+:::
+
+Did she get there? From outside, she ends up as a speck beside the rim. But look at what she sees. There is no rim. There is only an open plain, running out to a horizon that stays as far away as ever.
+
+So what do Diskolanders write in their geometry books? You might answer: Euclid's geometry, the one we all learn in school. It is not. To see why, compare how they and we define the three basic things, one at a time.
+
+First, distance. Diskolanders measure it with their own rulers, by counting ruler-lengths. Every step toward the edge measures one ruler-length, and there are always more steps to take. Poincaré made sure of it with an exact rule for the cold. Under his rule, once you are close to the edge, each step covers about the same share of whatever distance is left: a tenth of it, say, and then a tenth of what remains. There is always something left, as with the last piece of cake among polite people.^[@poincare1905hypothesis, chapter 4. The speed of the shrinking matters. In Poincaré's world, lengths shrink in proportion to *R*² − *r*², and the edge can never be reached. If they shrank only as the square root of that, a traveler would arrive after a finite number of steps.] By their count, the edge is infinitely far away. Their world has no end. We, looking in from outside with a ruler that never shrinks, see a small disk with a rim.
+
+Second, straight lines. A straight line is the shortest path between two points. For Diskolanders, "shortest" means fewest ruler-lengths. Near the edge, their rulers are tiny, so any trip out there costs a great many of them. The cheapest route between two points, by their count, bows in toward the warm center, where rulers are long. Poincaré even bends the light in Diskoland so that it travels along exactly these paths, so when Diskolanders sight along a beam of light, their line looks straight to them, too.^[In Poincaré's world, the light bends because the medium changes with distance from the center; its rays follow arcs of circles.] We, outside, draw a straight line with a straightedge that never changes, and their "straight lines" look to us like arcs. (The one exception is a line through the very center. That one looks straight to everybody.)
+
+Now to the disco. Two roads lead there from the same start. See each one from outside, and then as the walker sees it. Count the yardstick signs. Then let two walkers race.
+
+::: {#wid-whose-line}
+{{< widget whose-line alt="A disk with two roads between the same two places, one bowed towards the middle and one straight. Below, what each walker sees: the bowed road runs straight ahead, the other bends away." >}}
+
+**Whose Straight Line?** Two roads, one start, one disco, the same pace.
+:::
+
+The road that looks to us like a detour gets there first, and to the one who walks it, it is the straight one. You have met such a road before, on the seat-back screen, over the Arctic.
+
+Third, triangles. Diskolanders build a triangle from three of their straight lines. To us its sides bow inward; to them its sides are perfectly straight. But here, for once, we agree about the measurement. The cold shrinks everything in the same proportion, so it changes lengths and leaves angles alone. They read the same three angles as we do, and the three add up to less than 180 degrees. And through a point beside one of their lines, many of their straight lines can be drawn that never meet it. The triangles that we draw on the same disk, with our own straightedge, add up to exactly 180.
+
+::: {.column-margin}
+{{< widget many-parallels alt="A black line, and a second line that turns about a point beside it. On a flat page it misses the black line in one direction only; in Diskoland, anywhere in a wide shaded range." >}}
+
+Turn the orange line. On a flat page, only one direction never meets the black line: Euclid's parallel. In Diskoland, a whole range of directions never does: the shaded part. All the lines in the disk are straight to a Diskolander, the black one too.
+:::
+
+So Diskolanders would write Bolyai's strange new universe, the third of our three geometries, as the plain truth about their world. And it is true to their world. Every measurement they will ever make agrees with it. Looking in from outside, we write a different geometry. It says: the world is a small disk, its geometry is the one we learned in school, and everything in it shrinks toward the edge.
+
+## Whose Ruler? {#sec-whose-ruler}
+
+Each geometry is consistent, and each fits everything that anyone in Diskoland will ever measure. Which one is true?
+
+Look at what the two geometries disagree about. They disagree about the ruler. Is it the same length at the edge as it was at the center? You cannot lay the edge beside the center and compare. You have to carry something from one to the other, and then trust that it did not change on the way. You could check it against a second ruler, but you would have to carry that one, too. What counts as the same length, here and there, is not something we find with a ruler. It is something we decide, so that we can use one.
+
+::: {.column-margin}
+In Poincaré's day the world was making this decision together. Under the Metre Convention, signed by seventeen nations in Paris in 1875, a set of identical metre bars was made; one became the master, and in 1889 copies went out to the member nations, to be checked against it again and again. Length and weight can be copied from a master and carried home. Time cannot. We come to it in the next section.
+:::
+
+Now back to the walker on the ball, whose triangle added up to 270 degrees. She too has two accounts to choose from. In one, the ground is curved, and her steps are honest. In the other, the ground is flat, and something stretches and shrinks her steps as she goes, just as the cold shrinks rulers in Diskoland.^[To keep the whole ball flat, the stretching has to be wild: one point of the ball must be sent infinitely far away. For any single triangle, tamer stretching will do.] The second account is a clumsy one. But no walk will ever refute it.
+
+So is Euclidean geometry true? Poincaré answered that the question has no meaning. "We might as well ask if the metric system is true."^[@poincare1905hypothesis, chapter 3, "Non-Euclidean Geometries."] An inch is not a mistake that the centimeter corrected. The street grid and the lighthouse were his comparison, too: nobody asks which of them is the true one. One geometry cannot be truer than another. It can only be more convenient. He called such a starting point a [convention]{.term}: something we choose, collectively, and could have chosen otherwise.
+
+::: {.column-margin}
+A *convention* is a choice of how to describe and measure the world. No experiment can prove it wrong, but some choices make the laws of nature far simpler than others.
+:::
+
+This sounds like permission to say anything at all. It is not. "Conventions, yes; arbitrary, no."^[@poincare1905hypothesis, chapter 6, "Classical Mechanics." He says it there of the laws of mechanics; he treats the choice of a geometry the same way.] Experience guides the choice, and every choice has a price. In Diskoland, keep Euclid's simple geometry, and you need odd physics: shrinking rulers, bending light. Keep simple physics, and you need Bolyai's odd geometry. We face the same choice, and for us it is an easy one. We do not know whether our own rulers shrink as we carry them around; we could not tell. We write Euclid's geometry for everyday life because, with the rulers we have, it keeps everything else simple.
+
+Poincaré himself did not think that we would ever want to switch. Euclid, he was sure, would always be the easiest choice. Three years after he died, Einstein built a theory of gravity on a curved geometry, because the whole of physics came out simpler that way. The man who saw that geometry is a choice bet wrong on what we would choose.
+
+This was Poincaré's revolution over a century ago. Even the axioms we take as fundamental are often the shorthand of creatures limited by their vantage point. The two geometries of Diskoland describe not two worlds but one world, in two grammars. We choose the grammar. We do not choose what happens.
+
+## Whose Clock? {#sec-whose-clock}
+
+Hume asked whether tomorrow will be like today. Poincaré asked whether the ruler over there is the same as the ruler here. Both questions have the same shape: what counts as the same? Now ask it of time.
+
+Why should a physicist care? Because every speed is a distance divided by a time, and the story of every orbit and every falling apple is told in the two. No ruler, no clock, no physics.
+
+Fill a vessel with water, and let it drain through a small hole in the bottom. Fill it again, and let it drain again. Did it take equally long both times?^[The example is Auguste Calinon's [-@calinon1897etude], as told by Peter Galison in *Einstein's Clocks, Poincaré's Maps* [-@galison2003clocks].] You will need a clock to tell. But how do you know that your clock runs evenly? You check it against a better clock. And how do you know about that one? It is a chicken-and-egg problem. (This has been a hard chapter for poultry.) To know that a stretch of time repeats, you already need something you trust to repeat.
+
+::: {.column-margin}
+Nearly every measurement began this way. To build a reliable thermometer, you need fixed points, like boiling water, that stay at the same temperature; to know that they do, you need a reliable thermometer. Scientists climbed out of that one slowly, step by step, between the seventeenth and the nineteenth centuries.^[Hasok Chang tells this story in *Inventing Temperature* [-@chang2004temperature], chapters 1 and 2 on fixed points and thermometers, chapter 5 on the circle.]
+:::
+
+For most of history, the last clock in the line was the Earth itself. One turn is one day, give or take four minutes. But is today as long as yesterday? Poincaré passed on an answer from Auguste Calinon: "To suppose this velocity of rotation constant is to suppose that we know how to measure time."^["The Measure of Time" (1898), reprinted in *The Value of Science* [@poincare1905value]. The rule about simplicity and the Paris--Berlin telegraph are in the same essay.]
+
+Astronomers came to suspect the Earth anyway. The Moon's pull raises tides, and the tides drag on the spinning Earth like a brake. Melting ice and the churning of the Earth's core change its pace, too. By the 1930s, it was clear that the motions of the Moon and the planets fitted Newton's laws better if the Earth's spin was allowed to be slightly uneven.^[On the slowing and the irregularity of the Earth's rotation, and the move to atomic time, see @lombardi2017second []. Between the spinning Earth and the cesium atom there was one more step: from 1956 to 1967, the second was defined by the Earth's yearly orbit around the Sun.]
+
+In 1967, the second, the basic tick that every clock in the world counts, was cut loose from the sky. It is now defined as 9,192,631,770 beats of the radiation from a cesium atom. By that clock, the days are uneven, and over the centuries they are getting longer. So did we discover that the Earth is a bad clock? Or did we decide that cesium is a good one?
+
+We could have stayed with the Earth. Then every atom in the universe would be speeding up and slowing down, all together and for no reason, and every law of physics would need a correction for the Earth's moods. Nothing forbids it. Nobody would want it.
+
+Nor can anyone prove that the cesium beats are all the same length. We can only check cesium clocks against one another, and against the planets. All over the world, they agree with one another far better than any of them agrees with the spinning Earth. And with cesium time, the laws of motion come out simple, as they never quite did by the spinning Earth. That is why we trust it. This was Poincaré's point: we define time so that the laws come out as simple as possible.
+
+And when something better comes along, we can decide again. The newest clocks count the beats of light itself, in atoms such as strontium and ytterbium. Those beats come tens of thousands of times faster than cesium's, and the best of these clocks are already far more accurate than any cesium clock. A new definition of the second, built on them, could be adopted as early as 2030.^[@cgpm2026second. Which atom, or group of atoms, will be used has not been decided.] The atoms will not have changed. Our choice will.
+
+::: {.column-margin}
+The world made a choice of this kind very recently. Since 1972, a "leap second" had been added to official time twenty-seven times, to keep the atomic clocks in step with the turning Earth. In October 2026, the nations of the Metre Convention met near Paris and voted to stop. From May 20, 2027, the atoms will keep the time, and the Earth may drift away from it by as much as an hour. No experiment told them to. They decided that it was more convenient.^[@cgpm2026utc.]
+:::
+
+That is one clock in one place. Now take two identical clocks, far apart. How do we set them to the same time? By the end of the nineteenth century, this was a practical headache. Trains ran on timetables, and mapmakers fixed longitude by comparing clocks over telegraph wires. In 1893, Poincaré himself joined the French office in charge of such measurements, the Bureau of Longitudes.^[@galison2003clocks tells this story. Poincaré was also secretary of the Bureau's commission of 1897 on decimal time.] A signal leaves Paris and arrives in Berlin. Do the two events happen at the same moment? Almost. The signal takes time.
+
+::: {.column-margin}
+The novel shows how much this delay can matter. Ye Wenjie's message leaves Red Coast in 1971. Trisolaris is about four light-years away. A [light-year]{.term} is a distance, not a time: it is how far light travels in one year. So the message needs four years to get there, and the reply, a warning not to answer, needs four more to come back. When she reads it, is its writer still alive? From Earth, there is no way to say what is happening on Trisolaris *now*. By the same logic, astronomy is in fact a historical science. The sky it observes is always a sky of the past.
+:::
+
+Around 1902, a clerk at the patent office in Bern was meeting two friends to read philosophy. They called themselves the Olympia Academy, as a joke. They read Hume. They also read Poincaré's *Science and Hypothesis*, a book that, one of the friends later remembered, kept them breathless for weeks.^[Maurice Solovine's recollection, quoted in @weinstein2012friends []; Conrad Habicht was the third member. Their reading of Hume and of *Science and Hypothesis* is recorded in the *Collected Papers* [@cpae2].] In 1905, the clerk, Albert Einstein, published a paper on the physics of moving bodies. Its first section asks what we mean when we say that two things happen at the same time.
+
+## What Now? Whose Now? {#sec-whose-now}
+
+Einstein started from an old observation. In 1632, Galileo invited his readers below deck on a ship, with flies, butterflies, a bowl of fish, and a bottle dripping into a jar.^[*Dialogue Concerning the Two Chief World Systems* (1632), the Second Day [@galilei1953dialogue, pp. 186--87].] With the ship at anchor, watch how they move. Then let the ship sail smoothly across calm water, and watch again. Everything moves exactly as before. The drops fall straight down. The fish swim as easily toward the bow as toward the stern. Nothing inside the cabin can tell you whether the ship is moving.
+
+It is one more kind of sameness: the laws of nature are the same at rest and in smooth motion. Einstein kept it, and added one more. Light, too, travels at the same speed for everyone, however they are moving.
+
+Now back to the two clocks. How do you set them to the same time? Send light. A flash leaves your clock at noon, bounces off a mirror beside the far clock, and comes back to you ten seconds later. (For light, ten seconds is a long trip. Your friend must be about four times as far away as the Moon.) So it reached the mirror at five seconds past noon. Your friend over there sets her clock by that. Notice, though, that you measured only the ten seconds, on your own clock. The five you assumed.
+
+But why five? Why not four seconds out and six seconds back? Because light is just as fast in one direction as in the other. And how do we know that? We would have to time the trip one way. For that we need a clock at each end, already set to the same time, which is exactly what we were trying to do. It is Hume's circle again, now around a beam of light.
+
+Einstein did not break the circle. He stopped at one end, and he said out loud where. That light takes as long to go as to return is not something he measured. He laid it down *by definition*.^[@einstein1905bodies, section 1. The standard English translation garbles this very sentence; the historian John Norton gives the correction. Philosophers still argue over how free the choice is.] A convention.
+
+The definition looks harmless. It is not. Put a lamp in the middle of a train car moving smoothly along the track, and flash it. To the passenger sitting beside the lamp, the light has equally far to go in both directions, so it reaches the front and the back of the car at the same moment. Now watch from the platform. The back of the car is rushing toward the light, and the front is running away from it, and the light is no faster for the passenger than for you. So by your clocks, the light reaches the back first.
+
+Same moment, or one after the other? The passenger has set her clocks by Einstein's rule. You have set yours by the same rule. Neither of you has made a mistake. You simply do not share a *now*.
+
+Set the speed of the train, and press Flash. One lamp flashes once, and you see it twice: in the car, with her, and from the platform. Which end does the light reach first? Ask her. Then ask yourself.
+
+::: {#wid-whose-now}
+{{< widget whose-now alt="One flash of a lamp in a train car, seen twice. In the car the light reaches both ends at once. From the platform it has reached the back and is still on its way to the front." >}}
+
+**Whose Now?** One flash, two honest accounts. (To you, a moving car also looks shorter: see the note.)
+:::
+
+::: {.column-margin}
+The car also looks shorter to you, for the same reason. To measure it, you mark both ends at the same moment. But whose moment? By her clocks, you marked the front first, and the back a little too late.
+:::
+
+::: {.column-margin}
+On a real train, the gap is far too small to notice. It matters when speeds come close to the speed of light, or when distances are as great as the one between Ye Wenjie and Trisolaris. And since nothing outruns light, what you do here and now can reach only part of the universe, and only part of the universe can have reached you. Physicists call the two parts together your [light cone]{.term}. As Liu wrote in *The Dark Forest*: "Fate lies within the light cone."^[@liu2015dark. In Chinese: 光锥之内就是命运.]
+:::
+
+It is tempting to conclude that everything is relative. It is nearly the opposite. You and the passenger disagree about how far apart two events are in space, and about how far apart they are in time. But there is a way to combine the two that comes out the same for both of you, and for everyone else, however they move. Physicists call the combination an *interval*, and the world it measures, space and time taken together, [spacetime]{.term}. One version of sameness was lost: a single time, the same for everybody. Another was invented to replace it, and so far it has survived every test. You could call it the invariant theory of relativity.^[The joke is older than this book. Einstein did not choose the name "theory of relativity." It grew out of *Relativtheorie*, a word of Max Planck's [@cpae2, p. 254]. In 1910, the Göttingen mathematician Felix Klein proposed calling Einstein's theory an "invariant theory," *Invariantentheorie* [@klein1910lorentz]. It suited a program he had announced in 1872: to study each geometry by asking what stays the same when things are moved around. The name did not catch on. In a letter of September 30, 1921, to Eberhard Zschimmer, Einstein admitted that "relativity theory" was an "unfortunate" name, and that it had led to philosophical misunderstandings [@cpae12].]
+
+::: {.column-margin}
+Remember the Flatland scientists, dreaming of folded space to explain the holes in their world? Ten years later, in 1915, Einstein let spacetime itself bend. Black holes are one of the things that theory predicts.
+:::
+
+## What the World Still Decides {#sec-world-decides}
+
+So physics is built on measurements of space and time, or of spacetime, and those measurements are built partly on convention. Does that mean we made it all up?
+
+In October 1971, two scientists, Joseph Hafele and Richard Keating, bought airline tickets for four atomic clocks. The seats were booked under the name "Mr. Clock."^[@hafele1972clocks. The clocks lost 59 ± 10 nanoseconds flying east, where 40 ± 23 was predicted, and gained 273 ± 7 flying west, where 275 ± 21 was predicted. Two effects are at work: speed slows a clock, and height speeds it up.] Mr. Clock needed two seats on every flight. The clocks flew around the world twice, once eastward and once westward, and were then compared with the clocks that had stayed behind in Washington. They no longer agreed. Flying east, they had lost about 59 billionths of a second. Flying west, they had gained about 273. Einstein's theories had predicted both, within the margin of error. The satellites that tell your phone where you are carry clocks corrected for the same effects.
+
+Here the question of what "now" means far away never came up. The clocks sat side by side at the start and side by side at the end. Our conventions decide how we set the clocks. They do not decide what the clocks say when they come home. This is just what Poincaré meant by "arbitrary, no": a convention has to answer to experience, and when it stops being convenient, we change it.
+
+A physicist might still object. Poincaré died in 1912. In 1915, Einstein finished his theory of bent spacetime, and the measurements came in on his side. Did Einstein not settle the matter? The geometry of the world is curved, and it is not up to us.
+
+Einstein took up the question himself, in a lecture in Berlin in 1921. What we test, he said, is never geometry alone. It is geometry together with the physics of the things we measure with, our rulers and our clocks. If the total comes out wrong, we are free to change either one.^[Philosophers call this view *holism*: a hypothesis never faces experience alone, but only together with the instruments and the background theories used to test it. Pierre Duhem argued for it in physics [@duhem1906theory], and W. V. Quine extended it to all of our knowledge [@quine1951dogmas], so it is often called the Duhem--Quine thesis. Whether Poincaré held the same view is disputed. He did rank the sciences: physics presupposes geometry, and geometry presupposes arithmetic. *Science and Hypothesis* is arranged in that order.] Diskoland again: an endless world with honest rulers, or a small one where rulers shrink. In principle, Einstein told his audience, Poincaré was right.^["*Sub specie aeterni* Poincaré, in my opinion, is right" [@einstein1921geometry]. The Latin means "from the standpoint of eternity."] In practice, we trust our rulers and our clocks, because physics does not yet know how to do without them. Once we do, the world gets to answer, and it answers: curved.
+
+A convention is not the end of the work, either. Every convention is a trade, and it can create new problems that have to be solved. In Einstein's theory of 1915, you may label places and moments any way you like, and the laws keep the same form. That freedom had a price. Spacetime itself can now bend and stretch, so it is no longer the same today as tomorrow everywhere at once. The laws are still the same everywhere. It is the stage that bends. And the conservation of energy, the law Pauli would later invent a ghost to save, became strangely hard to pin down. Was it still a law of nature, or had it turned into a piece of bookkeeping?
+
+The mathematicians at Göttingen were stuck, and they called in someone who knew more than they did about what stays the same when everything else is changed. You have met her. The theorem at the heart of Chapter 1 came out of Emmy Noether's work on this problem.^[Felix Klein and David Hilbert invited Noether to Göttingen in 1915. Her paper of 1918 [@noether1918invariante] holds two theorems. The first is the one Chapter 1 tells. The second explains why the conservation laws of Einstein's theory are of a different kind.] Her answer, roughly: in Einstein's theory, it is a different kind of law. Energy is still kept place by place, but in general there is no one total for the whole universe. You gain some, you lose some.
+
+Science is, after all, a human thing. However rigorous and meticulous it is, it is made of imagination, convention, and observation, and it inherits our limits along with our gifts. That is not a confession of failure. It is a description of how the thing works, and it does work.
+
+We bring the ruler. The world decides what it reads.
+
+## Keep Your Head Screwed On Straight {#sec-head-screwed-on}
+
+So what was it about the turkey and the shooter that made Wang faint?
+
+The ground moved under him in three different ways. The turkey showed him that no number of mornings proves the next one. The shooter showed him that everything we can learn is bounded by the experiences we have in this world. And under both lies this: the rulers and the clocks, the geometry and the physics, that we use to find our way around in this world are of our own making.
+
+It helps to give each a name.
+
+The uniformity of nature is a *postulate*. It is what we need in order to learn about the world. We cannot prove it, and yet without it, no knowledge of any kind could accumulate.
+
+Our measures of space and time are *conventions*. They are what we choose. We could have chosen others, but experience tells us which ones are worth choosing, and every choice has its tradeoffs.
+
+Each particular law we claim to have found is a [bet]{.term}. It is placed on top of the other two: on the postulate that nature is uniform, and on our conventions for measuring space, time, and everything else. A bet is what we might lose.
+
+Postulates, conventions, bets: these are names for jobs, not for things, and the same idea can change jobs. When a statistician proves a theorem, she may assume that every toss is a fair copy of every other, the i.i.d. assumption from Chapter 1. Inside a proof, this assumption serves as an axiom, like the axioms of geometry, and so it is a convention. She is free to assume something else. When she uses the theorem on real data, it becomes a bet. She can test it on the data she already has. Yet she cannot test it on tomorrow's, because there, i.i.d. leans on the uniformity of nature, a postulate.
+
+Symmetry changes jobs the same way. Ding Yi's great principle, that the laws of physics are the same across space and time, works as a postulate: physics could not begin without it. When this postulate broke in the novel, Yang Dong wrote: "Physics has never existed, and will never exist."^[@liu2016three [p. 61].] Einstein's rule that light takes as long to go as to return is a convention: a way of setting clocks. And each particular symmetry is a bet. Physicists bet that the world and its mirror image obey the same laws, and in January 1957 Wu's experiment said no. They moved the bet to a bigger symmetry, the mirror combined with swapping matter for antimatter, and lost that one too, in 1964. They hold the biggest one, all three mirrors at once, to this day. Each time they lost a bet, they kept the postulate.
+
+::: {.column-margin}
+Chapter 1 asked whether the uniformity of nature is a discovery, a bet, or something else. It is something else: a postulate.
+:::
+
+Euclid called his line about parallels a postulate, too, and it turned out that we could live without it. Is uniformity any different? Try it. Give up Euclid's line, and you get another geometry. Give up uniformity, and you do not get another science. You get no science, no knowledge, and no breakfast.
+
+A sharp reader will object. If we need uniformity for everything we know, is that not a good reason to believe it? It depends on what "good" means. It is a good reason to use it. It is not a good reason to think that it is true. The turkey needed it, too.
+
+This is the edge that Wang Miao looked over, and it made him dizzy. Nobody can live there. So how do we live?
+
+After three days of terror, Wang finds himself across a breakfast table from Shi Qiang, the police detective everyone calls Da Shi. Da Shi slurps tripe and pours *er guo tou*, and Wang, drunk and dizzy, asks him whether he has ever considered the ultimate questions: where Man comes from, where the universe is going.
+
+"Nope."
+
+Not even when he looks at the stars? "I never look at the sky at night," says Da Shi. He works night shifts. If he looks up, the suspect gets away.^[@liu2016three [pp. 132--33]; "keep your head screwed on straight," p. 138.]
+
+Da Shi has no philosophy, and no patience for Wang's. He has a mortgage, a kid's college to save for, and an endless stream of cases. He does have one rule of his own: "Anything sufficiently weird must be fishy." His advice: keep drinking, then sleep. Wang does, in the back seat of a car. When he wakes, the setting sun is shining gold on the moat of the Forbidden City, and the world, in his eyes, has become "classical and stable" once more.
+
+That night, sitting by the moat, Da Shi sends him back to work with one last piece of advice: keep your head screwed on straight.
+
+Hume, over two centuries earlier, prescribed the same medicine. At the end of the first book of his *Treatise*, the skeptic who had just shown that reason cannot justify our trust in tomorrow tells us what he does next: "I dine, I play a game of back-gammon, I converse, and am merry with my friends." A few hours later, his doubts seem "cold, and strain'd, and ridiculous."^[@hume2000treatise, Book 1, Part 4, section 7, "Conclusion of this book."]
+
+Neither man has stopped thinking. Hume goes back to his desk. Da Shi goes back to his cases, and he takes the threat more seriously than anyone. The problem is real, and they know it. They keep their heads screwed on straight anyway, and get on with life.
+
+I am the same. I have not stocked a bunker for a morning without a sunrise. As for the uniformity of nature, I save it for my students, who have paid for the privilege.
+
+It is still worth having looked over the edge, because we come back knowing which parts of the floor we laid ourselves. If we cannot start from nothing, then it matters what we start with. We get out what we put in.
+
+Back on the farm, the turkey scientist has written down his law, and he has a new colleague. It never sleeps, it has read every record the farm ever kept, and it has learned the same law from them, faster and with more confidence than any turkey could:
+
+Every morning at eleven, food arrives.
+
+::: {.reader-links .chapter-end}
+*Want the next chapter when it's finished? [Email me](mailto:danlibp0913@gmail.com?subject=Send%20me%20new%20chapters%20of%20Unlawful%20Laws&body=Please%20add%20me%20to%20the%20list%20for%20new%20chapters.) and I'll send it, about once every three months.*
+:::

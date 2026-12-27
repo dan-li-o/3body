@@ -13,18 +13,17 @@ export function layout(w, h) {
 export function drawScene(ctx, c, G, { v, t, words }) {
   const { w, U, tall, fs } = G, a = arrivals(v), T = t ?? 0;
   G.views.forEach((V, k) => {
-    const mine = k === 0, C = mine ? { mid: 0, back: -1, front: 1 } : car(v, T), x0 = mine ? w / 2 : 6 + half(v) * U, X = (x) => x0 + x * U, hit = mine ? a.hers : a.yours, y = V.track, col = mine ? c.accent : c.ink;
+    const mine = k === 0, C = mine ? { mid: 0, back: -1, front: 1 } : car(v, T), x0 = mine ? w / 2 : 6 + half(v) * U, X = (x) => x0 + x * U, hit = mine ? a.hers : a.yours, y = V.track, inkMan = { ...c, accent: c.ink };
     ctx.save(); ctx.beginPath(); ctx.rect(0, V.top, w, y + 8 - V.top); ctx.clip();
-    // ----- the world outside: it stands still for you, and slides back past her
+    // ----- the track: it stands still for you, and slides back past her. Only the light is orange.
     const slide = mine ? -v * T * U : 0; ctx.strokeStyle = c.ghost; ctx.lineWidth = c.line * 0.7;
     ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); for (let i = -12; i < 40; i++) { const x = (i + 0.5) * w / 14 + slide; ctx.moveTo(x, y + 0.5); ctx.lineTo(x - 4, y + 6); } ctx.stroke();
-    for (const [f, s] of [[0.06, 0.8], [0.3, 0.55], [0.63, 0.7], [0.93, 0.9], [1.25, 0.6], [1.6, 0.8]]) { const x = f * w + slide, h = tall * s * 0.62; ctx.strokeStyle = ctx.fillStyle = c.rule; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - h, h * 0.3, 0, TAU); ctx.fill(); }
     // ----- the car, with her in it beside the lamp
     const l = X(C.back), r = X(C.front), m = X(C.mid), floor = y - 7, roof = floor - tall, lampY = roof + tall * 0.24;
     ctx.fillStyle = alpha(c.paper, 0.86); ctx.strokeStyle = c.ink; ctx.lineWidth = c.line; ctx.beginPath(); ctx.roundRect(l, roof, r - l, tall, 5); ctx.fill(); ctx.stroke();
     for (const f of [0.2, 0.8]) { ctx.fillStyle = c.paper; ctx.beginPath(); ctx.arc(l + (r - l) * f, y - 5, 5, 0, TAU); ctx.fill(); ctx.stroke(); }
     ctx.lineWidth = c.line * 0.8; ctx.beginPath(); ctx.moveTo(m, roof); ctx.lineTo(m, lampY - 4); ctx.stroke(); ctx.fillStyle = t === null ? c.paper : c.accent; ctx.beginPath(); ctx.arc(m, lampY, 4, 0, TAU); ctx.fill(); ctx.strokeStyle = c.ink; ctx.stroke();
-    person(ctx, c, m + (r - l) * 0.075, floor, tall * 0.052, 0);
+    person(ctx, inkMan, m + (r - l) * 0.075, floor, tall * 0.052, 0);
     // ----- the light: two pulses from where the flash went off, at one speed for both of you
     if (t !== null) {
       const sB = Math.min(T, hit.back), sF = Math.min(T, hit.front);
@@ -37,12 +36,12 @@ export function drawScene(ctx, c, G, { v, t, words }) {
       // a wall glows once the light has reached it
       ctx.strokeStyle = c.accent; ctx.lineWidth = c.line * 2.6; for (const [h, x] of [[hit.back, l], [hit.front, r]]) if (T >= h - 1e-9) { ctx.beginPath(); ctx.moveTo(x, roof + 5); ctx.lineTo(x, floor - 5); ctx.stroke(); }
     }
-    if (!mine) person(ctx, { ...c, accent: c.ink }, w - 16, y, tall * 0.052, 0);
+    if (!mine) person(ctx, inkMan, w - 16, y, tall * 0.052, 0);
     ctx.restore();
     // ----- whose view, and the line of time by that person's clocks
     italic(ctx, fs); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = c.grey; ctx.fillText(mine ? words.car : words.platform, 0, V.top + 9);
-    if (!mine) { ctx.textAlign = 'right'; ctx.fillStyle = c.ink; ctx.fillText(words.you, w, V.top + fs * 1.5 + tall * 0.18); }
-    const L = V.line, z0 = fs * 5.4, Z = (s) => z0 + s * (w - z0 - 10) / LAST; ctx.textAlign = 'left'; ctx.fillStyle = col; ctx.fillText(mine ? words.hers : words.yours, 0, L);
+    if (!mine) { ctx.textAlign = 'right'; ctx.fillText(words.you, w, V.top + fs * 1.5 + tall * 0.18); }
+    const L = V.line, z0 = fs * 5.4, Z = (s) => z0 + s * (w - z0 - 10) / LAST; ctx.textAlign = 'left'; ctx.fillStyle = c.grey; ctx.fillText(mine ? words.hers : words.yours, 0, L);
     ctx.strokeStyle = c.rule; ctx.lineWidth = c.line; ctx.beginPath(); ctx.moveTo(Z(0), L); ctx.lineTo(Z(LAST), L); ctx.stroke(); ctx.strokeStyle = c.ghost; ctx.beginPath(); ctx.moveTo(Z(0), L - 5); ctx.lineTo(Z(0), L + 5); ctx.stroke();
     if (t === null) return;
     ctx.strokeStyle = c.ghost; ctx.lineWidth = c.line * 1.4; ctx.beginPath(); ctx.moveTo(Z(0), L); ctx.lineTo(Z(Math.min(T, LAST)), L); ctx.stroke();
