@@ -91,7 +91,7 @@ Energy is not the only thing kept. In every collision on the table, [momentum]{.
 
 You already trust this law. Calories in, calories out: no one expects to lose weight while eating more cheeseburgers. But the law can also surprise you. The best bicycle helmets are built to break. An unbreakable one would pass the energy of the blow to the rider's skull; a crushable one takes the blow itself. A cracked helmet has done exactly what it is supposed to do.
 
-Tall buildings obey the same law in the opposite way: they are designed to sway, so that they do not crack. A perfectly rigid tower would take the full force of a gale, with nowhere for the energy to go, and could crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
+Tall buildings obey the same law with the opposite trick: they are designed to sway, so that they do not crack. A perfectly rigid tower would take the full force of a gale, with nowhere for the energy to go, and could crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
 
 ::: {.column-margin}
 A calorie is a unit of energy. The "calorie" on a food label is the energy needed to warm a liter of water by one degree Celsius.
@@ -133,7 +133,7 @@ Flip the first few coins yourself. Then press Run, and watch where the beam bala
 
 This is the [law of large numbers]{.term}: the more times you repeat a chancy experiment, the closer the average comes to a fixed value. Jacob Bernoulli, who first proved it, called it his *golden theorem*.^[Published after his death, in *Ars Conjectandi* (*The Art of Conjecturing*) [-@bernoulli2006art].] Casinos thrive on it. Insurance companies rely on it. No single bet can be predicted, and the house still wins.
 
-But hidden in the proof is an often overlooked clause: every toss must be a fair copy of every other. Your previous toss must not interfere with the next; and a toss here or there, today or tomorrow, must make no difference, as if all of them came from one and the same coin. Swap in a bent coin halfway through, or let the coin wear down a little with each toss, and the average has nothing to settle on.
+But hidden in the proof is an often overlooked clause: every toss must be a fair copy of every other. Your previous toss must not interfere with the next, and a toss here or there, today or tomorrow, must make no difference, as if all of them came from one and the same coin. Swap in a bent coin halfway through, or let the coin wear down a little with each toss, and the average has nothing to settle on.
 
 ::: {.column-margin}
 Statisticians call this clause [independent and identically distributed]{.term}, or *i.i.d.* Independent: no toss affects another. Identically distributed: every toss has the same odds. We will meet it again in Chapter 3, when we study how machines learn from data.
@@ -226,9 +226,7 @@ Göttingen's faculty debated for years whether a woman could lecture. David Hilb
 Every continuous symmetry guarantees a conservation law. The marble's groove was a small version of one of them. Now take the whole world. Suppose that space itself, and not just this or that thing in it, looks the same however it is turned. That is a picture of what the world is like: one view of how it could be. If the picture is right, the circling of things, their angular momentum, is conserved, for spinning planets and skaters alike. The same logic works for the other ways of moving the whole world:
 
 - The world is the same whichever way it faces → angular momentum is conserved.
-
 - The world is the same here as twelve inches, or any distance, to the left or right, front or back → momentum is conserved.
-
 - The world is the same today as tomorrow, or yesterday, or the next nanosecond → energy is conserved.
 
 ::: {.column-margin}
