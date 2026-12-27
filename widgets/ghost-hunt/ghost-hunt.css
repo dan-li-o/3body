@@ -2,9 +2,9 @@
 ul-ghost-hunt svg { display: block; width: 100%; overflow: visible; }
 ul-ghost-hunt .gh-axis { stroke: var(--ul-grey); stroke-width: 1.5; }
 ul-ghost-hunt .gh-tick { font: 13px var(--ul-sans); fill: var(--ul-grey); }
-ul-ghost-hunt .gh-stamp { font: 12px var(--ul-sans); fill: var(--ul-grey); }
-ul-ghost-hunt .gh-gap { fill: color-mix(in srgb, var(--ul-accent) 16%, transparent); }
-ul-ghost-hunt .gh-gaplab { font: italic 17px var(--ul-serif); fill: var(--ul-accent); }
+ul-ghost-hunt .gh-stamp { font: 13px var(--ul-sans); fill: var(--ul-grey); }
+ul-ghost-hunt .gh-gap { fill: color-mix(in srgb, var(--ul-accent) 17%, transparent); }
+ul-ghost-hunt .gh-gaplab { font: italic 17px var(--ul-serif); fill: var(--ul-ink); }
 ul-ghost-hunt .gh-stem { stroke: var(--ul-grey); stroke-width: 1; fill: none; }
 ul-ghost-hunt .gh-dot { fill: var(--ul-ink); stroke: var(--ul-paper); stroke-width: 2; }
 ul-ghost-hunt .gh-lab { font: italic 17px var(--ul-serif); fill: var(--ul-ink); }
@@ -19,7 +19,7 @@ ul-ghost-hunt .gh-sel .gh-lab, ul-ghost-hunt .gh-sel .gh-chiplab { font-weight: 
 ul-ghost-hunt .gh-sel .gh-chip, ul-ghost-hunt .gh-sel .gh-frame { stroke: var(--ul-ink); }
 
 /* the card under the plate: one date at a time; keeps its height so nothing below jumps */
-ul-ghost-hunt .gh-card { border-top: 1px solid var(--ul-rule); padding-top: .6rem; min-height: 9.5rem; }
+ul-ghost-hunt .gh-card { min-height: 8rem; }
 ul-ghost-hunt .gh-date { font: 600 13px var(--ul-sans); color: var(--ul-grey); letter-spacing: .02em; }
 ul-ghost-hunt .gh-title { margin: .1rem 0 .15rem; font: italic 500 1.15rem/1.25 var(--ul-serif); color: var(--ul-ink); }
 ul-ghost-hunt .gh-text { margin: 0; font-size: 1rem; line-height: 1.45; text-indent: 0; }
@@ -33,11 +33,11 @@ ul-ghost-hunt .gh-toggle { margin-top: .25rem; }
 /* the whole story, as a list (phones) */
 ul-ghost-hunt .gh-list { position: relative; list-style: none; margin: 1rem 0 0; padding: 0 0 0 3.4rem; }
 ul-ghost-hunt .gh-list::before { content: ""; position: absolute; left: 2.6rem; top: .4rem; bottom: .4rem; width: 1.5px; background: var(--ul-rule); }
-ul-ghost-hunt .gh-band { position: absolute; left: calc(2.6rem - 3px); width: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ul-accent) 16%, transparent); }
+ul-ghost-hunt .gh-band { position: absolute; left: calc(2.6rem - 3px); width: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ul-accent) 17%, transparent); }
 ul-ghost-hunt .gh-list > li { position: relative; }
 ul-ghost-hunt .gh-list > li:not(.gh-li-gap)::before { content: ""; position: absolute; left: -1.05rem; top: .5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--ul-ink); z-index: 1; }
 ul-ghost-hunt .gh-yr { position: absolute; left: -3.4rem; width: 2.2rem; top: .2rem; text-align: right; font: 12px/1.2 var(--ul-sans); color: var(--ul-grey); }
-ul-ghost-hunt .gh-li-gap { display: flex; align-items: center; font-style: italic; color: var(--ul-accent); }
+ul-ghost-hunt .gh-li-gap { display: flex; align-items: center; font-style: italic; color: var(--ul-ink); }
 ul-ghost-hunt .gh-row { display: flex; flex-direction: column; gap: .4rem; }
 ul-ghost-hunt .gh-thumb { flex: none; width: 160px; aspect-ratio: 4 / 3; padding: 0; border: 1.5px solid var(--ul-rule); border-radius: 2px; background: none; cursor: pointer; overflow: hidden; }
 ul-ghost-hunt .gh-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }

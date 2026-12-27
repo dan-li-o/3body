@@ -1,7 +1,7 @@
 // Drawing for The Lawful Coin, shared by the widget and its poster.
 // The balance: tails on the left end of a beam (0), heads on the right end (1);
 // an accent fulcrum under the beam, sliding on a scale marked 0, ½, 1.
-import { SERIF } from '../core/strip.js';
+import { SERIF, SANS, live } from '../core/labels.js';
 
 const TRI = 16;           // fulcrum height
 const MANY = 60;          // above this, coins are drawn as a stack, not one by one
@@ -16,7 +16,7 @@ export function drawBalance(ctx, c, w, h, s) {
 
   // scale
   ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(V(0) - 10, trackY); ctx.lineTo(V(1) + 10, trackY); ctx.stroke();
-  ctx.font = `italic 14px ${SERIF}`; ctx.fillStyle = c.grey; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `13px ${SANS}`; ctx.fillStyle = c.grey; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   for (const [v, t] of [[0, '0'], [0.5, '½'], [1, '1']]) {
     ctx.beginPath(); ctx.moveTo(V(v), trackY); ctx.lineTo(V(v), trackY + 5); ctx.stroke(); ctx.fillText(t, V(v), trackY + 19);
   }
@@ -49,8 +49,13 @@ export function drawBalance(ctx, c, w, h, s) {
         ctx.globalAlpha = 1; top = py - 1 - hh;
       }
     }
-    ctx.fillStyle = c.grey; ctx.textAlign = 'center';
-    ctx.fillText(s.landed && s.N ? `${label} ${count.toLocaleString('en')}` : label, px, top - 8);
+    // the word in italic, the live count in sans, as in every figure
+    ctx.fillStyle = c.grey; ctx.textAlign = 'left';
+    const n = s.landed && s.N ? count.toLocaleString('en') : '';
+    ctx.font = `italic 15px ${SERIF}`; const w1 = ctx.measureText(label).width;
+    ctx.font = `13px ${SANS}`; const w2 = n ? ctx.measureText(n).width + 5 : 0, x0 = px - (w1 + w2) / 2;
+    if (n) ctx.fillText(n, x0 + w1 + 5, top - 8);
+    ctx.font = `italic 15px ${SERIF}`; ctx.fillText(label, x0, top - 8);
   };
   pan(L0, s.N - s.heads, s.words.tails); pan(L1, s.heads, s.words.heads);
 
@@ -68,7 +73,6 @@ export function drawBalance(ctx, c, w, h, s) {
   ctx.fillStyle = c.accent; ctx.beginPath();
   ctx.moveTo(s.fx, beamY); ctx.lineTo(s.fx - TRI * 0.7, trackY); ctx.lineTo(s.fx + TRI * 0.7, trackY); ctx.closePath(); ctx.fill();
 
-  ctx.textAlign = 'left'; ctx.fillStyle = c.grey;
-  ctx.fillText(s.N ? `${s.N.toLocaleString('en')} ${s.N === 1 ? s.words.coin : s.words.coins}` : s.words.none, 6, 16);
+  live(ctx, c, s.N ? `${s.N.toLocaleString('en')} ${s.N === 1 ? s.words.coin : s.words.coins}` : s.words.none, w, 3);
   return trackY;
 }

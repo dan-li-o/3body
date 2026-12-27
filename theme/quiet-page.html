@@ -7,7 +7,8 @@
   // ---- 1. margin notes fold to ⊕ on narrow screens
   var n = 0;
   document.querySelectorAll('main .column-margin').forEach(function (note) {
-    if (note.querySelector('.ul-widget, figure, .quarto-float')) return;   // widget captions stay as they are
+    // widget captions and margin figures stay open (a <ul-…> tag: its script, and so its class, comes later)
+    if (note.querySelector('.ul-widget, figure, .quarto-float') || /<ul-/i.test(note.innerHTML)) return;
     var id = 'mn-' + (++n), host = note.previousElementSibling;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'mn-toggle'; btn.textContent = '⊕';

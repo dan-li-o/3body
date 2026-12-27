@@ -14,7 +14,9 @@ widgets/
     stage.js       HiDPI canvas with reserved space (no layout shift)
     tokens.css     design tokens + house styles (colours, line, ball, trail)
     tuner.js       live design dials (gallery only)
-    strip.js       the strip chart shared by Ch1 §5 (instrument on top, record below, one scale)
+    strip.js       the strip chart of The Lawful Coin and Wu's Cobalt (instrument on top, record below, one scale)
+    labels.js      the words in a picture: name, live number, hint; the shade (same faces and sizes everywhere)
+    margin-figure.css  small figures for the margin
   engines/       pure math: no DOM, no drawing, unit-tested
     nbody.js       gravity, bounce, merge, escape tests, figure-eight
     pendulum.js    Ch3 pendulums
@@ -75,6 +77,7 @@ than cut off; colours and weights only from `tokens.css`; controls quiet but
 real, 44 px touch areas, visible focus.
 
 **The same everywhere** (settled on the eight Ch2 figures, Dan, 2026-12-27)
+(Draw these with `core/labels.js`, so the faces and sizes match.)
 - **Name of a picture** ("from outside", "your map"): grey serif italic, at its
   top left. Never orange, black or centred.
 - **Live number in a picture** ("41 rulers walked"): small grey sans.
@@ -86,6 +89,8 @@ real, 44 px touch areas, visible focus.
   bundle of lines.
 - **No tinted ground, no dividing rules, no scenery** that does not show the point:
   if a tree can go and the point stays, it goes.
+- **What is kept is a flat orange line** with the changing things shaded under it
+  (Try to Break the Law, The Groove).
 - **The quiet button at the right is always "Reset".**
 - **Counts agree:** numbers shown in a picture must add up to the number in the
   status line.

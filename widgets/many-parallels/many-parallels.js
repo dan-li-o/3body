@@ -8,7 +8,7 @@ import { to } from '../engines/disko.js';
 import { POINT, START, STEP, settle, wrap, missesFlat, missesThere } from './model.js';
 import { RATIO, layout, handles, draw } from './draw.js';
 
-useStyles(new URL('../one-ship/one-ship.css', import.meta.url));   // the margin figures share one stylesheet
+useStyles(new URL('../core/margin-figure.css', import.meta.url));   // the margin figures share one stylesheet
 export const WORDS = { page: 'on a flat page', there: 'in Diskoland', meets: 'meets the black line', off: 'meets it, off the page', never: 'never meets it', nor: 'no line in the shade meets it' };
 
 class ManyParallels extends ULWidget {

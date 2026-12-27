@@ -6,13 +6,13 @@ import { ULWidget, define, reducedMotion, el } from '../core/core.js';
 import { button, row, StatusLine } from '../core/controls.js';
 import { createStage } from '../core/stage.js';
 import { push, total, ke } from '../engines/pool-table.js';
-import { layout, toScreen, drawTable, TABLE } from './draw.js';
-import { createState, setSurface, advance, moving } from './model.js';
+import { layout, toScreen, drawTable, TABLE, RATIO } from './draw.js';
+import { createState, setSurface, advance, moving, note } from './model.js';
 
 const MAXV = 3;                          // the hardest push (speed)
 const PER = 4;                           // speed per unit of drag (in table units)
 const TAPV = 1.1;                        // a tap: a gentle nudge away from the finger
-const SCALE0 = 0.5 * MAXV * MAXV * 1.3;  // the column fits the hardest push, so a harder push shows a higher total
+const SCALE0 = 0.5 * MAXV * MAXV * 1.15;  // the record fits the hardest push, so a harder push shows a higher total
 const REMARK_S = 4;                      // seconds a remark stays up
 
 class BreakTheLaw extends ULWidget {
@@ -21,7 +21,7 @@ class BreakTheLaw extends ULWidget {
   static buttons = ['feltBtn', 'softBtn', 'reset', 'play'];
   static strings = { en: {
     invite: 'Push the ball. Push it hard, or gently.',
-    label: 'A pool table with one ball, and a column showing its energy: motion, warmth in the felt, warmth in the cushions, and the total.',
+    label: 'A pool table with one ball, and below it a record of its energy, moment by moment: motion, warmth in the felt, warmth in the cushions, and the total.',
     reading: 'Motion {k}, warmth in the felt {f}, in the cushions {c}, total {t}.',
     start: 'Press on the ball and drag the way it should go. Longer drag, harder push.',
     aim: 'Let go to push.',
@@ -34,13 +34,13 @@ class BreakTheLaw extends ULWidget {
     down: 'That push came from outside the table. It took energy: the total went down.',
     miss: 'Press on the ball itself.',
     feltBtn: 'Felt', softBtn: 'Soft cushions', reset: 'Reset', play: 'Play',
-    motion: 'motion', feltWord: 'felt', cushions: 'cushions', total: 'total', energy: 'energy',
+    motion: 'motion', feltWord: 'felt', cushions: 'cushions', total: 'total', energy: 'its energy, moment by moment', hint: 'drag the ball',
   } };
 
   mount() {
     const invite = el('p', { className: 'ul-invite', textContent: this.t('invite') });
     const frag = document.createDocumentFragment();
-    this.stage = createStage(frag, { aspect: '12 / 5', phoneAspect: '4 / 3', label: this.t('label'), focusable: true });
+    this.stage = createStage(frag, { aspect: `1 / ${RATIO.wide}`, phoneAspect: `1 / ${RATIO.phone}`, label: this.t('label'), focusable: true });
     this.status = new StatusLine({ gap: 0, hold: REMARK_S });
     this.status.reserve(this.constructor.status.map((k) => this.t(k)));   // room for every message: nothing below moves
     this.btn = {
@@ -85,7 +85,8 @@ class BreakTheLaw extends ULWidget {
     const { T, ball } = this.st, before = total(T);
     let nx = ball.vx + vx, ny = ball.vy + vy;
     const m = Math.hypot(nx, ny); if (m > MAXV) { nx *= MAXV / m; ny *= MAXV / m; }
-    push(T, ball, nx, ny);
+    if (!this.st.book.length) this.st.clock = 0; else note(this.st);
+    push(T, ball, nx, ny); note(this.st);
     const d = total(T) - before;
     if (this.pushed && Math.abs(d) > 0.02) this.status.remark(this.t(d > 0 ? 'up' : 'down'), now(), { force: true });
     this.pushed = true;
@@ -138,14 +139,15 @@ class BreakTheLaw extends ULWidget {
   draw() {
     if (!this.L || !this.c || !this.st) return;
     const st = this.st, k = ke(st.ball), tot = k + st.warmF + st.warmC;
-    if (tot > this.scale * 0.92) this.scale = tot / 0.8;
+    if (tot > this.scale * 0.96) this.scale = tot / 0.8;
     let aim = null;
     if (this.aim) {
       const v = this.aimVel(this.aim), m = Math.min(MAXV, Math.hypot(st.ball.vx + v[0], st.ball.vy + v[1]));
       aim = { tip: [st.ball.x + v[0] / PER, st.ball.y + v[1] / PER], preview: tot - k + 0.5 * m * m };
     }
     this.stage.clear();
-    drawTable(this.stage.ctx, this.c, { L: this.L, ...st, scale: this.scale, showTotal: this.pushed || tot > 0, aim, words: this.words });
+    drawTable(this.stage.ctx, this.c, { L: this.L, ...st, scale: this.scale, showTotal: this.pushed || tot > 0, aim,
+      hint: this.pushed || this.aim ? '' : this.t('hint'), words: this.words });
     this.status.set(this.t(this.standing()), now());
     this.stage.canvas.setAttribute('aria-label', `${this.t('label')} ${this.t('reading').replace('{k}', k.toFixed(2))
       .replace('{f}', st.warmF.toFixed(2)).replace('{c}', st.warmC.toFixed(2)).replace('{t}', tot.toFixed(2))}`);

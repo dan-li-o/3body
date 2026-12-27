@@ -1,8 +1,8 @@
 // Find the Symmetries: drawing, shared by the widget and its poster. Canvas 2D, CSS pixels.
 import { SHAPES, ORDER, place } from './model.js';
+import { alpha, hint as hintWord, SERIF } from '../core/labels.js';
 
 const rad = (d) => d * Math.PI / 180;
-const alpha = (hex, a) => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 
 // The shape's outline as a path in unit coordinates (the caller has set the transform).
 export function shapePath(ctx, name, fill, stroke) {
@@ -55,7 +55,7 @@ export function drawDial(ctx, c, cx, cy, rOut, rIn, found, { solidOut = false, s
 }
 
 export function drawRingNames(ctx, c, cx, cy, rOut, rIn, S, words) {
-  const fs = Math.max(12, S / 36), la = rad(-128);
+  const fs = 15, la = rad(-128);
   ctx.save(); ctx.font = `italic ${fs}px "EB Garamond", serif`; ctx.fillStyle = c.grey; ctx.textBaseline = 'middle';
   ctx.textAlign = 'right'; ctx.fillText(words.turned, cx + (rOut + 6) * Math.cos(la), cy + (rOut + 6) * Math.sin(la));
   ctx.textAlign = 'left'; ctx.fillText(words.flipped, cx + (rIn - 8) * Math.cos(la) + 4, cy + (rIn - 8) * Math.sin(la) + fs * 0.6);
@@ -68,15 +68,14 @@ export function drawPointer(ctx, c, cx, cy, r, theta, S) {
   ctx.fillStyle = c.accent; ctx.fill();
 }
 
-export function drawHint(ctx, c, cx, cy, S, text) {
-  const r = S * 0.37, a0 = rad(-70), a1 = rad(-20), h = S / 40;
+export function drawHint(ctx, c, cx, cy, S, text, w, h) {
+  const r = S * 0.385, a0 = rad(-70), a1 = rad(-20), q = S / 40;
   ctx.save(); ctx.strokeStyle = c.accent; ctx.fillStyle = c.accent; ctx.lineWidth = c.line; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
   const ex = cx + r * Math.cos(a1), ey = cy + r * Math.sin(a1), tx = -Math.sin(a1), ty = Math.cos(a1);
-  ctx.beginPath(); ctx.moveTo(ex + tx * h, ey + ty * h); ctx.lineTo(ex - ty * h * 0.6, ey + tx * h * 0.6); ctx.lineTo(ex + ty * h * 0.6, ey - tx * h * 0.6); ctx.closePath(); ctx.fill();
-  ctx.font = `italic ${Math.max(14, S / 30)}px "EB Garamond", serif`; ctx.textAlign = 'left';
-  ctx.fillText(text, cx + r * Math.cos(rad(-45)) + 10, cy + r * Math.sin(rad(-45)) - 10);
+  ctx.beginPath(); ctx.moveTo(ex + tx * q, ey + ty * q); ctx.lineTo(ex - ty * q * 0.6, ey + tx * q * 0.6); ctx.lineTo(ex + ty * q * 0.6, ey - tx * q * 0.6); ctx.closePath(); ctx.fill();
   ctx.restore();
+  hintWord(ctx, c, text, w, h - 10);
 }
 
 // The last screen: all three shapes, their rings, their counts; "in jumps" vs "continuous".

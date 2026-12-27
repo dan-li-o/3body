@@ -1,4 +1,4 @@
-# The Groove (Ch1 §1.5 "Three Names, One Bet", Widget 1.5): spec as built
+# The Groove (Ch1 §1.5 "Three Names, One Bet", Widget 1.4): spec as built
 
 **Status:** built 2026-11-23. `<ul-groove>` on the shared core. From Ryan's hand-off spec v6 (2026-11-23, writing project `notes/ch1-widget-1.6b.md`; drafting label "1.6b"), with one change chosen by Dan the same day: **the groove itself bends** (v6 had a dip in its floor), so the picture shows plainly that the groove is no longer a perfect circle. Ryan's dip version is kept as a test page in the widgets project.
 
@@ -14,3 +14,5 @@ Rotational symmetry and the conservation of angular momentum are one idea seen t
 
 ## Physics (simulated, never scripted)
 Bead on a level, frictionless groove r(θ) = 1 + 0.2·g(θ − A). Speed never changes (energy kept exactly); pace θ' = v/√(r² + r'²); angular momentum r²θ' is kept only while the groove is round. A bend is made or smoothed only while the marble is on the far side. Simplification: turning a bent groove while the marble is on the bend moves the marble with the groove at unchanged speed (a real groove would push it).
+
+Added 2026-12-27: *the slices, side by side*. Each column is one slice, as tall as its angle; the orange skyline is flat in a round groove and dips once a lap over a bend; the dashed line is the steady pace, like the dashed circle above. Small differences between slices were hard to see by eye.

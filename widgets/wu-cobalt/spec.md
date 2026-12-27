@@ -1,4 +1,4 @@
-# Wu's cobalt (Ch1 §8 "Through the Looking-Glass", Widget 1.7): spec as built
+# Wu's cobalt (Ch1 §8 "Through the Looking-Glass", Widget 1.6): spec as built
 
 **Status:** built 2026-11-25 (Claude), from Dan's design in chat the same day; rebuilt the same day to the house standard, then redesigned with Dan (round 3: turned 90°, plates, pulses, strip record, Run, reversible magnet). Posters generated. PR #25.
 
@@ -32,3 +32,5 @@ Starts moving on view; under reduced motion it waits for the reader's first move
 
 ## Dropped designs
 Real or Mirror? (1.8a) cut by Ryan ("Not needed"). The curled right hand and Mirror switch (1.8b v1) dropped: confused lay readers (Dan). "Seen from above / below" and "top / bottom" labels dropped (Dan). Round 2 (2026-11-25): up/down layout with counts on the figure and a "Flying down" meter; a vertical gauge (no room for words); "Count for me" → "Detector" → **Run** (Dan: match the §5 widgets). Ratio in the caption: not taken (captions are one fixed sentence; on phones the caption sits below the buttons). Magnet off after on: dropped for Reverse (the comparison "disordered: even" stays available while warm).
+
+Restyled 2026-12-27: the fair coin's range is the orange shade; counts in small grey sans; both pictures shorter, so the widget fits a laptop screen.

@@ -1,4 +1,4 @@
-// <ul-find-symmetries>  Ch1 "Three Names, One Bet", Widget 1.4. "Find the symmetries."
+// <ul-find-symmetries>  Ch1 "Three Names, One Hope". "Find the symmetries."
 // One shape per round: a flower in a pot, an equilateral triangle, a circle. Turn it (drag around
 // it) and flip it; let go to check it against its dashed outline. A ring records every result
 // found. Counts climb 2 → 6 → endless: the flower's and triangle's symmetries come in jumps, the
@@ -8,18 +8,18 @@ import { ULWidget, define, el, reducedMotion, useStyles } from '../core/core.js'
 import { button, row, StatusLine } from '../core/controls.js';
 import { createStage } from '../core/stage.js';
 import { SHAPES, ORDER, mod, fit, flip, labelFor } from './model.js';
+import { live } from '../core/labels.js';
 import { drawFigure, drawGhost, drawDial, drawRingNames, drawPointer, drawHint, drawCompare } from './draw.js';
 
 useStyles(new URL('./find-symmetries.css', import.meta.url));
 const INF_AFTER = 4;       // new circle results before the tally reads "of ∞"
-const THUMBS = 6;          // results shown in the strip (one row on a phone)
 const ease = (t) => 1 - (1 - t) ** 3;
 
 class FindSymmetries extends ULWidget {
   // status messages (at most 80 characters each; tests/widgets/strings.test.mjs)
   static status = ['introFlower', 'introTriangle', 'introCircle', 'doneFlower', 'doneTriangle', 'doneCircle',
     'miss', 'hit', 'hitCircle', 'dup', 'dupOther', 'another', 'compareSay'];
-  static buttons = ['flip', 'next', 'compare', 'again', 'playAgain'];
+  static buttons = ['flip', 'next', 'compare', 'reset'];
   static strings = { en: {
     invite: 'Turn it, flip it. Find every move that leaves it unchanged.',
     label: 'A shape to turn and flip, with a dashed outline of where it started and a ring that records every move that fits.',
@@ -36,12 +36,12 @@ class FindSymmetries extends ULWidget {
     dupOther: 'Same, but not new: it lands every point just as “{label}” does.',
     another: 'Another. There is no end to them.',
     compareSay: 'The flower and the triangle fit in jumps. The circle fits at every turn.',
-    flip: 'Flip', next: 'Next shape →', compare: 'Compare →', again: 'Start over', playAgain: 'Play again',
+    flip: 'Flip', next: 'Next shape →', compare: 'Compare →', reset: 'Reset',
     flower: 'a flower in a pot', triangle: 'a triangle', circle: 'a circle',
     flowerNoun: 'flower', triangleNoun: 'triangle', circleNoun: 'circle',
     round: '{i} of 3 · {name}', all: 'all three', found: 'found <b>{n}</b> of {of}',
     turned: 'turned', flipped: 'flipped', readout: 'turned {deg}°', readoutF: 'flipped, turned {deg}°',
-    hint: 'drag to turn', jumps: 'in jumps', continuous: 'continuous', results: 'Moves found so far',
+    hint: 'drag to turn', jumps: 'in jumps', continuous: 'continuous',
   } };
 
   mount() {
@@ -59,19 +59,18 @@ class FindSymmetries extends ULWidget {
       flip: button(this.t('flip'), () => this.doFlip()),
       next: button(this.t('next'), () => this.startRound(this.ri + 1), { hidden: true }),
       compare: button(this.t('compare'), () => this.showCompare(), { hidden: true }),
-      again: button(this.t('again'), () => this.startRound(0), { kind: 'quiet', labels: [this.t('playAgain')] }),
+      reset: button(this.t('reset'), () => this.startRound(0), { kind: 'quiet' }),
     };
-    this.strip = el('div', { className: 'fs-found' }); this.strip.setAttribute('aria-label', this.t('results'));
     const b = this.btn;
-    this.replaceChildren(invite, this.head, this.stage.box, this.status.el, row(b.flip, b.next, b.compare, b.again), this.strip);
+    this.replaceChildren(invite, this.head, this.stage.box, this.status.el, row(b.flip, b.next, b.compare, b.reset));
     this.gesture(this.stage.canvas);
     this.c = this.colors();
     this.startRound(0);
   }
 
   // ----- hooks
-  resize() { this.stage.fit(); this.draw(); this.renderStrip(); }
-  retune() { this.c = this.colors(); this.draw(); this.renderStrip(); }
+  resize() { this.stage.fit(); this.draw(); }
+  retune() { this.c = this.colors(); this.draw(); }
   frame(dt) {   // runs only while an animation is on (a snap, a flip, the orange flash)
     const a = this.anim;
     if (a) { a.t = Math.min(1, a.t + dt / a.dur); a.step(ease(a.t)); if (a.t >= 1) { this.anim = null; a.done?.(); } }
@@ -89,15 +88,14 @@ class FindSymmetries extends ULWidget {
     this.add(fit(this.name, 0, false));
     this.roundEl.textContent = this.t('round').replace('{i}', i + 1).replace('{name}', this.t(this.name));
     Object.assign(this.btn.flip, { hidden: false }); this.btn.next.hidden = true; this.btn.compare.hidden = true;
-    this.btn.again.label = this.t('again');
     this.say(this.t('intro' + this.name[0].toUpperCase() + this.name.slice(1)));
-    this.updateTally(); this.renderStrip(); this.pause(); this.draw();
+    this.updateTally(); this.pause(); this.draw();
   }
   showCompare() {
     this.view = 'compare'; this.anim = null;
     this.roundEl.textContent = this.t('all'); this.tally.textContent = '';
-    this.btn.flip.hidden = true; this.btn.compare.hidden = true; this.btn.again.label = this.t('playAgain');
-    this.say(this.t('compareSay')); this.renderStrip(); this.draw();
+    this.btn.flip.hidden = true; this.btn.compare.hidden = true;
+    this.say(this.t('compareSay')); this.draw();
   }
 
   // ----- moves
@@ -126,7 +124,7 @@ class FindSymmetries extends ULWidget {
     else if (this.name !== 'circle') this.say(this.t('hit').replace('{noun}', noun));
     else if (!this.infinite && n - 1 >= INF_AFTER) { this.infinite = true; this.say(this.t('doneCircle')); this.btn.compare.hidden = false; }
     else this.say(this.t(this.infinite ? 'another' : 'hitCircle'));
-    this.updateTally(); this.renderStrip(true);
+    this.updateTally();
   }
   add(r) { const f = { ...r, label: labelFor(r.flipped, r.angle) }; this.found.set(f.key, f); this.order.push(f); }
   animate(dur, step, done) { this.anim = { t: 0, dur, step, done }; this.play(); }
@@ -166,27 +164,12 @@ class FindSymmetries extends ULWidget {
   }
 
   // ----- drawing
-  renderStrip(withNew) {
-    this.strip.replaceChildren();
-    if (this.view !== 'round' || !this.c) return;
-    const list = this.order.length > THUMBS ? this.order.slice(-(THUMBS - 1)) : this.order;
-    if (list !== this.order) el('span', { className: 'fs-more', textContent: `+${this.order.length - list.length}` }, this.strip);
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    list.forEach((f, i) => {
-      const fig = el('figure', {}, this.strip);
-      const cv = el('canvas', { width: 42 * dpr, height: 42 * dpr }, fig);
-      const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-      drawFigure(ctx, { ...this.c, line: 1.1 }, this.name, 21, 21, 17.5, f.angle, f.flipped, { markPx: 8 });
-      el('figcaption', { textContent: f.label }, fig);
-      if (withNew && i === list.length - 1 && !reducedMotion()) cv.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 400, easing: 'ease-out' });
-    });
-  }
   draw() {
     if (!this.c || !this.stage.w) return;
     const { ctx, w, h } = this.stage, c = this.c;
     this.stage.clear();
     if (this.view === 'compare') { drawCompare(ctx, c, w, h, { jumps: this.t('jumps'), continuous: this.t('continuous') }); return; }
-    const S = Math.min(w, h), cx = w / 2, cy = h / 2, U = S * 0.30, rOut = S * 0.455, rIn = S * 0.415;
+    const S = Math.min(w, h), cx = w / 2, cy = h / 2, U = S * 0.32, rOut = S * 0.475, rIn = S * 0.43;
     const solidIn = this.infinite && this.order.some((f) => f.flipped);
     drawDial(ctx, c, cx, cy, rOut, rIn, this.order, { solidOut: this.infinite, solidIn });
     drawRingNames(ctx, c, cx, cy, rOut, rIn, S, { turned: this.t('turned'), flipped: this.t('flipped') });
@@ -195,10 +178,9 @@ class FindSymmetries extends ULWidget {
     drawFigure(ctx, c, this.name, cx, cy, U, this.theta, this.flipped, {
       squash: this.squash, stroke: this.flash > 0 ? c.accent : c.ink, lw: c.line * (1 + 0.5 * this.flash), markPx: Math.max(11, S / 36),
     });
-    if (this.hint) drawHint(ctx, c, cx, cy, S, this.t('hint'));
-    ctx.save(); ctx.fillStyle = c.grey; ctx.textAlign = 'right'; ctx.font = `${Math.max(13, S / 34)}px "Source Sans 3", system-ui, sans-serif`;
+    if (this.hint) drawHint(ctx, c, cx, cy, S, this.t('hint'), w, h);
     const deg = String(Math.round(this.theta)).replace('-', '−');
-    ctx.fillText(this.t(this.flipped ? 'readoutF' : 'readout').replace('{deg}', deg), w - 4, h - 6); ctx.restore();
+    live(ctx, c, this.t(this.flipped ? 'readoutF' : 'readout').replace('{deg}', deg), w, 2);
   }
 }
 

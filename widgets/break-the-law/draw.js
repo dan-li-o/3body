@@ -1,30 +1,26 @@
 // Drawing for Try to Break the Law, shared by the widget and its poster.
-// The table is four grey cushion lines (no panel); one ink ball with a fading trail, as on the Welcome page.
-// Felt leaves a faint permanent track; soft cushions dent where the ball lost energy.
-// The energy column: motion (ink), felt and cushions (ghost), one accent mark for the total.
-// Wide stages: the column stands to the right of the table. Phone stages: a bar under the table,
-// labelled in one row below with leader lines.
-import { SERIF } from '../core/strip.js';
+// On top, the table: four grey cushion lines (no panel); one ink ball with a fading trail, as on the
+// Welcome page. Felt leaves a faint permanent track; soft cushions dent where the ball lost energy.
+// Below, its energy, moment by moment: motion (dark), and the warmth in the felt and the cushions
+// (light) stacked on it. The accent line on top is the total: flat, unless a push comes from outside.
+import { SERIF, name, hint } from '../core/labels.js';
 
 export const TABLE = { W: 2, H: 1, R: 0.032 };
 export const TRAIL_LIFE = 1.6;     // seconds a trail point takes to fade
-const COL = 120, PAD = 10, BAR = 74;
+export const BOOK_S = 12;          // seconds of record on show
+export const RATIO = { wide: 0.76, phone: 0.95 };   // stage height for its width
+const PAD = 6, WORDS_W = 72;
 
-// Where everything goes on a stage of w × h (CSS px). Phone stages are taller than 2 : 1.
+// Where everything goes on a stage of w × h (CSS px): the table fills the width, the record takes the rest.
 export function layout(w, h) {
-  const narrow = w / h < 2, colW = narrow ? 0 : COL, extra = narrow ? BAR : 0;
-  const s = Math.max(1, Math.min((w - colW - 2 * PAD) / TABLE.W, (h - 2 * PAD - 8 - extra) / TABLE.H));
-  const tw = TABLE.W * s, th = TABLE.H * s;
-  const y0 = Math.max(0, (h - (th + 2 * PAD + 8 + extra)) / 2);
-  const ox = Math.max(PAD, (w - colW - tw) / 2), oy = y0 + PAD + 8;
-  return { narrow, s, ox, oy, tw, th, w, h, colX: w - colW + 68, top: y0 + PAD + 22, bot: oy + th,
-    barY: oy + th + 30, barL: PAD + 56, barR: w - PAD - 48 };
+  const s = Math.max(1, (w - 2 * PAD) / TABLE.W), th = TABLE.H * s, ox = PAD, oy = PAD;
+  return { s, ox, oy, th, w, h, nameY: oy + th + 18, top: oy + th + 44, bot: h - 4, x0: PAD, x1: w - WORDS_W };
 }
 export const toScreen = (L, x, y) => [L.ox + x * L.s, L.oy + y * L.s];
 export const ballRadius = (L, c) => Math.max(c.bob, TABLE.R * L.s);
 
-// s: { L, ball, trail [x,y,t…], clock, scars [x0,y0,x1,y1…], dents [{side,s,amt}], warmF, warmC,
-//      scale, showTotal, aim: { tip: [x,y] (world), preview (total after the push) } | null, words }
+// s: { L, ball, trail [x,y,t…], clock, scars [x0,y0,x1,y1…], dents [{side,s,amt}], book [t,k,f,c…], warmF, warmC,
+//      scale, showTotal, hint, aim: { tip: [x,y] (world), preview (total after the push) } | null, words }
 export function drawTable(ctx, c, s) {
   const { L } = s, line = c.line;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -57,50 +53,47 @@ export function drawTable(ctx, c, s) {
   const [x, y] = toScreen(L, s.ball.x, s.ball.y);
   if (s.aim) { const [ex, ey] = toScreen(L, ...s.aim.tip); arrow(ctx, x, y, ex, ey, c.grey, line); }
   ctx.fillStyle = c.ink; ctx.beginPath(); ctx.arc(x, y, ballRadius(L, c), 0, 7); ctx.fill();
-  drawColumn(ctx, c, s);
+  if (s.hint) hint(ctx, c, s.hint, x + ballRadius(L, c) + 10, y, { align: 'left' });
+  drawBook(ctx, c, s);
 }
 
-function drawColumn(ctx, c, s) {
-  const { L, words } = s, V = !L.narrow, k = 0.5 * (s.ball.vx ** 2 + s.ball.vy ** 2), tot = k + s.warmF + s.warmC;
-  const P = V ? (v) => L.bot - v / s.scale * (L.bot - L.top) : (v) => L.barL + v / s.scale * (L.barR - L.barL);
-  const seg = (a, b) => (V ? [[L.colX, a], [L.colX, b]] : [[a, L.barY], [b, L.barY]]);
-  const stroke = ([p0, p1]) => { ctx.beginPath(); ctx.moveTo(...p0); ctx.lineTo(...p1); ctx.stroke(); };
-  ctx.strokeStyle = c.rule; ctx.lineWidth = 1; stroke(V ? seg(L.top, L.bot) : seg(L.barL, L.barR));
-  ctx.font = `italic 15px ${SERIF}`; ctx.textBaseline = 'middle'; ctx.lineCap = 'butt';
-  const gap = 2, labels = [];
-  let base = 0;
-  for (const [v, col, lab] of [[k, c.ink, words.motion], [s.warmF, c.ghost, words.felt], [s.warmC, c.ghost, words.cushions]]) {
-    if (v <= 1e-6) continue;
-    const a = P(base), b = P(base + v), dir = V ? -1 : 1;
-    ctx.strokeStyle = col; ctx.lineWidth = 7; stroke(seg(a + dir * (base > 0 ? gap / 2 : 0), b - dir * gap / 2));
-    if (V) { if (Math.abs(b - a) > 16) { ctx.fillStyle = c.grey; ctx.textAlign = 'right'; ctx.fillText(lab, L.colX - 12, (a + b) / 2); } }
-    else labels.push({ lab, mid: (a + b) / 2 });
-    base += v;
+// The record. Time runs to the right; the latest moment is at x1, or part-way until the page is full.
+function drawBook(ctx, c, s) {
+  const { L, words, book } = s, k = 0.5 * (s.ball.vx ** 2 + s.ball.vy ** 2), tot = k + s.warmF + s.warmC;
+  const Y = (v) => L.bot - v / s.scale * (L.bot - L.top);
+  const t1 = Math.max(s.clock, BOOK_S), X = (t) => L.x0 + (t - t1 + BOOK_S) / BOOK_S * (L.x1 - L.x0);
+  name(ctx, c, words.energy, L.ox, L.nameY);
+  ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L.x0, L.bot); ctx.lineTo(L.x1, L.bot); ctx.stroke();
+  const n = book.length, now = X(s.clock);
+  const parts = [[1, k, c.ink, 0.62, words.motion], [2, s.warmF, c.ghost, 0.6, words.felt], [3, s.warmC, c.ghost, 0.32, words.cushions]];
+  if (n >= 8) {
+    const sum = (i, upTo) => { let v = 0; for (let j = 1; j <= upTo; j++) v += book[i + j]; return v; };
+    for (const [j, , col, a] of parts) {
+      ctx.fillStyle = col; ctx.globalAlpha = a; ctx.beginPath();
+      for (let i = 0; i < n; i += 4) ctx.lineTo(X(book[i]), Y(sum(i, j)));
+      for (let i = n - 4; i >= 0; i -= 4) ctx.lineTo(X(book[i]), Y(sum(i, j - 1)));
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let i = 0; i < n; i += 4) { const q = [X(book[i]), Y(sum(i, 3))]; i ? ctx.lineTo(...q) : ctx.moveTo(...q); }
+    ctx.stroke();
   }
-  if (!V) leaderLabels(ctx, c, L, labels);
-  const tick = (p, w) => stroke(V ? [[L.colX - w, p], [L.colX + w, p]] : [[p, L.barY - w], [p, L.barY + w]]);
-  if (s.aim) {   // a dashed mark previews the total after this push
-    ctx.save(); ctx.strokeStyle = c.accent; ctx.globalAlpha = 0.45; ctx.lineWidth = c.line; ctx.setLineDash([3, 3]);
-    tick(P(s.aim.preview), 10); ctx.restore();
+  if (s.showTotal) { ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(now, Y(tot), 4.5, 0, 7); ctx.fill(); }
+  // a dashed mark previews the total after this push
+  if (s.aim) {
+    ctx.save(); ctx.strokeStyle = c.accent; ctx.globalAlpha = 0.6; ctx.lineWidth = c.line; ctx.setLineDash([4, 4]);
+    const y = Y(Math.min(s.aim.preview, s.scale)); ctx.beginPath(); ctx.moveTo(now, y); ctx.lineTo(Math.min(L.x1, now + 60), y); ctx.stroke(); ctx.restore();
   }
-  if (s.showTotal) {
-    const p = P(tot); ctx.strokeStyle = c.accent; ctx.lineWidth = 2.5; tick(p, 10);
-    ctx.fillStyle = c.accent; ctx.textAlign = 'left';
-    if (V) ctx.fillText(words.total, L.colX + 15, p); else ctx.fillText(words.total, p + 6, L.barY - 15);
-  }
-  if (!V) { ctx.fillStyle = c.grey; ctx.textAlign = 'left'; ctx.fillText(words.energy, L.ox, L.barY); }
-}
-
-// Phone labels: one row under the bar, spread apart, each with a thin leader line to its part.
-function leaderLabels(ctx, c, L, labels) {
-  const y = L.barY + 26, pad = 10;
-  let x = -1e9;
-  const pos = labels.map((h) => { const w = ctx.measureText(h.lab).width, cx = Math.max(h.mid, x + w / 2 + pad); x = cx + w / 2; return { ...h, cx }; });
-  const over = x - (L.w - 6); if (over > 0) pos.forEach((p) => { p.cx -= over; });
-  for (const p of pos) {
-    ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.mid, L.barY + 5); ctx.lineTo(p.cx, y - 9); ctx.stroke();
-    ctx.fillStyle = c.grey; ctx.textAlign = 'center'; ctx.fillText(p.lab, p.cx, y);
-  }
+  if (!s.showTotal) return;
+  // the parts, named where the record ends; words are kept apart, the total always on top
+  let base = 0; const labs = [];
+  for (const [, v, , , word] of parts) { if (v > s.scale * 0.03) labs.push({ word, y: Y(base + v / 2) }); base += v; }
+  ctx.font = `italic 15px ${SERIF}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  let floor = L.bot - 2;
+  for (const l of labs) { l.y = Math.min(l.y, floor); floor = l.y - 15; }
+  ctx.fillStyle = c.accent; ctx.fillText(words.total, now + 10, Math.min(Y(tot), floor));
+  ctx.fillStyle = c.grey; for (const l of labs) ctx.fillText(l.word, now + 10, l.y);
 }
 
 // A cushion line, pushed outward by a smooth dent wherever the ball lost energy (deeper for more).

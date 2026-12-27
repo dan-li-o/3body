@@ -6,7 +6,7 @@ import { band } from '../engines/coins.js';
 import { valueAxis, drawStrip, drawGuide } from '../core/strip.js';
 import { COLS, ROWS, layout, drawInstrument } from './draw.js';
 import { rng } from '../core/core.js';
-const W = 840, H1 = Math.round(W * 4 / 9), H2 = Math.round(W * 9 / 16);
+const W = 840, H1 = Math.round(W * 2 / 5), H2 = Math.round(W * 2 / 5);
 export const size = { width: W, height: H1 + H2 };
 export function drawPoster(ctx, c) {
   ctx.fillStyle = c.paper; ctx.fillRect(0, 0, W, H1 + H2);

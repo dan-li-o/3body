@@ -8,7 +8,7 @@ import { createStage } from '../core/stage.js';
 import { START, keep, street, keeper } from './model.js';
 import { RATIO, layout, draw } from './draw.js';
 
-useStyles(new URL('./one-ship.css', import.meta.url));
+useStyles(new URL('../core/margin-figure.css', import.meta.url));
 
 class OneShip extends ULWidget {
   static strings = { en: {

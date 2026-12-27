@@ -10,8 +10,8 @@ export function drawPoster(ctx, c) {
   const text = (s, x, y, font, col, align = 'left') => { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(s, x, y); };
   const dot = (x, r) => { ctx.beginPath(); ctx.arc(x, Y, r + 2, 0, 7); ctx.fillStyle = c.paper; ctx.fill(); ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fillStyle = c.ink; ctx.fill(); };
   // the twenty-six years
-  ctx.globalAlpha = 0.16; ctx.fillStyle = c.accent; ctx.beginPath(); ctx.roundRect(X(GAP[0]), Y - 7, X(GAP[1]) - X(GAP[0]), 14, 7); ctx.fill(); ctx.globalAlpha = 1;
-  text('Twenty-six years: no one sees it', (X(GAP[0]) + X(GAP[1])) / 2, Y + 52, 'italic 17px "EB Garamond"', c.accent, 'center');
+  ctx.globalAlpha = 0.17; ctx.fillStyle = c.accent; ctx.beginPath(); ctx.roundRect(X(GAP[0]), Y - 7, X(GAP[1]) - X(GAP[0]), 14, 7); ctx.fill(); ctx.globalAlpha = 1;
+  text('Twenty-six years: no one sees it', (X(GAP[0]) + X(GAP[1])) / 2, Y + 52, 'italic 17px "EB Garamond"', c.ink, 'center');
   line(X(START), Y, X(END), Y, c.grey, 1.5);
   for (let t = START; t <= END; t += 10) { line(X(t), Y, X(t), Y + 6, c.grey, 1.5); text(String(t), X(t), Y + 24, '13px "Source Sans 3"', c.grey, 'center'); }
   for (const e of EVENTS.filter((v) => !v.hunt)) {
@@ -27,7 +27,7 @@ export function drawPoster(ctx, c) {
     line(tx + tw / 2, top + th + 22, cx, Y - 7, c.grey, 1);
     ctx.strokeStyle = c.rule; ctx.lineWidth = 1.5; ctx.strokeRect(tx, top, tw, th);
     text(e.short, tx + tw / 2, top + th / 2 + 6, 'italic 16px "EB Garamond"', c.ink, 'center');
-    text(e.date, tx + tw / 2, top + th + 15, '12px "Source Sans 3"', c.grey, 'center');
+    text(e.date, tx + tw / 2, top + th + 15, '13px "Source Sans 3"', c.grey, 'center');
     dot(cx, 4.5);
   });
 }

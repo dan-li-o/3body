@@ -1,4 +1,4 @@
-# Find the Symmetries (Ch1 §1.5 "Three Names, One Bet", Widget 1.4): spec as built
+# Find the Symmetries (Ch1 §1.5 "Three Names, One Bet", Widget 1.3): spec as built
 
 **Status:** built 2026-11-23. `<ul-find-symmetries>` on the shared core. From Ryan's redesign log (2026-11-21, writing project `notes/ch1-widget-1.6a.md`; drafting label "1.6a") and the test page prototype 2 (widgets project).
 
@@ -20,3 +20,5 @@ A symmetry is a move that leaves a shape looking as it did. Most shapes allow on
 - Counted by result, not by path (Ryan's 720° question): a duplicate says it lands every point just as an earlier result does. Provisional until verify rows #126/#127 are checked.
 - Tracking numbers on the shapes; "as it is" logged at the start (provisional, from Claude's proposal, adopted for publishing 2026-11-23).
 - House rules (README): status ≤80 characters, ≤3 buttons, one row at 360 px; fits one phone screen (≈820 px with caption at 390 px wide).
+
+Restyled 2026-12-27: larger figure; the quiet button says Reset; the row of thumbnails under the buttons is gone (the ring already records every move).
