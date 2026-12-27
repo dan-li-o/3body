@@ -1,0 +1,4 @@
+/* Walk Straight: the round/tally line above the figure, and one thumb on the ground. */
+ul-walk-straight .fl-head { display: flex; justify-content: space-between; gap: 1rem; }
+ul-walk-straight .ul-stage { touch-action: none; }
+ul-walk-straight .ul-stage canvas { cursor: pointer; touch-action: none; }

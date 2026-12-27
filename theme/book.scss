@@ -117,6 +117,7 @@ div.todo-visible { display: block; padding: .4em .6em; margin: .6em 0; }
   .mn-toggle { display: inline-block; border: 0; background: none; color: $text-muted; font-family: $font-family-sans-serif;
     font-size: .7em; line-height: 1; padding: .45em .35em; margin: -.35em 0 -.35em .1em; vertical-align: baseline; cursor: pointer; }
   .mn-toggle:focus-visible { outline: 2px solid $ul-accent; outline-offset: 1px; border-radius: 3px; }
+  main .margin-caption, main .column-margin { grid-column: body-content-start / body-content-end !important; }   // no margin at this width (Quarto keeps one from 768 px, and captions ran off an upright tablet)
   main .column-margin.mn-folded { display: none; }
   main .column-margin.mn-folded.mn-open { display: block; margin: .4em 0 .8em; padding-left: .8em; border-left: 1px solid rgba(127,127,127,.35); }
 }

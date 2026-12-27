@@ -1,0 +1,3 @@
+/* Reach the Edge: press on either picture and she walks that way. */
+ul-reach-the-edge .ul-stage, ul-reach-the-edge .ul-stage canvas { touch-action: none; }
+ul-reach-the-edge .ul-stage canvas { cursor: pointer; }
