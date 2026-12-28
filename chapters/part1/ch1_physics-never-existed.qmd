@@ -387,7 +387,17 @@ But one could argue that there must be a missing knob. Add more knobs, strike th
 
 It is probably not that simple.
 
+::: {#wid-demons-table}
+{{< widget demons-table alt="A pool table with a white ball and a black ball. The felt is covered with tracks from the same shot, played many times." >}}
+
+**The Demon's Table.** The same shot, as many times as you like.
+:::
+
 Wang Miao was about to meet something worse. Soon, numbers began to appear in his photographs, and then in his own eyes: a countdown, ticking toward some unknown end. A countdown does not lack a pattern. Ten, nine, eight: it is more orderly than any coin. What is wrong is its kind. It is not noise to be averaged. It is a message, out of place, aimed at one man, as if someone were talking to him. No statistics can capture it, and it is beyond comprehension that it should exist at all.
+
+::: {.column-margin}
+A confession: the table above is run by a program, so it does follow a law. A real demon's table could not be programmed. And if its Reset has stopped working for you, [this one]{.demon-reset} still does.
+:::
 
 So the question is not whether laws break. In our world they do, and they break the same way every time. Ding Yi's great principle still stands one level up: whether a law holds or breaks is itself the same across space and time. Now imagine a world in which the laws do not repeat. But at what level? At the level of single results, our physics already lives there. At the level of statistics, we would still have the lawful coin. At the level where the world answers you back, there is nothing left to count.
 
