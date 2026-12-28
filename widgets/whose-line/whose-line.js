@@ -39,7 +39,7 @@ class WhoseLine extends ULWidget {
   // ----- the roads, and both walkers at the start
   lay() {
     const [A, B] = this.P, H = theirs(A, B, 260), S = ours(A, B, 260); this.roads = [road(H, WIDE, GAP), road(S, WIDE, GAP)]; this.paths = [pacer(H), pacer(S)];
-    const whole = (p) => Math.ceil(p.total / RULER - 1e-6); this.longer = whole(this.paths[1]) - whole(this.paths[0]);   // as the pictures count them this.gone = 0;
+    const whole = (p) => Math.ceil(p.total / RULER - 1e-6); this.longer = whole(this.paths[1]) - whole(this.paths[0]); this.gone = 0;   // as the pictures count them
     const u = this.paths[0].at(this.paths[0].total).u, side = Math.sign(u[0] * B[1] - u[1] * B[0]) || 1;   // the mirror ball: just past the end of the road, on the middle's side
     this.disco = back(B, [u[0] * 0.085 + side * u[1] * 0.05, u[1] * 0.085 - side * u[0] * 0.05]);
     this.pause(); this.btn.label = this.t('go'); this.place(); this.tell(); this.draw();
