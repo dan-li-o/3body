@@ -91,7 +91,7 @@ Energy is not the only thing kept. In every collision on the table, [momentum]{.
 
 You already trust this law. Calories in, calories out: no one expects to lose weight while eating more cheeseburgers. But the law can also surprise you. The best bicycle helmets are built to break. An unbreakable one would pass the energy of the blow to the rider's skull; a crushable one takes the blow itself. A cracked helmet has done exactly what it is supposed to do.
 
-Tall buildings obey the same law with the opposite trick: they are designed to sway, so that they do not crack. A perfectly rigid tower would take the full force of a gale, with nowhere for the energy to go, and could crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
+Tall buildings obey the same law with the opposite trick: they are designed to sway, so that they do not crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
 
 ::: {.column-margin}
 A calorie is a unit of energy. The "calorie" on a food label is the energy needed to warm a liter of water by one degree Celsius.
@@ -199,6 +199,8 @@ Now straighten the groove. Make it a perfectly straight line, running on forever
 
 Two grooves, two symmetries. The circle looks the same however far you turn along it, and the marble keeps its pace around. The straight line looks the same however far you slide along it, and the marble keeps its speed. Spoil the groove anywhere, with a bend or a bump, and what was kept is lost.
 
+## What Noether Saw {#sec-noether}
+
 But a groove is a thing we carved. Now take it away.
 
 Picture a planet circling the sun. No track holds it. What keeps it on its path is the sun's pull, and the pull follows one rule everywhere: it points at the sun, and it weakens with distance the same way in every direction. In the groove, a wall held the marble. Here nothing holds the planet but a rule, and the rule plays no favorites among directions.
@@ -217,7 +219,7 @@ Add time to the stage, so that what happens today would happen the same way tomo
 Notice the assumption inside it: that every place, every direction, and every moment is as good as any other, a uniform stage on which things happen. Newton pictured space and time this way. Einstein's can bend, and then "the same tomorrow as today" no longer holds everywhere at once. What space and time are, and how much of that is our choice of measures, is the question of Chapter 2.^[For a readable account of what becomes of energy when space itself expands, see @carroll2010energy.]
 :::
 
-In 1918, Emmy Noether, a German mathematician lecturing at the University of Göttingen without pay, merely because she was a woman, uncovered a hidden mathematical architecture beneath the laws of physics. She proved that, loosely speaking, whenever a physical system behaves the same regardless of where it is, when it is, or how it is oriented, there must exist a law of conservation.^[Hilbert and Felix Klein brought Noether to Göttingen in 1915 to help with a puzzle about energy in Einstein's new theory, and she worked on it for three years. Chapter 2 tells that story. Klein presented her paper to the Göttingen academy on 26 July 1918 [@noether1918invariante]. For years her lectures were advertised under Hilbert's name. "Loosely speaking": the theorem applies to systems whose laws can be written in a particular mathematical form, which covers the fundamental laws of physics but not, for instance, a table with friction treated on its own. The full statement, and the groove worked out properly, will be in Appendix A.]
+In 1918, Emmy Noether, a German mathematician lecturing at the University of Göttingen without pay, merely because she was a woman, uncovered a hidden mathematical architecture beneath the laws of physics. She proved that, loosely speaking, whenever a physical system behaves the same regardless of where it is, when it is, or how it is oriented, there must exist a law of conservation.^[Hilbert and Felix Klein brought Noether to Göttingen in 1915 to help with a puzzle about energy in Einstein's new theory, and she worked on it for three years. Chapter 2 tells that story. Klein presented her paper to the Göttingen academy on 26 July 1918 [@noether1918invariante]. For years her lectures were advertised under Hilbert's name. "Loosely speaking": the theorem applies to systems whose laws can be written in a particular mathematical form, which covers the fundamental laws of physics but not, for instance, a table with friction treated on its own.]
 
 ::: {.column-margin}
 Göttingen's faculty debated for years whether a woman could lecture. David Hilbert is said to have answered, "We are a university, not a bathhouse."^[Widely repeated, and possibly apocryphal; it is reported in Auguste Dick's biography [@dick1981emmy, p. 32] and by @lederman2011symmetry []. Read more in *Emmy Noether's Wonderful Theorem* [@neuenschwander2017emmy], *Symmetry and the Beautiful Universe* [@lederman2011symmetry], and the biography *Proving It Her Way* [@RoweKoreuber2020].]
@@ -227,7 +229,7 @@ Every continuous symmetry guarantees a conservation law. The marble's groove was
 
 - The world is the same whichever way it faces → angular momentum is conserved.
 - The world is the same here as twelve inches, or any distance, to the left or right, front or back → momentum is conserved.
-- The world is the same today as tomorrow, or yesterday, or the next nanosecond → energy is conserved.
+- The world is the same now as tomorrow, or yesterday, or any moment in between, however close → energy is conserved.
 
 ::: {.column-margin}
 This answers the question from "[Many Knobs, One Number](#sec-many-knobs)." When you tried to break the law on the pool table and could not, the reason was this last line. Energy is kept *because* the laws are the same from one moment to the next.

@@ -67,7 +67,7 @@ export function drawRabbit(ctx, p) {
 
 // ----- the dance: one leap after another. Places are on the table (2 × 1); the last y is the depth, so lower is nearer and larger.
 const SPOTS = [[1.32, 0.84], [0.52, 0.78], [0.98, 0.50], [1.70, 0.88], [1.18, 0.95], [0.28, 0.92], [0.80, 0.60], [1.60, 0.62]];
-const CROUCH = 0.16, AIR = 0.62, LAND = 0.15, STOP = 2.0;
+const CROUCH = 0.16, AIR = 0.62, LAND = 0.15, STOP = 1.75;
 export const SAYS = ['I’m late!', 'Oops! I just broke|temporal symmetry!', 'And there goes|my energy…', ''];   // at each stop, in turn; the empty one is the hat.
 // The third is Noether's theorem: without the symmetry of time, energy is no longer kept
 export function createRabbit(x, y, hop0 = 0) { return { from: [x, y], n: hop0, t: CROUCH, to: SPOTS[hop0 % SPOTS.length], clock: 0, dir: 1, dust: [], leave: false, gone: false }; }
@@ -78,6 +78,8 @@ export function stepRabbit(R, dt) {
   const hold = rests(R.n) && !R.leave ? STOP : 0;
   if (R.t >= CROUCH + AIR + LAND + hold) { R.t = 0; R.landed = false; R.from = R.to; R.n++; if (R.leave) { R.leave = 2; R.to = [2.9, 0.9]; } else R.to = SPOTS[R.n % SPOTS.length]; }
 }
+// Has it said all its lines? (its fifth landing: watch, watch, watch)
+export const told = (R) => R.n > 4 || (R.n === 4 && R.t > CROUCH + AIR + LAND + STOP * 0.92);
 // Where it is and how it holds itself, now.
 export function poseRabbit(R) {
   const u = (R.t - CROUCH) / AIR, air = u > 0 && u < 1, w = clamp(u), [x0, y0] = R.from, [x1, y1] = R.to, dir = x1 < x0 ? -1 : 1;

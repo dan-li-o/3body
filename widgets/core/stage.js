@@ -26,7 +26,8 @@ export function createStage(parent, { aspect = '16 / 9', phoneAspect = '1 / 1', 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return true;
     },
-    clear() { ctx.clearRect(0, 0, stage.w, stage.h); },
+    // The whole bitmap, whatever the rounding: a fractional CSS width would leave the last column uncleared.
+    clear() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); },
   };
   return stage;
 }

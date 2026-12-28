@@ -170,8 +170,7 @@ class FindSymmetries extends ULWidget {
     this.stage.clear();
     if (this.view === 'compare') { drawCompare(ctx, c, w, h, { jumps: this.t('jumps'), continuous: this.t('continuous') }); return; }
     const S = Math.min(w, h), cx = w / 2, cy = h / 2, U = S * 0.32, rOut = S * 0.475, rIn = S * 0.43;
-    const solidIn = this.infinite && this.order.some((f) => f.flipped);
-    drawDial(ctx, c, cx, cy, rOut, rIn, this.order, { solidOut: this.infinite, solidIn });
+    drawDial(ctx, c, cx, cy, rOut, rIn, this.order);
     drawRingNames(ctx, c, cx, cy, rOut, rIn, S, { turned: this.t('turned'), flipped: this.t('flipped') });
     drawPointer(ctx, c, cx, cy, this.flipped ? rIn : rOut, mod(this.theta, 360), S);
     drawGhost(ctx, c, this.name, cx, cy, U);

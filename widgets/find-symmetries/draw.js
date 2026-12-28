@@ -39,11 +39,11 @@ export function drawGhost(ctx, c, name, cx, cy, U) {
 }
 
 // The ring of results: outer ring = turned, inner ring = flipped; a tick for each result found.
-export function drawDial(ctx, c, cx, cy, rOut, rIn, found, { solidOut = false, solidIn = false } = {}) {
+export function drawDial(ctx, c, cx, cy, rOut, rIn, found) {
   ctx.save(); ctx.lineCap = 'round';
-  for (const [r, solid] of [[rOut, solidOut], [rIn, solidIn]]) {
+  for (const r of [rOut, rIn]) {   // always faint: the ticks are the results (Dan, 2026-12-28)
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-    ctx.strokeStyle = solid ? c.ink : c.rule; ctx.lineWidth = solid ? c.line * 1.4 : c.line * 0.7; ctx.stroke();
+    ctx.strokeStyle = c.rule; ctx.lineWidth = c.line * 0.7; ctx.stroke();
   }
   const tl = Math.max(4, c.line * 3);
   ctx.strokeStyle = c.ink; ctx.lineWidth = c.line * 1.2;
@@ -83,13 +83,13 @@ export function drawCompare(ctx, c, w, h, words) {
   const col = w / 3, S = Math.min(col, h * 0.62), cy = h * 0.40, rOut = S * 0.42, rIn = S * 0.36, U = S * 0.24;
   const tri = [0, 120, 240].flatMap((a) => [{ angle: a, flipped: false }, { angle: a, flipped: true }]);
   const sets = [
-    { name: 'flower', found: [{ angle: 0, flipped: false }, { angle: 0, flipped: true }], solid: false, n: '2' },
-    { name: 'triangle', found: tri, solid: false, n: '6' },
-    { name: 'circle', found: [], solid: true, n: '∞' },
+    { name: 'flower', found: [{ angle: 0, flipped: false }, { angle: 0, flipped: true }], n: '2' },
+    { name: 'triangle', found: tri, n: '6' },
+    { name: 'circle', found: [], n: '∞' },
   ];
   sets.forEach((s, i) => {
     const cx = col * i + col / 2;
-    drawDial(ctx, c, cx, cy, rOut, rIn, s.found, { solidOut: s.solid, solidIn: s.solid });
+    drawDial(ctx, c, cx, cy, rOut, rIn, s.found);
     drawFigure(ctx, c, s.name, cx, cy, U, 0, false, { markPx: Math.max(9, S / 22) });
     ctx.save(); ctx.fillStyle = c.ink; ctx.textAlign = 'center'; ctx.font = `${Math.max(22, S / 6)}px "EB Garamond", serif`;
     ctx.fillText(s.n, cx, cy + rOut + S * 0.28); ctx.restore();

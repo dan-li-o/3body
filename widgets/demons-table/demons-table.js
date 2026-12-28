@@ -7,7 +7,7 @@ import { createStage } from '../core/stage.js';
 import { createTable, addBall, push, step } from '../engines/pool-table.js';
 import * as nb from '../engines/nbody.js';
 import { TABLE, RATIO, layout, at, drawFrame, drawTrack, drawBall } from './draw.js';
-import { createRabbit, stepRabbit, drawLeaping } from './rabbit.js';
+import { createRabbit, stepRabbit, drawLeaping, told } from './rabbit.js';
 import { createSpace } from './space.js';
 import { boxes, hang, lift, counting } from './haunt.js';
 
@@ -32,14 +32,14 @@ class DemonsTable extends ULWidget {
     tear: 'The ball goes through the page. Behind the torn paper there are stars.',
     boxes: 'Pretend error messages fill the page. They are part of the figure. Press Escape to end them.',
     quiet: 'The messages are gone. A number hangs over the whole page: 1199. It is counting down. The reset in the margin note removes it.',
-    strike: 'Strike', reset: 'Reset',
+    stuck: 'Nothing happens.', strike: 'Strike', reset: 'Reset',
   } };
 
   mount() {
     this.stage = createStage(document.createDocumentFragment(), { aspect: `1 / ${RATIO}`, phoneAspect: `1 / ${RATIO}`, label: this.t('label') });
     this.leap = el('canvas', { className: 'ul-demon-leap' }, this.stage.box); this.leap.style.setProperty('--leap', `${100 * (1 + LEAP / (TABLE.H * 1.2))}%`); this.leap.setAttribute('aria-hidden', 'true');
     this.said = el('p', { className: 'ul-demon-sr' }); this.said.setAttribute('aria-live', 'polite');
-    const b = this.btn = { strike: button(this.t('strike'), () => this.strike()), reset: button(this.t('reset'), () => this.reset(), { kind: 'quiet' }) };
+    const b = this.btn = { strike: button(this.t('strike'), () => this.strike()), reset: button(this.t('reset'), () => this.tableReset(), { kind: 'quiet' }) };
     this.replaceChildren(el('p', { className: 'ul-invite', textContent: this.t('invite') }), this.stage.box, this.said, row(b.strike, b.reset));
     this.base = document.createElement('canvas'); this.c = this.colors(); this.reset();
   }
@@ -52,12 +52,20 @@ class DemonsTable extends ULWidget {
   disconnectedCallback() { super.disconnectedCallback(); this.pop?.kill(); }
 
   // ----- strikes
-  reset() { this.pop?.kill(); this.pop = null; this.n = 0; this.scene = 'ready'; this.clk = 0; this.wipe(); this.pause(); this.draw(); }
+  // The Reset under the table works while things can still be undone. From the black hole on, it does nothing.
+  tableReset() { if (this.n >= 3 || this.scene === 'quiet' || counting()) { this.said.textContent = ''; this.said.textContent = this.t('stuck'); return; } this.reset(); }
+  // The reset that always works (the margin note): everything, from the first strike.
+  reset() { clearTimeout(this.later); this.pop?.kill(); this.pop = null; this.hold = 0; this.was = null; this.exit = 0; this.n = 0; this.scene = 'ready'; this.clk = 0; this.wipe(); this.pause(); this.draw(); }
   wipe() { this.track = []; this.old = null; this.sys = null; this.rab = null; this.stars = null; this.seen = 0; }
   tee() { this.T = createTable(TABLE.W, TABLE.H, TABLE.R); this.T.mu = FELT; this.ball = addBall(this.T, ...START); push(this.T, this.ball, ...SHOT); this.track = [...START]; }
+  // Strike waits until the last result has been seen: the ball has stopped, the orbit has gone round, the rabbit has said its lines.
+  busy() {
+    const t = this.clk, S = this.scene; if (S === 'boxes' || S === 'quiet' || performance.now() < this.hold) return true;
+    if (S === 'ready' || reducedMotion()) return false; if (t < TURN) return true;
+    return S === 'plain' ? !!(this.ball.vx || this.ball.vy) : S === 'three' ? t < 5.2 : S === 'hole' ? t < 4 : S === 'rabbit' ? !this.rab || !told(this.rab) : t < 3.4;
+  }
   strike() {
-    if (this.scene === 'boxes') { this.pop?.end(); return; }
-    if (this.scene === 'quiet') return;
+    if (this.busy()) return;
     // once the number hangs over the page, the table is perfectly well behaved
     const next = counting() ? 'plain' : STEPS[Math.min(this.n, 5)]; this.n = counting() ? 0 : this.n + 1;
     // how the last result leaves before the ball is back in its place
@@ -69,15 +77,15 @@ class DemonsTable extends ULWidget {
   }
   // Reduced motion: each result as a still.
   settle() {
-    this.exit = 0; this.rab = null; this.clk = 0; const until = { plain: 6, three: 3.2, hole: 3.6, rabbit: 6.1, tear: 2.4, boxes: TURN }[this.scene];
+    this.exit = 0; this.rab = null; this.clk = 0; const until = { plain: 6, three: 3.2, hole: 3.6, rabbit: 5.4, tear: 2.4, boxes: TURN }[this.scene];
     for (let t = 0; t < until; t += 1 / 60) this.advance(1 / 60); this.draw();
     if (this.scene === 'boxes') this.crash();
   }
   crash() {
     this.pop = boxes(this.stage.box.getBoundingClientRect(), { still: reducedMotion(), label: this.t('boxes'), done: () => {
       this.pop = null; this.scene = 'quiet'; this.clk = 0; this.wipe(); this.draw();
-      const go = () => { if (this.scene !== 'quiet') return; this.said.textContent = this.t('quiet'); hang(FIRST, { still: reducedMotion() }); this.scene = 'ready'; this.n = 0; setTimeout(() => this.draw(), reducedMotion() ? 0 : 2500); };
-      reducedMotion() ? go() : setTimeout(go, 1300);
+      const go = () => { if (this.scene !== 'quiet') return; this.hold = performance.now() + (reducedMotion() ? 0 : 7000); this.said.textContent = this.t('quiet'); hang(FIRST, { still: reducedMotion() }); this.scene = 'ready'; this.n = 0; this.draw(); this.later = setTimeout(() => this.draw(), 7050); };
+      reducedMotion() ? go() : (this.later = setTimeout(go, 1300));
     } });
   }
 
@@ -105,7 +113,7 @@ class DemonsTable extends ULWidget {
   sky(which, k, time, x, y) {
     if (this.space === undefined) { try { this.space = createSpace(); } catch (e) { console.warn(e); this.space = null; } }
     const { ctx, w, h } = this.stage, L = this.L, B = this.base, q = this.dpr, W = Math.round(w * q), H = Math.round(h * q); if (B.width !== W || B.height !== H) { B.width = W; B.height = H; }
-    const g = B.getContext('2d'); g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); this.lines(g);
+    const g = B.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(q, 0, 0, q, 0, 0); this.lines(g);
     const [cx, cy] = at(L, x, y), p = this.c.paper.replace('#', ''), rgb = [0, 2, 4].map((i) => parseInt(p.slice(i, i + 2), 16) / 255);
     if (!this.space) { ctx.drawImage(B, 0, 0, w, h); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, k * h * (which === 'hole' ? 0.2 : 0.34), 0, 7); ctx.fill(); return; }
     // the graphics card draws at most ~700 points across: plenty for these, and quick on a phone
@@ -114,9 +122,9 @@ class DemonsTable extends ULWidget {
   }
   lines(g) { drawFrame(g, this.c, this.L); if (this.track.length > 2) drawTrack(g, this.c, this.L, this.track); }
   draw() {
-    if (!this.L || !this.c) return;
+    if (!this.L || !this.c) return; this.btn.strike.setAttribute('aria-disabled', String(this.busy()));
     const { ctx } = this.stage, L = this.L, c = this.c, S = this.scene, t = this.clk, G = this.leap.getContext('2d');
-    this.stage.clear(); G.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); G.clearRect(0, 0, L.w, this.leapH);
+    this.stage.clear(); G.setTransform(1, 0, 0, 1, 0, 0); G.clearRect(0, 0, this.leap.width, this.leap.height); G.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.stage.box.style.transform = '';
     if (S === 'ready' || S === 'quiet') { drawFrame(ctx, c, L); if (S === 'ready') drawBall(ctx, c, L, ...START); return; }
     const leaving = t < 0, track = this.track; if (leaving) this.track = [];
