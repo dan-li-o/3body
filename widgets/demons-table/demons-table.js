@@ -1,215 +1,149 @@
-// <ul-demons-table>  Ch1, The Demon's Table. The same shot, over and over, never the same result; then the
-// ball begins to write numbers, each one less than the last, and no longer needs to be struck.
-// Its own Reset does not stop it. The one that does is outside the widget: any element with the class
-// .demon-reset (in the margin note). Spec: ./spec.md.
-import { ULWidget, define, reducedMotion, el, rng } from '../core/core.js';
-import { button, row, StatusLine } from '../core/controls.js';
+// <ul-demons-table>  Ch1, The Demon's Table. The same shot, seven times. Each strike breaks something larger:
+// nothing · the number of balls · space · the kind of thing · the page · the computer · the reader's own sight.
+// It begins as Widget 1.1 and leaves the house look on purpose. Spec: ./spec.md.
+import { ULWidget, define, reducedMotion, el, useStyles } from '../core/core.js';
+import { button, row } from '../core/controls.js';
 import { createStage } from '../core/stage.js';
-import { WHITE, BLACK, R, POCKETS, FIRST, HAND, RUN, createDemon, nextShot, along, glyph, digits, tick } from './model.js';
-import { layout, drawScene, RATIO } from './draw.js';
+import { createTable, addBall, push, step } from '../engines/pool-table.js';
+import * as nb from '../engines/nbody.js';
+import { TABLE, RATIO, layout, at, drawFrame, drawTrack, drawBall } from './draw.js';
+import { createRabbit, stepRabbit, drawLeaping } from './rabbit.js';
+import { createSpace } from './space.js';
+import { boxes, hang, lift, counting } from './haunt.js';
 
-const CUE = 0.35, ROLL = 0.28;       // seconds: the cue draws back and strikes; the white ball rolls to the black
-const TURN = 3.2;                    // seconds in which the other lines fade
-const TICK = 1.15, WHOLE = 3.6;      // seconds to write one number less; to write a whole number
-const ALONE = 5;                     // seconds after Reset before the ball starts by itself
-const KEY = 'ul-demons-table';
-const store = { get() { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } },
-  set(n) { try { n ? localStorage.setItem(KEY, n) : localStorage.removeItem(KEY); } catch { /* private window: it forgets */ } } };
-const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (u) => 1 - (1 - clamp(u)) ** 1.7;
+useStyles(new URL('./demons-table.css', import.meta.url));
+
+export const START = [0.45, 0.66], SHOT = [1.55, -0.62], FELT = 0.5;   // the same ball, aim and force, every time
+export const TURN = 0.55;            // seconds of ordinary rolling before anything goes wrong
+export const FIRST = 1199;           // where the number starts
+const LEAP = 0.45;                   // how far above the table the rabbit may jump, in table heights
+const EIGHT = { x: 1.12, y: 0.5, k: 0.52, speed: 1.4 };                 // the three suns of the Welcome page, on the table
+const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (u) => 1 - (1 - clamp(u)) ** 3, back = (u) => { u = clamp(u) - 1; return 1 + 2.4 * u * u * u + 1.4 * u * u; };
+const STEPS = ['plain', 'three', 'hole', 'rabbit', 'tear', 'boxes', 'quiet'];
 
 class DemonsTable extends ULWidget {
-  static status = ['start', 'pocket', 'away', 'ceiling', 'sparrow', 'light', 'rabbit', 'split', 'ghost', 'early', 'moved', 'cube', 'fish', 'grow', 'run'];
-  static buttons = ['strike', 'runBtn', 'reset'];
+  static buttons = ['strike', 'reset'];
   static strings = { en: {
-    invite: 'The same balls, the same aim, the same force. Every time.',
-    label: 'A pool table with a white ball, a black ball and a cue.',
-    number: 'The black ball is writing on the felt: {n}.',
-    start: 'Strike the white ball. The black ball should go into the far corner.',
-    pocket: 'The white ball drove the black ball into the pocket. As expected.',
-    away: 'The same shot. The black ball bounced away.',
-    ceiling: 'The same shot. The black ball is on the ceiling.',
-    sparrow: 'The same shot. The black ball flew off. Check your pockets.',
-    light: 'The black ball went through the cushion and the wall. It is still going.',
-    rabbit: 'The same shot. The black ball is a rabbit.',
-    split: 'The same shot. There are more black balls than before.',
-    ghost: 'The white ball went straight through the black one.',
-    early: 'The black ball left before it was hit.',
-    moved: 'A perfect shot. The pocket moved.',
-    cube: 'The same shot. The black ball is a cube.',
-    fish: 'The same shot. The black ball swam away.',
-    grow: 'The same shot. The black ball grew.',
-    run: 'The same shot. The same shot. The same shot.',
-    strike: 'Strike', runBtn: 'Run', reset: 'Reset',
+    invite: 'The same ball, the same aim, the same force. Strike it as often as you like.',
+    label: 'A table with one black ball, like the one in “Try to Break the Law”.',
+    plain: 'The ball rolls, bounces and stops.', three: 'The ball splits into three. They orbit one another like three suns.',
+    hole: 'The three fall together into a black hole. The lines of the table bend around it.',
+    rabbit: 'The ball is now the White Rabbit from Alice, as a cartoon. He leaps about the table, looks at his pocket watch, whose hands run backwards, and says: I’m late! Oops! I just broke temporal symmetry! And there goes my energy…',
+    tear: 'The ball goes through the page. Behind the torn paper there are stars.',
+    boxes: 'Pretend error messages fill the page. They are part of the figure. Press Escape to end them.',
+    quiet: 'The messages are gone. A number hangs over the whole page: 1199. It is counting down. The reset in the margin note removes it.',
+    strike: 'Strike', reset: 'Reset',
   } };
 
   mount() {
-    const frag = document.createDocumentFragment();
-    this.stage = createStage(frag, { aspect: `1 / ${RATIO}`, phoneAspect: `1 / ${RATIO}`, label: this.t('label') });
-    this.status = new StatusLine({ gap: 0 });
-    this.status.reserve(this.constructor.status.map((k) => this.t(k)));
-    const b = this.btn = { strike: button(this.t('strike'), () => this.strike()), run: button(this.t('runBtn'), () => this.run()), reset: button(this.t('reset'), () => this.reset(), { kind: 'quiet' }) };
-    this.replaceChildren(el('p', { className: 'ul-invite', textContent: this.t('invite') }), this.stage.box, this.status.el, row(b.strike, b.run, b.reset));
-    this.c = this.colors();
-    this.n = store.get();
-    this.n ? this.clean('waiting') : this.begin();
+    this.stage = createStage(document.createDocumentFragment(), { aspect: `1 / ${RATIO}`, phoneAspect: `1 / ${RATIO}`, label: this.t('label') });
+    this.leap = el('canvas', { className: 'ul-demon-leap' }, this.stage.box); this.leap.style.setProperty('--leap', `${100 * (1 + LEAP / (TABLE.H * 1.2))}%`); this.leap.setAttribute('aria-hidden', 'true');
+    this.said = el('p', { className: 'ul-demon-sr' }); this.said.setAttribute('aria-live', 'polite');
+    const b = this.btn = { strike: button(this.t('strike'), () => this.strike()), reset: button(this.t('reset'), () => this.reset(), { kind: 'quiet' }) };
+    this.replaceChildren(el('p', { className: 'ul-invite', textContent: this.t('invite') }), this.stage.box, this.said, row(b.strike, b.reset));
+    this.base = document.createElement('canvas'); this.c = this.colors(); this.reset();
   }
-  resize() { this.stage.fit(); this.L = layout(this.stage.w, this.stage.h); this.draw(); }
-  retune() { this.c = this.colors(); this.draw(); }
-
-  // ----- states: idle (between shots) · shot · turn (the scribble becomes the number) · count · waiting (after Reset)
-  clean(phase) {
-    Object.assign(this, { phase, clk: 0, shot: null, marks: [], breaks: [], running: 0, idle: 0, extra: -1, alone: false, w: null });
-    this.say('start'); this.pause(); this.draw();
-  }
-  // From the very beginning. Only the margin's reset comes here once the numbers have started.
-  begin() { this.n = 0; store.set(0); this.D = createDemon(rng((Math.random() * 2 ** 32) >>> 0)); this.clean('idle'); }
-  // The Reset on the table: everything goes back, except the count.
-  reset() {
-    if (!this.n) return this.begin();
-    this.clean('waiting'); this.alone = true; if (!reducedMotion()) this.play();
-  }
-  say(key) { this.status.set(key ? this.t(key) : '', 0); }
-
-  strike() {
-    if (this.phase === 'turn') return;
-    if (this.phase === 'count') { if (reducedMotion()) this.step(); else if (this.extra < 0) this.extra = 0; return; }
-    if (this.phase === 'waiting') return this.write(true);
-    if (this.running) return;
-    if (this.phase === 'shot') this.land();
-    if (this.phase === 'turn') return;
-    this.fire(Math.max(0, HAND - 1 - this.D.struck), 2.7);
-  }
-  run() {
-    if (this.phase === 'waiting' || this.phase === 'count') return this.strike();
-    if (this.phase === 'turn' || this.running) return;
-    if (this.phase === 'shot') this.land();
-    if (this.phase === 'turn') return;
-    this.running = Math.max(6, RUN - this.D.struck); this.runs = this.running;
-    if (reducedMotion()) { while (this.running) this.fire(--this.running, 1); return; }
-    this.runNext();
-  }
-  runNext() { const k = 1 - this.running / this.runs; this.running--; this.fire(this.running, 1.25 - 0.9 * Math.sqrt(k)); }
-  fire(after, T) {
-    this.after = after; this.shot = { ...nextShot(this.D, after), T, q: T > 2 ? 1 : 0.35 }; this.clk = 0; this.phase = 'shot';
-    if (this.runs && T < 1.6) this.say('run');
-    if (reducedMotion()) { this.land(); this.draw(); } else this.play();
-  }
-  // The shot is over: its whole track is in the felt.
-  land() {
-    const s = this.shot; this.clk = 99; this.track(s, 1, this.marks);
-    if (s.kind === 'light') this.breaks.push(exit(s.pts));
-    if (!this.runs) this.say(s.kind);
-    this.phase = 'idle'; this.idle = 0;
-    if (!this.after) { this.phase = 'turn'; this.clk = 0; this.runs = 0; if (reducedMotion()) { this.say(''); this.counting(); } }
-  }
-  counting() { this.n = FIRST; store.set(this.n); this.phase = 'count'; this.marks = []; this.breaks = []; this.shot = null; this.next(); }
-  next() { this.job = { ...tick(this.n), from: this.n, T: TICK, t: 0 }; if (this.job.changed.length > 1) this.job.T *= 1.25; }
-  step() { this.n = tick(this.n).to; store.set(this.n); this.next(); this.draw(); }
-  // After Reset: one less than it was, written whole.
-  write(struck) {
-    this.phase = 'count'; this.say(''); const { to } = tick(this.n); this.alone = false;
-    if (reducedMotion()) { this.n = to; store.set(to); this.next(); return this.draw(); }
-    this.job = { to, from: null, changed: [0, 1, 2, 3], T: WHOLE, t: struck ? -CUE - ROLL : -0.4, struck }; this.play();
-  }
-
-  frame(dt) {
-    this.clk += dt;
-    if (this.phase === 'shot') {
-      const s = this.shot, pre = (CUE + ROLL) * s.q;
-      if (!this.runs && this.clk > pre + s.T * 0.3) this.say(s.kind);
-      if (this.clk >= pre + s.T + 0.55 * s.q) { this.land(); if (this.running) this.runNext(); else if (this.phase === 'idle') this.pause(); }
-    } else if (this.phase === 'turn') {
-      if (this.clk > 0.5) this.say('');
-      if (this.clk > TURN + 1.2) this.counting();
-    } else if (this.phase === 'count') {
-      this.job.t += dt; if (this.extra >= 0) { this.extra += dt; if (this.extra > 2.4) this.extra = -1; }
-      if (this.job.t >= this.job.T) { this.n = this.job.to; store.set(this.n); this.next(); }
-    } else if (this.phase === 'waiting' && this.alone && this.clk > ALONE) this.write(false);
+  resize() {
+    this.stage.fit(); this.L = layout(this.stage.w, this.stage.h);
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = this.leap.getBoundingClientRect(); this.leap.width = Math.round(r.width * dpr); this.leap.height = Math.round(r.height * dpr); this.leapH = r.height; this.dpr = dpr;
     this.draw();
   }
+  retune() { this.c = this.colors(); this.draw(); }
+  disconnectedCallback() { super.disconnectedCallback(); this.pop?.kill(); }
 
-  // The part of a shot's track laid down by fraction u.
-  track(s, u, out) {
-    const dash = s.kind === 'rabbit', tip = along(s.pts, u);
-    for (let i = 0; i <= tip.leg; i++) out.push({ p: s.pts[i], q: i < tip.leg ? s.pts[i + 1] : [tip.x, tip.y], key: s.keys[i] && (i < tip.leg || u >= 1), dash });
-    for (const a of s.aside) { const v = along(a, u); for (let i = 0; i <= v.leg; i++) out.push({ p: a[i], q: i < v.leg ? a[i + 1] : [v.x, v.y] }); }
-    return out;
+  // ----- strikes
+  reset() { this.pop?.kill(); this.pop = null; this.n = 0; this.scene = 'ready'; this.clk = 0; this.wipe(); this.pause(); this.draw(); }
+  wipe() { this.track = []; this.old = null; this.sys = null; this.rab = null; this.stars = null; this.seen = 0; }
+  tee() { this.T = createTable(TABLE.W, TABLE.H, TABLE.R); this.T.mu = FELT; this.ball = addBall(this.T, ...START); push(this.T, this.ball, ...SHOT); this.track = [...START]; }
+  strike() {
+    if (this.scene === 'boxes') { this.pop?.end(); return; }
+    if (this.scene === 'quiet') return;
+    // once the number hangs over the page, the table is perfectly well behaved
+    const next = counting() ? 'plain' : STEPS[Math.min(this.n, 5)]; this.n = counting() ? 0 : this.n + 1;
+    // how the last result leaves before the ball is back in its place
+    this.exit = this.scene === 'hole' ? 0.7 : this.scene === 'rabbit' ? 1.15 : 0; this.was = this.scene;
+    if (this.scene === 'rabbit' && this.rab) this.rab.leave = this.rab.leave || true;
+    if (next !== 'hole') { this.sys = null; if (this.scene !== 'tear') this.stars = null; }
+    this.scene = next; this.clk = -this.exit; this.burst = false; this.tee(); this.said.textContent = this.t(next);
+    if (reducedMotion()) this.settle(); else this.play();
+  }
+  // Reduced motion: each result as a still.
+  settle() {
+    this.exit = 0; this.rab = null; this.clk = 0; const until = { plain: 6, three: 3.2, hole: 3.6, rabbit: 6.1, tear: 2.4, boxes: TURN }[this.scene];
+    for (let t = 0; t < until; t += 1 / 60) this.advance(1 / 60); this.draw();
+    if (this.scene === 'boxes') this.crash();
+  }
+  crash() {
+    this.pop = boxes(this.stage.box.getBoundingClientRect(), { still: reducedMotion(), label: this.t('boxes'), done: () => {
+      this.pop = null; this.scene = 'quiet'; this.clk = 0; this.wipe(); this.draw();
+      const go = () => { if (this.scene !== 'quiet') return; this.said.textContent = this.t('quiet'); hang(FIRST, { still: reducedMotion() }); this.scene = 'ready'; this.n = 0; setTimeout(() => this.draw(), reducedMotion() ? 0 : 2500); };
+      reducedMotion() ? go() : setTimeout(go, 1300);
+    } });
   }
 
+  frame(dt) { this.advance(dt); this.draw(); }
+  advance(dt) {
+    this.clk += dt; const t = this.clk, S = this.scene; if (this.rab) { stepRabbit(this.rab, t < 0 ? dt * 1.5 : dt); if (this.rab.gone || (t >= 0 && this.was === 'rabbit' && this.rab.leave)) this.rab = null; }
+    if (t < 0) return;
+    if (S === 'three' && this.seen++ === 0) this.wild = null;
+    const free = S === 'plain' || t < TURN;
+    if (S !== 'hole' && free && this.ball) { step(this.T, dt); this.track.push(this.ball.x, this.ball.y); if (S === 'plain' && !this.ball.vx && !this.ball.vy) this.pause(); }
+    if (S === 'three' && t >= TURN) { if (!this.sys) { this.sys = nb.figureEight(); this.trails = [[], [], []]; } nb.advance(this.sys, dt * EIGHT.speed, { eps: 0 }); this.places(clamp((t - TURN) / 0.8)); }
+    if (S === 'hole') { if (!this.sys) { this.sys = nb.figureEight(); this.trails = [[], [], []]; } const fall = clamp(t / 1.7); if (fall < 1) { nb.advance(this.sys, dt * EIGHT.speed * (1 + 5 * fall * fall), { eps: 0 }); this.places(1, 1 - fall ** 2.2); } else this.trails = [[], [], []]; }
+    if (S === 'rabbit' && t >= TURN && !this.rab) { this.rab = createRabbit(this.ball.x, this.ball.y + 0.12); this.born = t; }
+    if (S === 'tear' && t >= TURN) { const u = (t - TURN) / 0.22; if (u < 1) { const p = this.ball; this.fly ??= [p.x, p.y]; p.x = this.fly[0] + (1.5 - this.fly[0]) * u; p.y = this.fly[1] + (0.5 - this.fly[1]) * u; this.track.push(p.x, p.y); } else if (!this.stars) { this.stars = t; this.fly = null; } }
+    if (S === 'boxes' && t >= TURN + 0.9 && !this.pop && !reducedMotion()) this.crash();
+  }
+  // the three bodies: from the one ball's place out to their orbit; `shrink` pulls them in
+  places(out, shrink = 1) {
+    this.three = [0, 1, 2].map((i) => { const u = ease(out), x = EIGHT.x + this.sys.s[4 * i] * EIGHT.k * shrink, y = EIGHT.y - this.sys.s[4 * i + 1] * EIGHT.k * shrink; return [this.ball.x + (x - this.ball.x) * u, this.ball.y + (y - this.ball.y) * u]; });
+    if (this.scene === 'hole') this.three = [0, 1, 2].map((i) => [EIGHT.x + this.sys.s[4 * i] * EIGHT.k * shrink, EIGHT.y - this.sys.s[4 * i + 1] * EIGHT.k * shrink]);
+    this.trails.forEach((tr, i) => { tr.push(...this.three[i]); if (tr.length > 360) tr.splice(0, 2); });
+  }
+
+  // ----- drawing
+  sky(which, k, time, x, y) {
+    if (this.space === undefined) { try { this.space = createSpace(); } catch (e) { console.warn(e); this.space = null; } }
+    const { ctx, w, h } = this.stage, L = this.L, B = this.base, q = this.dpr, W = Math.round(w * q), H = Math.round(h * q); if (B.width !== W || B.height !== H) { B.width = W; B.height = H; }
+    const g = B.getContext('2d'); g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); this.lines(g);
+    const [cx, cy] = at(L, x, y), p = this.c.paper.replace('#', ''), rgb = [0, 2, 4].map((i) => parseInt(p.slice(i, i + 2), 16) / 255);
+    if (!this.space) { ctx.drawImage(B, 0, 0, w, h); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, k * h * (which === 'hole' ? 0.2 : 0.34), 0, 7); ctx.fill(); return; }
+    // the graphics card draws at most ~700 points across: plenty for these, and quick on a phone
+    const f = Math.min(1, 1000 / W), gw = Math.round(W * f), gh = Math.round(H * f);
+    ctx.drawImage(this.space.draw(which, B, gw, gh, { k, time, x: cx / w, y: cy / h, paper: rgb, dark: this.dark }), 0, 0, w, h);
+  }
+  lines(g) { drawFrame(g, this.c, this.L); if (this.track.length > 2) drawTrack(g, this.c, this.L, this.track); }
   draw() {
-    if (!this.L || !this.c || !this.phase) return;
-    const S = { L: this.L, marks: this.marks, fade: 0, balls: [], cue: null, breaks: this.breaks, number: [], hint: '' };
-    if (this.phase === 'shot' || (this.phase === 'idle' && this.shot)) this.drawShot(S);
-    else if (this.phase === 'turn') { S.fade = clamp((this.clk - 0.6) / (TURN - 0.6)); S.balls.push({ x: WHITE[0], y: WHITE[1], white: true, a: S.fade }); if (S.fade >= 1) S.breaks = []; }
-    else if (this.phase === 'count') this.drawCount(S);
-    else { S.cue = 0; S.balls.push({ x: BLACK[0], y: BLACK[1] }, { x: WHITE[0], y: WHITE[1], white: true }); }
-    this.stage.clear(); drawScene(this.stage.ctx, this.c, S);
-    this.stage.canvas.setAttribute('aria-label', this.phase === 'count' ? this.t('number').replace('{n}', this.n) : this.t('label'));
+    if (!this.L || !this.c) return;
+    const { ctx } = this.stage, L = this.L, c = this.c, S = this.scene, t = this.clk, G = this.leap.getContext('2d');
+    this.stage.clear(); G.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); G.clearRect(0, 0, L.w, this.leapH);
+    this.stage.box.style.transform = '';
+    if (S === 'ready' || S === 'quiet') { drawFrame(ctx, c, L); if (S === 'ready') drawBall(ctx, c, L, ...START); return; }
+    const leaving = t < 0, track = this.track; if (leaving) this.track = [];
+    if (leaving && this.was === 'hole') { this.sky('hole', 1 - ease(1 + t / this.exit), t + 40, EIGHT.x, EIGHT.y); }
+    else if (S === 'hole' && t > 1.55) this.sky('hole', back((t - 1.55) / 1.3), t, EIGHT.x, EIGHT.y);
+    else if (this.stars) { const age = S === 'tear' ? t - this.stars : 9 + t; if (S === 'tear' && age < 0.4) { const a = 7 * (1 - age / 0.4); this.stage.box.style.transform = `translate(${a * Math.sin(age * 90)}px,${a * Math.cos(age * 77)}px)`; } const kept = this.track; if (S !== 'tear') this.track = []; this.sky('tear', S === 'tear' ? back(age / 0.3) : 1, age, 1.5, 0.5); this.track = kept; if (S === 'tear') drawBall(ctx, { ...c, ink: '#000' }, L, 1.5 + 0.05 * age, 0.5 - 0.04 * age, 1.1 / (1 + 2.2 * age) - 0.12); if (S !== 'tear') drawTrack(ctx, c, L, this.track); }
+    else this.lines(ctx);
+    this.track = track;
+    if (leaving) { if (this.was !== 'rabbit' || !this.rab) drawBall(ctx, c, L, ...START, ease(1 + t / 0.3)); }
+    else if ((S === 'three' && t >= TURN) || (S === 'hole' && t < 1.7)) { this.trails.forEach((tr) => drawTrack(ctx, c, L, tr, { life: 150, a: 0.75, col: c.grey })); if (this.three) for (const p of this.three) drawBall(ctx, c, L, ...p); }
+    else if (S !== 'hole' && !(S === 'rabbit' && this.rab) && !(S === 'tear' && this.stars)) drawBall(ctx, c, L, this.ball.x, this.ball.y);
+    if (this.rab) { const top = this.leapH - L.h; drawLeaping(G, this.rab, L.s, (x, y) => { const [a, b] = at(L, x, y); return [a, b + top]; }, S === 'rabbit' && t >= 0 ? back((t - this.born) / 0.35) : 1, L.w); }
+    if (S === 'boxes' && t > TURN) this.glitch(ctx, t);
   }
-
-  drawShot(S) {
-    const s = this.shot, t = this.clk, q = s.q, u0 = (t - (CUE + ROLL) * q) / s.T, u = ease(s.kind === 'early' ? (t - 0.05) / s.T : u0), done = this.phase === 'idle';
-    const e = done ? 1 : clamp((t - (CUE + ROLL) * q - s.T) / (0.5 * q));
-    const hit = BLACK[0] - 2 * R, wx = WHITE[0] + (hit - WHITE[0]) * clamp((t / q - CUE) / ROLL);
-    if (t < CUE * q) S.cue = 0.07 * Math.sin(Math.PI * clamp(t / (CUE * q))); else if (t < CUE * q + 0.3) S.cue = 0;
-    if (!done && u > 0) S.marks = this.track(s, u, [...this.marks]);
-    const p = along(s.pts, u), beat = Math.sin(t * 16), mv = { x: p.x, y: p.y, dir: p.dx < 0 ? -1 : 1, size: 1, beat: done ? 0 : beat };
-    if (u > 0 && s.spec.shape) { mv.shape = s.spec.shape; mv.size = 1.7; }
-    const out = s.spec.out;
-    if (mv.shape === 'rabbit') { mv.y -= 0.07 * Math.abs(Math.sin(t * 8)); mv.beat = Math.abs(Math.sin(t * 8)); }
-    if (mv.shape === 'bird') { mv.beat = Math.sin(t * 34); mv.size = 1.6 + 1.6 * clamp((u - 0.8) / 0.2); }
-    if (mv.shape === 'fish') { mv.y += 0.02 * beat; mv.turn = 0.12 * beat; }
-    if (mv.shape === 'cube') { mv.turn = u * 14; mv.size = 1.3; }
-    if (s.kind === 'grow') mv.size = 1 + 6 * u * u;
-    if (out === 'pocket') { mv.size = u > 0.97 ? 1 - e : 1; if (done) mv.a = 0; }
-    if (out === 'ceiling') { mv.high = e; mv.size = 1 + 1.6 * e; }
-    if (out === 'through') { const x = exit(s.pts); if (p.leg === s.pts.length - 2 && (p.y < 0 || p.y > 1)) S.breaks = [...S.breaks, x]; }
-    if (['leave', 'through', 'you'].includes(out) && u >= 1) mv.a = 0;
-    if (s.kind === 'moved') S.pockets = POCKETS.map((k) => k[0] === 2 && k[1] === 1 ? [2, 1 - 0.45 * clamp(u / 0.12)] : k);
-    if (s.spec.mover === 'white') { S.balls.push({ x: BLACK[0], y: BLACK[1] }); S.balls.push(u0 > 0 ? { ...mv, white: true } : { x: WHITE[0] + (BLACK[0] - WHITE[0]) * 0, y: WHITE[1], white: true }); }
-    else {
-      S.balls.push({ x: wx + 0.05 * clamp(u0 * 4), y: WHITE[1], white: true });
-      for (const a of s.aside) if (u > 0) { const v = along(a, u); S.balls.push({ x: v.x, y: v.y }); }
-      S.balls.push(mv);
-    }
-  }
-
-  drawCount(S) {
-    const j = this.job, now = digits(j.to), was = j.from == null ? null : digits(j.from), still = reducedMotion();
-    const f = j.t < 0 ? 0 : j.t / j.T, k = j.changed.length;
-    let ball = null;
-    for (let i = 0; i < 4; i++) {
-      const at = j.changed.indexOf(i);
-      if (at < 0 || still) { S.number.push({ pts: glyph((was ?? now)[i], i), upto: 1, a: 1 }); continue; }
-      // each changing place: the ball rolls to it (first fifth), wipes the old digit, writes the new one
-      const u = f * k - at, w = clamp((u - 0.2) / 0.72), pts = glyph(now[i], i);
-      if (was) S.number.push({ pts: glyph(was[i], i), upto: 1, a: 1 - clamp(u / 0.3) });
-      if (w > 0) S.number.push({ pts, upto: w, a: 1 });
-      if (u >= 0 && u < 1 || (at === 0 && u < 0)) {
-        const prev = this.tip ?? BLACK, r = clamp(u / 0.2), tip = along(pts, w);
-        ball = w > 0 ? tip : { x: prev[0] + (pts[0][0] - prev[0]) * r, y: prev[1] + (pts[0][1] - prev[1]) * r };
-        if (u > 0.95) this.tip = pts[pts.length - 1];
-      }
-    }
-    if (still) { const g = glyph((was ?? now)[3], 3); ball = { x: g[g.length - 1][0], y: g[g.length - 1][1] }; }
-    // the white ball: struck again, it rolls through the number and back, and changes nothing
-    let x = WHITE[0]; if (this.extra >= 0) { const v = this.extra / 2.4; x += (2 - R - x) * Math.sin(Math.PI * v) ** 0.8; S.cue = v < 0.1 ? 0 : null; }
-    if (j.struck) { if (j.t < 0) { const t = j.t + CUE + ROLL; S.cue = t < CUE ? 0.07 * Math.sin(Math.PI * t / CUE) : 0; x += (BLACK[0] - 2 * R - x) * clamp((t - CUE) / ROLL); } else x += (BLACK[0] - 2 * R - x) * (1 - clamp(j.t / 1.4)); }
-    S.balls.push({ x, y: WHITE[1], white: true });
-    if (ball) S.balls.push({ x: ball.x, y: ball.y });
+  // The picture itself fails: rows slip sideways.
+  glitch(ctx, t) {
+    const cv = this.stage.canvas, q = cv.width / this.L.w, beat = Math.floor(t * 9); if (reducedMotion()) return;
+    for (let i = 0; i < 9; i++) { const r = (k) => { const v = Math.sin(beat * 12.9 + i * 78.2 + k * 37.7) * 43758.5; return v - Math.floor(v); }; if (r(0) < 0.45) continue; const y = r(1) * this.L.h, h = 3 + r(2) * 26, dx = (r(3) - 0.5) * 70; ctx.clearRect(0, y, this.L.w, h); ctx.drawImage(cv, 0, y * q, cv.width, h * q, dx, y, this.L.w, h); if (r(4) > 0.72) { ctx.fillStyle = ['#0ff', '#f0f', '#ff0'][i % 3]; ctx.globalAlpha = 0.7; ctx.fillRect(r(5) * this.L.w, y, 30 + r(6) * 60, h * 0.4); ctx.globalAlpha = 1; } }
   }
 }
 
-// Where a path that leaves the table crosses the cushion.
-function exit(pts) { const [a, b] = pts.slice(-2), y = b[1] > 1 ? 1 : 0, f = (y - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * f, y]; }
-
-// The reset that works lives outside the table, in the margin.
+// The reset that works is outside the figure, in the margin note: anything with the class .demon-reset.
 const outside = (e) => {
   const a = e.target.closest?.('.demon-reset'); if (!a || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
-  e.preventDefault(); store.set(0); document.querySelectorAll('ul-demons-table').forEach((w) => w._mounted && w.begin());
-  a.classList.add('done');
+  e.preventDefault(); lift(); document.querySelectorAll('ul-demons-table').forEach((w) => w._mounted && !w._failed && w.reset());
 };
 document.addEventListener('click', outside); document.addEventListener('keydown', outside);
-for (const a of document.querySelectorAll('.demon-reset')) { a.tabIndex = 0; a.setAttribute('role', 'button'); a.style.cssText = 'cursor:pointer;text-decoration:underline;text-underline-offset:.2em'; }
+for (const a of document.querySelectorAll('.demon-reset')) { a.tabIndex = 0; a.setAttribute('role', 'button'); }
 
 define('ul-demons-table', DemonsTable);
