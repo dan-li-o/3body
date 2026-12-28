@@ -1,14 +1,15 @@
-// <ul-groove>  Ch1 "Three Names, One Bet", Widget 1.5. "The groove."
+// <ul-groove>  Ch1 "Three Names, One Hope". "The groove."
 // A marble in a circular groove, seen from above, sweeping thin slices of pie in equal times.
 // Round groove: equal slices (steady pace around), however the groove is turned. Bend it: the
 // groove is no longer a perfect circle (a dashed perfect circle stays as the reference), and out on
 // the bend the marble goes around more slowly. Make it round: equal slices again.
+// Below the groove, the same slices stand side by side: an even skyline is a steady pace.
 // Spec: ./spec.md. Engine: ../engines/groove.js (tests/engines/groove.test.mjs).
 import { ULWidget, define, el, reducedMotion } from '../core/core.js';
 import { button, row, StatusLine } from '../core/controls.js';
 import { createStage } from '../core/stage.js';
 import { PARAMS, wrap, createGroove, step, flick, radius, isBent } from '../engines/groove.js';
-import { drawGroove, FADE } from './draw.js';
+import { drawGroove, FADE, COLUMNS, RATIO } from './draw.js';
 
 const H = 1 / 480;          // physics step (s)
 const AGAIN_S = 4;          // how long "That push came from outside" stays
@@ -19,7 +20,7 @@ class Groove extends ULWidget {
   static buttons = ['flick', 'unbend', 'reset', 'play', 'pause'];
   static strings = { en: {
     invite: 'Flick the marble. Then turn the groove, and bend it.',
-    label: 'A marble in a groove seen from above, cutting thin slices of pie in equal times. A dashed perfect circle runs along the groove.',
+    label: 'A marble in a groove seen from above, cutting thin slices of pie in equal times. A dashed perfect circle runs along the groove. Below, the slices stand side by side as columns.',
     keys: 'Keys: Enter flicks, arrows turn the groove, B bends it.',
     start: 'Press on the marble and drag along the groove. Longer drag, faster flick.',
     flicked: 'Equal times, equal slices. Now drag anywhere else to turn the groove.',
@@ -29,12 +30,12 @@ class Groove extends ULWidget {
     round: 'Round again. Turn it any way: the same groove, the same slices.',
     again: 'That push came from outside. Only a push like that changes the slices for good.',
     flick: 'Flick', unbend: 'Make it round', reset: 'Reset', play: 'Play', pause: 'Pause',
-    hint: 'drag to turn', readout: 'groove turned {deg}°', slices: 'Last slices: {list}.',
+    hint: 'drag to turn', record: 'the slices, side by side', readout: 'groove turned {deg}°', slices: 'Last slices: {list}.',
   } };
 
   mount() {
     const invite = el('p', { className: 'ul-invite', textContent: this.t('invite') });
-    this.stage = createStage(document.createDocumentFragment(), { aspect: '16 / 10', phoneAspect: '1 / 1', label: `${this.t('label')} ${this.t('keys')}`, focusable: true });
+    this.stage = createStage(document.createDocumentFragment(), { aspect: `1 / ${RATIO.wide}`, phoneAspect: `1 / ${RATIO.phone}`, label: `${this.t('label')} ${this.t('keys')}`, focusable: true });
     this.status = new StatusLine({ gap: 0, hold: AGAIN_S });
     this.status.reserve(this.constructor.status.map((k) => this.t(k)));
     this.sr = el('p', { className: 'ul-sr' }); this.sr.setAttribute('aria-live', 'polite');
@@ -66,6 +67,7 @@ class Groove extends ULWidget {
       step(this.m, H); this.acc -= H;
       if (this.m.t - this.tickStart >= PARAMS.tick - 1e-9) {
         this.slices.push({ t: this.m.t, a0: this.tickTh, d: this.m.th - this.tickTh });
+        this.bars.push(Math.abs(this.m.th - this.tickTh) * 180 / Math.PI); if (this.bars.length > COLUMNS) this.bars.shift();
         while (this.slices.length && this.m.t - this.slices[0].t > FADE) this.slices.shift();
         this.tickStart = this.m.t; this.tickTh = this.m.th;
       }
@@ -75,7 +77,7 @@ class Groove extends ULWidget {
 
   // ----- actions
   reset() {
-    this.m = createGroove(); this.slices = []; this.acc = 0; this.tickStart = 0; this.tickTh = this.m.th;
+    this.m = createGroove(); this.slices = []; this.bars = []; this.acc = 0; this.tickStart = 0; this.tickTh = this.m.th;
     this.flicked = false; this.smoothed = false; this.turnedSpan = 0; this.turnedBent = false; this.hint = false;
     this.status.reset(); this.pause(); this.say(); this.draw();
   }
@@ -105,7 +107,7 @@ class Groove extends ULWidget {
   // ----- input: drag the marble along the groove to flick it; drag anywhere else to turn the
   // groove; tap to bend it there (tap the bend again to make it round). Keys: Enter, arrows, B.
   gesture(cv) {
-    const pt = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+    const pt = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - (this.geo?.cy ?? r.height / 2)]; };
     cv.addEventListener('pointerdown', (e) => {
       if (!this.geo) return;
       const [x, y] = pt(e), { mx, my, cx, cy } = this.geo, S = Math.min(this.stage.w, this.stage.h);
@@ -158,7 +160,7 @@ class Groove extends ULWidget {
     const m = this.m, turned = Math.abs(m.rot) > 0.01 || this.turning;
     const deg = Math.round(((m.rot * 180 / Math.PI) % 360 + 360) % 360);
     this.geo = drawGroove(this.stage.ctx, this.c, this.stage.w, this.stage.h, {
-      m, slices: this.slices, tickTh: this.tickTh, sweeping: this.flicked && Math.abs(m.v) > 0.01,
+      m, slices: this.slices, bars: this.bars, words: { record: this.t('record') }, tickTh: this.tickTh, sweeping: this.flicked && Math.abs(m.v) > 0.01,
       hint: this.hint ? this.t('hint') : null, readout: turned ? this.t('readout').replace('{deg}', deg) : null, invite: !this.flicked,
     });
     this.status.set(this.t(this.standing()), performance.now() / 1000);

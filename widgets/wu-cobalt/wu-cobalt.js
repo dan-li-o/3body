@@ -1,4 +1,4 @@
-// <ul-wu-cobalt>  Ch1 §8 "Through the Looking-Glass", Widget 1.7. "Wu's cobalt."
+// <ul-wu-cobalt>  Ch1 §8 "Through the Looking-Glass", Widget 1.6. "Wu's cobalt."
 // A simplified Wu experiment, as a game (Dan, 2026-11-25). Cool the crystal, switch on the magnet,
 // then catch electrons before the crystal warms up again; or Run, and a detector counts them all.
 // The layout follows Ch1 §5 (core/strip.js): an instrument on top, its record below on the same
@@ -63,8 +63,8 @@ class WuCobalt extends ULWidget {
     this.random = rng(this.num('seed', Date.now() % 1e9));
     const invite = el('p', { className: 'ul-invite', textContent: this.t('invite') });
     const frag = document.createDocumentFragment();
-    this.top = createStage(frag, { aspect: '9 / 4', phoneAspect: '3 / 2', label: `${this.t('label')} ${this.t('keys')}`, focusable: true });
-    this.bottom = createStage(frag, { aspect: '16 / 9', phoneAspect: '16 / 10', label: '' });
+    this.top = createStage(frag, { aspect: '5 / 2', phoneAspect: '3 / 2', label: `${this.t('label')} ${this.t('keys')}`, focusable: true });
+    this.bottom = createStage(frag, { aspect: '5 / 2', phoneAspect: '16 / 10', label: '' });
     this.temp = slider({ label: this.t('temp'), min: 0, max: 100, step: 1, value: 0, format: (v) => fmtK(tempAt(v)),
       onInput: (v) => { this.warming = false; this.coldFor = 0; this.T = tempAt(v); this.go(); } });   // the reader's drag takes over, even mid warm-up
     this.tempInput = this.temp.querySelector('input'); this.tempOut = this.temp.querySelector('output');
@@ -289,7 +289,7 @@ class WuCobalt extends ULWidget {
     this.bottom.clear();
     drawStrip(this.bottom.ctx, c, this.bottom.w, this.bottom.h, {
       axis: this.axis, xMax: this.zoom.x,
-      traces: [...this.old.map((d) => ({ data: d, alpha: 0.25 })), { data: rec.data, alpha: 0.85 }],
+      traces: [...this.old.map((d) => ({ data: d, alpha: 0.5, old: true })), { data: rec.data, alpha: 0.85 }],
       pen: rec.n ? { n: rec.n, f: rec.right / rec.n } : null, pointer: this.ptr, mean: 0.5,
       bands: (n) => ({ inner: band(n, 1), outer: band(n, 2) }),
       bandFade: this.bandAt == null ? 0 : Math.min(1, (this.time - this.bandAt) / 0.9),

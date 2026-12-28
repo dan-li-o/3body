@@ -1,0 +1,11 @@
+/* Small figures for the margin (One Ship, Many Parallels, The Pressure Gauge, One Top, One Mirror). Only the handle catches the finger, so a phone still scrolls past them. */
+ul-one-ship.ul-widget, .ul-margin-figure.ul-widget { margin: 0 0 .5rem; max-width: 280px; }
+@media (max-width: 991px) { ul-one-ship.ul-widget, .ul-margin-figure.ul-widget { margin: .75rem auto .5rem; } }   /* no margin at this width: the figure sits in the text, centred */
+ul-one-ship .ul-stage, .ul-margin-figure .ul-stage { aspect-ratio: var(--ul-aspect); }
+.os-ship { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.os-ship:active { cursor: grabbing; }
+.os-ship:focus-visible { outline: 2px solid var(--ul-accent); outline-offset: -8px; }
+/* a slider under a margin figure, with a name at each end */
+.ul-margin-figure .mf-ends { display: flex; align-items: center; gap: .5rem; font: 13px/1 var(--ul-sans); color: var(--ul-grey); }
+.ul-margin-figure .mf-ends .ul-range { min-width: 0; }
+.mf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

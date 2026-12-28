@@ -90,7 +90,7 @@ export class ULWidget extends HTMLElement {
         last = now;
         this._raf = 0;
         this._guard(() => this.frame?.(dt));
-        if (this._running && this._visible && !document.hidden && !this._failed) this._raf = requestAnimationFrame(tick);
+        if (!this._raf && this._running && this._visible && !document.hidden && !this._failed) this._raf = requestAnimationFrame(tick);
       };
       this._raf = requestAnimationFrame(tick);
     } else if (!go && this._raf) {

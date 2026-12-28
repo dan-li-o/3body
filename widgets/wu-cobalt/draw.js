@@ -8,9 +8,8 @@
 // the ball, and an arrowhead rides round the ring, so the ring is seen to turn. Untilted, the near
 // side moves right: seen from above it turns counterclockwise, so the spin points up. The magnet
 // tilts lined-up nuclei a quarter turn so the spin points left; reversed, right. CSS pixels.
+import { SANS } from '../core/labels.js';
 export const COLS = 3, ROWS = 4;
-const SANS = "'Source Sans 3', system-ui, sans-serif";
-const SERIF = '"EB Garamond", Garamond, Georgia, serif';
 
 // axis: valueAxis(w) from core/strip.js, so plates and pointer line up with the record below.
 export function layout(w, h, axis) {
@@ -33,7 +32,7 @@ export function drawInstrument(ctx, c, L, o) {
   ctx.strokeStyle = c.ink; ctx.lineCap = 'butt';
   ctx.lineWidth = lw * 1.6;
   ctx.beginPath(); ctx.moveTo(L.x0, L.top); ctx.lineTo(L.x0, L.scaleY); ctx.lineTo(L.x1, L.scaleY); ctx.lineTo(L.x1, L.top); ctx.stroke();
-  ctx.font = `italic 15px ${SERIF}`; ctx.fillStyle = c.grey; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `13px ${SANS}`; ctx.fillStyle = c.grey; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.strokeStyle = c.grey; ctx.lineWidth = 1.25;
   for (const [f, t] of [[0, '0'], [0.5, '½'], [1, '1']]) {
     const x = L.x0 + f * (L.x1 - L.x0);
@@ -72,10 +71,10 @@ export function drawInstrument(ctx, c, L, o) {
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 7, y + 11); ctx.lineTo(x + 7, y + 11); ctx.closePath(); ctx.fill();
   }
   // tallies at the plates; the cold clock between them
-  ctx.textBaseline = 'middle'; ctx.fillStyle = c.accent; ctx.font = `600 16px ${SANS}`;
-  ctx.textAlign = 'left'; ctx.fillText(`← ${o.left}`, L.x0 - 2, L.top / 2);
-  ctx.textAlign = 'right'; ctx.fillText(`${o.right} →`, L.x1 + 2, L.top / 2);
-  if (o.clock) { ctx.textAlign = 'center'; ctx.fillStyle = c.grey; ctx.font = `400 13px ${SANS}`; ctx.fillText(o.clock, (L.x0 + L.x1) / 2, L.top / 2); }
+  ctx.textBaseline = 'middle'; ctx.fillStyle = c.grey; ctx.font = `13px ${SANS}`;
+  ctx.textAlign = 'left'; ctx.fillText(`← ${o.left.toLocaleString('en')}`, L.x0 - 2, L.top / 2);
+  ctx.textAlign = 'right'; ctx.fillText(`${o.right.toLocaleString('en')} →`, L.x1 + 2, L.top / 2);
+  if (o.clock) { ctx.textAlign = 'center'; ctx.fillStyle = c.grey; ctx.fillText(o.clock, (L.x0 + L.x1) / 2, L.top / 2); }
   ctx.textBaseline = 'alphabetic';
 }
 

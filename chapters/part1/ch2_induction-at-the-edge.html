@@ -71,9 +71,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1524025965e525cc406af87a54bd2fe7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4353da687a602bdd488d8619bd8969db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-1524025965e525cc406af87a54bd2fe7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5f8b642675eb2483b0b73ef1431bc874.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-2cc05928ab031c4724c3a7832413fcdc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-5f8b642675eb2483b0b73ef1431bc874.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -360,12 +360,6 @@ div.csl-indent {
  <span class="menu-text">Acknowledgments</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../author.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">About the Author</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
@@ -448,6 +442,12 @@ div.csl-indent {
   <div class="sidebar-item-container"> 
   <a href="../../data/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
   </div>
 </li>
     </ul>
@@ -931,7 +931,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- 1. margin notes fold to ⊕ on narrow screens
   var n = 0;
   document.querySelectorAll('main .column-margin').forEach(function (note) {
-    if (note.querySelector('.ul-widget, figure, .quarto-float')) return;   // widget captions stay as they are
+    // widget captions and margin figures stay open (a <ul-…> tag: its script, and so its class, comes later)
+    if (note.querySelector('.ul-widget, figure, .quarto-float') || /<ul-/i.test(note.innerHTML)) return;
     var id = 'mn-' + (++n), host = note.previousElementSibling;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'mn-toggle'; btn.textContent = '⊕';
