@@ -25,3 +25,5 @@ Animates only while something moves (a flip, the fulcrum settling, a run, the ba
 
 ## In the book
 `::: {#wid-lawful-coin}` in Ch1 §5, with the caption from the pinned draft.
+
+Restyled 2026-12-27 to the house look: the expected range is the orange shade with grey edges; earlier runs are grey; numbers in sans; the chart is shorter, so the widget fits a laptop screen.

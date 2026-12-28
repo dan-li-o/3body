@@ -22,7 +22,6 @@ book:
     - index.qmd
     - intro.qmd
     - acknowledgments.qmd
-    - author.qmd
 
     - part: "Part I - When Laws Fail"
       chapters: 
@@ -43,6 +42,7 @@ book:
         - chapters/part3/ch9_strategies-for-uncertainty.qmd
 
     - data/references.qmd
+    - author.qmd
   site-url: https://dan-li-o.github.io/3body
   favicon: assets/icons/favicon.svg
   image: assets/social-card.png

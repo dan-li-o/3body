@@ -44,8 +44,8 @@ class LawfulCoin extends ULWidget {
     this.random = rng(this.num('seed', Date.now() % 1e9));
     const invite = el('p', { className: 'ul-invite', textContent: this.t('invite') });
     const frag = document.createDocumentFragment();
-    this.top = createStage(frag, { aspect: '3 / 1', phoneAspect: '2 / 1', label: this.t('label') });
-    this.bottom = createStage(frag, { aspect: '16 / 10', phoneAspect: '1 / 1', label: '' });
+    this.top = createStage(frag, { aspect: '10 / 3', phoneAspect: '2 / 1', label: this.t('label') });
+    this.bottom = createStage(frag, { aspect: '2 / 1', phoneAspect: '1 / 1', label: '' });
     this.key = el('div', { className: 'ul-key' });
     el('span', { className: 'ul-key-inner', textContent: this.t('inner') }, this.key);
     el('span', { className: 'ul-key-outer', textContent: this.t('outer') }, this.key);
@@ -148,7 +148,7 @@ class LawfulCoin extends ULWidget {
     const f = (this.fx - axis.v0) / (axis.v1 - axis.v0);   // where the fulcrum is now: the pointer follows it
     drawStrip(this.bottom.ctx, c, this.bottom.w, this.bottom.h, {
       axis, xMax: this.zoom.x, mean: 0.5, valueName: this.t('share'), countName: this.t('coinsAxis'),
-      traces: [...this.old.map((d) => ({ data: d, alpha: 0.25 })), { data: spinning ? this.trace.slice(0, -2) : this.trace, alpha: 0.85 }],
+      traces: [...this.old.map((d) => ({ data: d, alpha: 0.5, old: true })), { data: spinning ? this.trace.slice(0, -2) : this.trace, alpha: 0.85 }],
       pen: this.N && !spinning ? { n: this.N, f: this.share } : null,
       pointer: this.N && !spinning ? f : null,
       bands: this.bands ? (n) => ({ inner: band(n, 1), outer: band(n, 2) }) : null,

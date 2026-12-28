@@ -6,7 +6,7 @@ import { valueAxis, drawStrip, drawGuide } from '../core/strip.js';
 import { flip, band, balancePoint } from '../engines/coins.js';
 import { drawBalance } from './draw.js';
 
-const W = 800, TOP = W / 3, BOTTOM = W * 10 / 16;      // same proportions as the widget's two stages
+const W = 800, TOP = W * 3 / 10, BOTTOM = W / 2;      // same proportions as the widget's two stages
 export const size = { width: W, height: TOP + BOTTOM };
 
 export function drawPoster(ctx, c) {

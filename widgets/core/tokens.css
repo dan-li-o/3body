@@ -73,6 +73,7 @@ body.quarto-dark .ul-poster-light, body:not(.quarto-dark) .ul-poster-dark { disp
   color: var(--ul-ink); background: transparent; white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--ul-ink) 32%, transparent); border-radius: 4px; cursor: pointer;
   -webkit-tap-highlight-color: transparent; transition: border-color .15s, background-color .15s; }
+@media (max-width: 380px) { .ul-btn { padding: 0 .7rem; } .ul-controls { gap: .4rem; } }   /* three buttons in one row at 360 px */
 .ul-btn:hover { border-color: var(--ul-ink); }
 .ul-btn:active { background: color-mix(in srgb, var(--ul-ink) 8%, transparent); }
 .ul-btn:disabled { color: var(--ul-grey); border-color: var(--ul-rule); cursor: default; }
@@ -81,6 +82,7 @@ body.quarto-dark .ul-poster-light, body:not(.quarto-dark) .ul-poster-dark { disp
 .ul-btn > span { grid-area: 1 / 1; }
 .ul-btn-room { visibility: hidden; }
 .ul-btn-quiet { border-color: transparent; color: var(--ul-grey); font-weight: 400; padding: 0 .6rem; }
+@media (max-width: 380px) { .ul-btn-quiet { padding: 0 .4rem; } .ul-controls-quiet { margin-right: -.4rem; } }
 .ul-btn-quiet:hover { border-color: transparent; color: var(--ul-ink); text-decoration: underline; text-underline-offset: .25em; }
 .ul-controls-quiet { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; margin-right: -.6rem; }
 .ul-btn[hidden] { display: none; }
@@ -88,9 +90,9 @@ body.quarto-dark .ul-poster-light, body:not(.quarto-dark) .ul-poster-dark { disp
 @media (prefers-reduced-motion: reduce) { .ul-btn { transition: none; } }
 .ul-readout { font-family: var(--ul-sans); font-size: .9rem; color: var(--ul-grey); font-variant-numeric: tabular-nums; }
 
-/* Key for shaded bands on a chart (strip.js): small sans, swatches in the ghost colour. */
+/* Key for shaded bands on a chart (strip.js): small sans, swatches in the accent shade (a region of possibilities). */
 .ul-key { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .2rem 0 0 14%; font-family: var(--ul-sans); font-size: .7rem; color: var(--ul-grey); }
 .ul-key[hidden] { visibility: hidden; }   /* keeps its room: the controls below never move */
 .ul-key span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: .4rem; vertical-align: -1px; }
-.ul-key-inner::before { background: color-mix(in srgb, var(--ul-ghost) 40%, var(--ul-paper)); }
-.ul-key-outer::before { background: color-mix(in srgb, var(--ul-ghost) 22%, var(--ul-paper)); }
+.ul-key-inner::before { background: color-mix(in srgb, var(--ul-accent) 26%, var(--ul-paper)); }
+.ul-key-outer::before { background: color-mix(in srgb, var(--ul-accent) 10%, var(--ul-paper)); }

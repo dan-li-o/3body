@@ -1,4 +1,4 @@
-// The strip chart shared by Ch1's §5 widgets (The Lawful Coin, The Pressure Gauge).
+// The strip chart shared by The Lawful Coin and Wu's Cobalt (Ch1).
 //
 // Grammar (widgets/design.md): an instrument on top whose accent part slides
 // left and right; below it a chart on the SAME horizontal scale. The value
@@ -8,7 +8,8 @@
 // Values are passed normalised: 0 at the left end of the scale, 1 at the right.
 // Pure drawing on a 2D canvas context; no DOM, no state except Zoom.
 
-export const SERIF = '"EB Garamond", Garamond, Georgia, serif';
+import { SERIF, SANS, SHADE, name as pictureName } from './labels.js';
+export { SERIF };
 
 // The shared horizontal scale. Same numbers for the instrument and the chart,
 // so their marks line up exactly (both stages are the same width).
@@ -37,14 +38,13 @@ export class Zoom {
 
 // Draw the chart.
 //   axis      valueAxis(...)               xMax   count at the bottom of the chart
-//   traces    [{ data: [n, f, n, f, …], alpha }]   earlier runs faint, the current one strong
+//   traces    [{ data: [n, f, n, f, …], alpha, old }]   earlier runs grey and faint, the current one in the accent
 //   pen       { n, f } or null             pointer  f or null (marker on the top edge)
 //   mean      f of the ghost reference line
 //   bands     (n) => ({ inner: [lo, hi], outer: [lo, hi] })  or null;  bandFade 0..1
-//   valueName / countName / meanLabel      words for the axes
-//   ticks     [[f, label], …] marks above the chart (for an instrument without its own scale)
+//   valueName  the record's name, at its top left;  countName / meanLabel   words for the axes
 export function drawStrip(ctx, c, w, h, o) {
-  const { axis: { V }, xMax } = o, top = 26, bottom = h - 34;
+  const { axis: { V }, xMax } = o, top = 26, bottom = h - 26;
   const Y = (n) => top + (n - 1) / Math.max(1, xMax - 1) * (bottom - top);
   const P = (n, f) => [V(f), Y(n)];
 
@@ -52,8 +52,8 @@ export function drawStrip(ctx, c, w, h, o) {
   const ns = []; for (let i = 0; i <= 240; i++) ns.push(Math.max(1, xMax * (i / 240) ** 2));   // dense where bands change fast
   const edge = (k, e) => ns.map((n) => P(n, o.bands(n)[k][e]));
   if (o.bands && o.bandFade > 0) {
-    for (const [k, a] of [['outer', 0.22], ['inner', 0.4]]) {
-      ctx.fillStyle = c.ghost; ctx.globalAlpha = a * o.bandFade; ctx.beginPath();
+    for (const [k, a] of [['outer', SHADE * 0.6], ['inner', SHADE]]) {
+      ctx.fillStyle = c.accent; ctx.globalAlpha = a * o.bandFade; ctx.beginPath();
       [...edge(k, 1), ...edge(k, 0).reverse()].forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q)));
       ctx.closePath(); ctx.fill();
     }
@@ -66,23 +66,22 @@ export function drawStrip(ctx, c, w, h, o) {
   ctx.strokeStyle = c.ghost; ctx.lineWidth = 1.25; ctx.beginPath();
   ctx.moveTo(V(o.mean), top); ctx.lineTo(V(o.mean), bottom); ctx.stroke();
 
-  ctx.font = `italic 15px ${SERIF}`; ctx.fillStyle = c.grey;
-  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  // numbers in sans, words in italic, as in every figure
+  ctx.fillStyle = c.grey; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `13px ${SANS}`;
   const lx = V(1) + 10;
   ctx.fillText('1', lx, top);
   ctx.fillText(Math.round(xMax / 2).toLocaleString('en'), lx, (top + bottom) / 2);
   ctx.fillText(Math.round(xMax).toLocaleString('en'), lx, bottom);
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'right'; ctx.fillText(o.countName, w - 2, bottom + 22); ctx.textAlign = 'left';
-  ctx.fillText(`${o.valueName} →`, V(0), h - 6);
-  if (o.meanLabel) { ctx.textAlign = 'center'; ctx.fillText(o.meanLabel, V(o.mean), top - 10); }
-  if (o.ticks) { ctx.textAlign = 'center'; for (const [f, t] of o.ticks) ctx.fillText(t, V(f), top - 15); }
+  ctx.font = `italic 15px ${SERIF}`; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(o.countName, Math.min(lx, w - ctx.measureText(o.countName).width - 1), bottom + 18);   // never off a narrow phone
+  if (o.meanLabel) { ctx.textAlign = 'center'; ctx.fillText(o.meanLabel, V(o.mean), bottom + 18); }
+  pictureName(ctx, c, o.valueName);
 
   // the record
   ctx.save(); ctx.beginPath(); ctx.rect(V(0) - 4, top - 2, V(1) - V(0) + 8, bottom - top + 4); ctx.clip();
   for (const tr of o.traces) {
     const d = tr.data; if (d.length < 4) continue;
-    ctx.strokeStyle = c.accent; ctx.globalAlpha = tr.alpha; ctx.lineWidth = 1.25; ctx.lineJoin = 'round'; ctx.beginPath();
+    ctx.strokeStyle = tr.old ? c.ghost : c.accent; ctx.globalAlpha = tr.alpha; ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.beginPath();
     for (let i = 0; i < d.length; i += 2) { const q = P(d[i], d[i + 1]); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }
     ctx.stroke();
   }
@@ -92,9 +91,11 @@ export function drawStrip(ctx, c, w, h, o) {
 
   if (o.bands && o.bandFade > 0) {
     ctx.lineWidth = 1;
-    for (const [k, col] of [['inner', c.grey], ['outer', c.ghost]]) for (const e of [0, 1]) {
-      ctx.strokeStyle = col; ctx.beginPath(); edge(k, e).forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.stroke();
+    ctx.globalAlpha = 0.8 * o.bandFade;
+    for (const k of ['inner', 'outer']) for (const e of [0, 1]) {
+      ctx.strokeStyle = k === 'inner' ? c.grey : c.ghost;   // grey, so they show over the accent record ctx.beginPath(); edge(k, e).forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
   }
   // the pointer: on the chart's top edge, under the instrument's accent part
   if (o.pointer != null) {

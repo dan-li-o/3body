@@ -1,4 +1,4 @@
-# The ghost hunt (Ch1 §7 "The Ghost Particle", Widget 1.6): spec as built
+# The ghost hunt (Ch1 §7 "The Ghost Particle", Widget 1.5): spec as built
 
 **Status:** built 2026-11-24. `<ul-ghost-hunt>` on the shared core. From the widgets-project test page (2026-11-23/24); layout approved by Dan ("The timeline looks fine"), phone fold at Dan's request ("make it more compact or hide it unless user click to expand"). Placed beside the sentence it supports: "for twenty-six years, no one could see the thief."
 
@@ -30,3 +30,5 @@ The conservation law was saved by a bet, not a measurement. Drawn to scale, the 
 - A widget (numbered, poster, gallery) rather than a plain figure, so it follows the house standard and folds on phones.
 - No status line: the card under the plate does that job, and keeps its height so nothing jumps.
 - Photos only where the licence is clear; the CERN-held Pauli letter is linked, not shown.
+
+Restyled 2026-12-27: no dividing rule; the gap's label is ink (orange italics now mean a hint).

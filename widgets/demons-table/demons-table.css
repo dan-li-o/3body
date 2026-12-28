@@ -1,0 +1,37 @@
+/* The Demon's Table. The only figure that leaves its frame, and the only one not in the house look: on purpose (spec.md). */
+ul-demons-table .ul-stage { overflow: visible; }
+.ul-demon-leap { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: 5; }
+.ul-stage canvas.ul-demon-leap { inset: auto 0 0 0; height: var(--leap, 140%); }
+ul-demons-table .ul-btn[aria-disabled="true"] { opacity: .38; cursor: default; }
+.ul-demon-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.demon-reset { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.demon-reset:focus-visible { outline: 2px solid var(--ul-accent); outline-offset: 2px; }
+
+/* pretend error boxes: an old, invented computer */
+.ul-demon-boxes { position: fixed; inset: 0; z-index: 3000; pointer-events: none; font: 14px/1.35 Tahoma, Verdana, 'DejaVu Sans', sans-serif; color: #000; }
+.ul-demon-box { position: absolute; width: min(330px, 82vw); background: #c3c7cb; border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: 1px 1px 0 #000, 6px 8px 18px rgba(0,0,0,.28); pointer-events: auto; user-select: none; -webkit-user-select: none; animation: ul-demon-pop .09s steps(2) both; }
+@keyframes ul-demon-pop { from { transform: scale(.6); opacity: 0; } }
+.ul-demon-bar { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 3px 0 8px; margin: 2px; color: #fff; font-weight: 700; font-size: 13px; background: linear-gradient(90deg, #00007b, #1084d0); cursor: move; touch-action: none; }
+.ul-demon-box button { font: inherit; color: #000; background: #c3c7cb; border: 2px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; cursor: pointer; padding: 0; }
+.ul-demon-box button:active { border-color: #404040 #fff #fff #404040; }
+.ul-demon-box button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.ul-demon-bar button { width: 24px; height: 21px; line-height: 14px; font-weight: 700; position: relative; }
+.ul-demon-bar button::after { content: ""; position: absolute; inset: -11px; }
+.ul-demon-msg { display: flex; gap: 14px; align-items: center; padding: 14px 14px 10px; min-height: 52px; }
+.ul-demon-msg svg { flex: none; }
+.ul-demon-acts { display: flex; justify-content: center; gap: 10px; padding: 2px 10px 12px; }
+.ul-demon-acts button { min-width: 88px; min-height: 36px; padding: 0 12px; }
+.ul-demon-boxes.frozen .ul-demon-box { pointer-events: none; filter: grayscale(1); }
+
+/* the number: over the page, not in the figure */
+.ul-demon-dim { position: fixed; inset: 0; z-index: 2900; pointer-events: none; opacity: 0; transition: opacity 1.1s; background: radial-gradient(ellipse at center, rgba(6,10,12,.66), rgba(2,4,5,.95) 78%); -webkit-backdrop-filter: blur(1.6px); backdrop-filter: blur(1.6px); }
+.ul-demon-count { position: fixed; inset: 0; z-index: 2950; pointer-events: none; display: grid; place-items: center; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: min(36vw, 52vh); line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+.ul-demon-count > span { grid-area: 1 / 1; color: rgba(222,255,242,.96); text-shadow: 0 0 .05em rgba(120,255,215,.95), 0 0 .2em rgba(60,225,180,.6), 0 0 .6em rgba(40,200,160,.35); filter: blur(.008em); transition: color 5s, text-shadow 5s; }
+.ul-demon-count > span.on { animation: ul-demon-in .3s ease-out both; }
+.ul-demon-count > span.off { animation: ul-demon-out .8s ease-out both; }
+@keyframes ul-demon-in { from { opacity: 0; } }
+@keyframes ul-demon-out { to { opacity: 0; filter: blur(.05em); } }
+.ul-demon-count.ghost > span { color: rgba(0,120,92,.15); text-shadow: 0 0 .12em rgba(0,150,115,.13); }
+body.quarto-dark .ul-demon-count.ghost > span { color: rgba(170,255,226,.115); text-shadow: 0 0 .12em rgba(120,255,215,.15); }
+@media (prefers-reduced-motion: reduce) { .ul-demon-box, .ul-demon-count > span { animation: none !important; transition: none; } .ul-demon-count > span.off { display: none; } }
+@media print { .ul-demon-boxes, .ul-demon-dim, .ul-demon-count { display: none; } }

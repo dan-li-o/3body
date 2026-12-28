@@ -5,7 +5,7 @@ description: "Why do the laws of physics hold everywhere and always? A pool tabl
 
 Yang Dong was a physicist. A string theorist. And she killed herself.
 
-Her note was only one line long:
+Her note was only a few lines long. All the evidence, it said, points to a single conclusion:
 
 > Physics has never existed, and will never exist.
 
@@ -17,9 +17,9 @@ When Wang asked, Yang's partner, the physicist Ding Yi, did not answer with word
 
 ## The Pool Table {#sec-pool-table}
 
-Physicists have always loved colliding balls. Newton pictured light as a stream of tiny particles. Maxwell showed that Saturn's rings must be made of countless small bodies rather than a solid sheet.^[@maxwell1859stability.] Einstein explained the jittering of pollen grains in water, Brownian motion, as the work of invisible molecules knocking into them.^[@einstein1905motion.] And billiards have filled physics textbooks since the nineteenth century. Ding Yi continued the tradition.
+Physicists have always loved colliding balls. Newton pictured light as a stream of tiny particles. Maxwell showed that Saturn's rings must be made of countless small bodies rather than a solid sheet.^[@maxwell1859stability.] Einstein explained Brownian motion, the jittering of tiny specks in water, as the work of invisible molecules knocking into them.^[@einstein1905motion.] And billiards have filled physics textbooks since the nineteenth century. Ding Yi continued the tradition.
 
-He placed the ball at one end of the table and struck it with the cue at a fixed angle and force. It hit the cushions and rebounded, just as expected. Then he placed the ball somewhere else and struck it again, with the same angle and the same force. The ball traced the same pattern. He did it again. And again.
+He set up an easy shot and asked Wang to sink the black ball. Wang struck, and it dropped into the pocket, just as expected. Then the two men pushed the heavy table across the room, set up the same shot, and Wang struck again. The black ball dropped again. They moved the table once more. And again.
 
 Five times. Five experiments.
 
@@ -37,22 +37,18 @@ Imagine a sixth strike. You already know how it will go. That boredom is the sig
 
 Boredom is what science hopes for. Run an experiment again, get the same answer, and you have learned something that will still be true tomorrow.
 
-Philosophers have a name for this hope: [the uniformity of nature]{.term}. David Hume put it plainly in the eighteenth century: the future will resemble the past; "the course of nature continues always uniformly the same."^[Hume never named the principle himself. In the *Treatise* he writes that reasoning from experience "would proceed upon that principle that instances, of which we have had no experience, must resemble those, of which we have had experience, and that the course of nature continues always uniformly the same" [@hume2000treatise]. Philosophers later called it the Uniformity Principle or the Principle of the Uniformity of Nature. See @henderson2018problem [].]
+Philosophers have a name for this hope: [the uniformity of nature]{.term}. David Hume, who would become its most famous doubter, put it plainly in the eighteenth century: the future will resemble the past; "the course of nature continues always uniformly the same."^[Hume never named the principle himself. In the *Treatise* he writes that reasoning from experience "would proceed upon that principle that instances, of which we have had no experience, must resemble those, of which we have had experience, and that the course of nature continues always uniformly the same" [@hume2000treatise]. Philosophers later called it the Uniformity Principle or the Principle of the Uniformity of Nature. See @henderson2018problem [].]
 
-Hardly anyone doubted it. Aristotle sorted nature's motions because he believed they had regular causes. In China, Xunzi wrote 天行有常: "the heavens move with constancy."^[Another translation: "There is a constancy to the activities of Heaven" [@xunzi2015xunzi, p. 175].] Galileo, Kepler, and Newton assumed, or at least eagerly hoped, that their laws held everywhere, on Earth and in the sky.^[Galileo's last book, *Two New Sciences* [-@galilei1914discourses], treats the motion of all falling bodies by one mathematics. Kepler states that his third law holds for "any two planets" [-@kepler2021harmonies]. Newton, in the preface to the *Principia*, hoped to "derive the rest of the phænomena of nature by the same kind of reasoning from mechanical principles" [-@newton1846principia].]
+Before Hume, hardly anyone doubted it. Aristotle sorted nature's motions because he believed they had regular causes. In China, Xunzi wrote 天行有常: "the heavens move with constancy."^[Another translation: "There is a constancy to the activities of Heaven" [@xunzi2015xunzi, p. 175].] Galileo, Kepler, and Newton assumed, or at least eagerly hoped, that their laws held everywhere, on Earth and in the sky.^[Galileo's last book, *Two New Sciences* [-@galilei1914discourses], treats the motion of all falling bodies by one mathematics. Kepler states that his third law holds for "any two planets" [-@kepler2021harmonies]. Newton, in the preface to the *Principia*, hoped to "derive the rest of the phænomena of nature by the same kind of reasoning from mechanical principles" [-@newton1846principia].]
 
-This trust is what keeps us from superstition. If the world follows patterns, we are not at the mercy of whimsical gods. And this is what makes science possible. Once we believe in order rather than caprice, experiments are expected to repeat, results can be shared, and knowledge can pile up, one finding on top of another.^[It is hard, perhaps impossible, to date this naturalistic turn. Most histories start Western science with the natural philosophy of ancient Greece, if not Egypt and Mesopotamia; see @lindberg2010beginnings [] or @mcclellan2015science []. Nor did the turn remove God from science; see @harrison2019science [].]
+This trust keeps us from superstition. If the world follows patterns, we are not at the mercy of whimsical gods. It also makes science possible. Once we believe in order rather than caprice, experiments are expected to repeat, results can be shared, and knowledge can pile up, one finding on top of another.^[It is hard, perhaps impossible, to date this naturalistic turn. Most histories start Western science with the natural philosophy of ancient Greece, if not Egypt and Mesopotamia; see @lindberg2010beginnings [] or @mcclellan2015science []. Nor did the turn remove God from science; see @harrison2019science [].]
 
-::: {.column-margin}
-Why did people stop pleasing the gods and start predicting nature? That turn, in ancient Greece and ancient China alike, is the story of Chapter 4.
-:::
+What would the world look like without a belief in the uniformity of nature? To understand it, we would have to record everything in one big lookup table. Every experiment would be unique. It would happen only once. Strike the ball here, write down what happened. Strike it there, write down something else. Row after row, and no row would tell you anything about the next.
 
-What would the world look like to us without a belief in the uniformity of nature? To understand it, we would have to record everything: to make a big lookup table. Every experiment would be unique, and would happen only once. Strike the ball here, write down what happened. Strike it there, write down something else. Row after row, and no row tells you anything about the next.
-
-However big the lookup table, and however dedicated our efforts, it will not help us understand the future, or any part of the past we did not record. A recorded experiment happened only in the past. If we do not assume it will happen again, then whatever happened in the past does not matter. A lookup table is worth keeping only if you expect to look things up again. Even a record of the past is a bet on the future.
+However big the table grows, it tells us nothing about the future, or about any part of the past that we did not record. So why keep it at all? A lookup table is worth keeping only if you expect to look things up again. Even a record of the past is a bet on the future.
 
 ::: {.column-margin}
-Data-driven AI rests on the same assumption: the uniformity of nature, or invariance. A model that only memorizes its training examples is a gigantic lookup table, useless on any case it has not seen. Learning means generalizing, and generalizing means betting on invariance. More in Chapter 3.
+A machine that only memorizes its examples is a gigantic lookup table, useless on any case it has not seen. To learn is to bet that something carries over. But what, exactly? That is the puzzle of Chapter 3.
 :::
 
 This is why Ding Yi was only half joking:
@@ -62,110 +58,100 @@ This is why Ding Yi was only half joking:
 Everything science knows rides on it. But can anyone prove it? Hume tried. What he found is the subject of the next chapter. For now, a question to carry with you: is the uniformity of nature a discovery, a bet, or something else?^[Philosophers still disagree. Mill treated it as an empirical truth; Russell as a postulate we cannot do without. See @Salmon1953-SALTUO [].]
 
 ::: {.column-margin}
-"The eternal mystery of the world is its comprehensibility… The fact that it is comprehensible is a miracle." ---Albert Einstein, 1936^[@einstein1936physics. The line usually quoted, "The most incomprehensible thing about the universe is that it is comprehensible," is a paraphrase.]
+"The eternal mystery of the world is its comprehensibility... The fact that it is comprehensible is a miracle." ---Albert Einstein, 1936^[@einstein1936physics. The line usually quoted, "The most incomprehensible thing about the universe is that it is comprehensible," is a paraphrase.]
 :::
 
 ## Many Knobs, One Number {#sec-many-knobs}
 
-Physicists do not spend their lives striking the same ball the same way over and over again. Real experiments are messy. The felt is worn in places. The ball spins. The air moves. The cushions are a little soft. Real experiments are also varied on purpose, to rule out [confounding variables]{.term}. Each of these is a knob, and every knob can change what happens.
+Physicists do not spend their lives striking the same ball the same way, over and over again. Real experiments are messy. The felt is worn in places. The ball spins. The air moves. The cushions are a little soft. And much is varied on purpose, to rule out [confounding variables]{.term}. Each of these is a knob, and every knob can change what happens.
 
 ::: {.column-margin}
 The [controlled experiment]{.term} is the holy grail of scientific method. Turn one knob, hold all the others fixed, and see whether the result changes. If it does, that knob made the difference. John Stuart Mill called this the *method of difference*.^[@mill1843system, Book III, ch. 8.] A confounding variable is a knob you forgot to hold fixed: it turns along with the one you are testing, and takes the credit for its effect.
 :::
 
-And yet, beneath the clutter, the pursuit is the same: change the knobs, keep the laws. Look for the one thing that does not turn when everything else does. Start with something you can hold.
+And yet, beneath the clutter, the pursuit is the same: change the knobs, keep the laws. Look for the one thing that stays put when everything else turns. Such a thing is called an [invariant]{.term}. Start with one you can hold in your hands.
 
 Put an ice cube in a jar, screw the lid on tight, and weigh it. Leave the jar in the sun. The ice melts, the water sloshes, the glass fogs. Weigh it again. Same number. The ice is gone, but nothing was lost. It only changed form.
 
 That is what scientists mean by [conservation]{.term}. Not that nothing changes, but that something is kept while everything else changes. Mass is the easy case: you can put it on a scale.
 
 ::: {.column-margin}
-The lid matters. Leave the jar open and some water escapes as vapor, and the scale drops. Conservation holds for a [closed system]{.term}: nothing gets in, nothing gets out. If something seems to vanish, first ask where it went. Remember that question; it returns in @sec-ghost-particle.
+The lid matters. Leave the jar open and some water escapes as vapor, and the scale drops. Conservation holds for a [closed system]{.term}: nothing gets in, nothing gets out. If something seems to vanish, first ask where it went. Remember that question; it returns in "[The Ghost Particle](#sec-ghost-particle)."
 :::
 
-Energy is harder, because no scale can weigh it. Think of it as the ability to make something happen: to move a ball, to warm a room, to make a sound. It comes in many forms, and it can turn from one into another. What it never does is appear from nothing or vanish into nothing.
+Energy is harder, because no scale can weigh it. Many of my students in New York had never taken a physics class, so let me go slowly here, as I would with them. Think of it as the ability to make something happen: to move a ball, to warm a room, to make a sound. It comes in many forms, and it can turn from one into another. What it never does is appear from nothing or vanish into nothing.
 
-Back to the pool table. The cue gives the ball energy of motion. As the ball rolls, the felt slows it down. The motion is not lost. It turns into a little warmth in the felt and the cushions, and a little sound: the click against the cushion. Rough felt or smooth, lively cushions or dead ones: the path is different every time. Add up the motion, the warmth, and the sound, and the total is always what the cue put in.
+Back to the pool table. The cue gives the ball energy of motion. As the ball rolls, the felt slows it down. The motion is not lost. It turns into a little warmth in the felt and the cushions, and a little sound: the click against the cushion. Rough felt or smooth, lively cushions or dead ones: the path is different every time. But add up the motion, the warmth, and the sound, and the total is always what the cue put in.
+
+In the 1840s, James Joule measured the exchange: a falling weight that stirs a tub of water warms it by an amount you can predict.^[Joule first used a paddle wheel in 1845 and 1847, and gave his definitive measurements in @joule1850mechanical.] Motion and heat are two forms of one thing.
 
 ::: {.column-margin}
-In the 1840s, James Joule showed that motion and heat are two forms of one thing: a falling weight that stirs a tub of water warms it by an amount you can predict.^[Joule first used a paddle wheel in 1845 and 1847, and gave his definitive measurements in @joule1850mechanical.]
+Energy is not the only thing kept. In every collision on the table, [momentum]{.term}---roughly, how hard something is to stop---is kept too. We meet it again in "[Three Names, One Hope](#sec-three-names)."
 :::
 
-::: {.column-margin}
-Energy is not the only thing kept. In every collision on the table, [momentum]{.term}---roughly, how hard something is to stop---is kept too. We meet it again in @sec-three-names.
-:::
+You already trust this law. Calories in, calories out: no one expects to lose weight while eating more cheeseburgers. But the law can also surprise you. The best bicycle helmets are built to break. An unbreakable one would pass the energy of the blow to the rider's skull; a crushable one takes the blow itself. A cracked helmet has done exactly what it is supposed to do.
 
-You already trust this law. Calories in, calories out: no one expects to lose weight while eating more cheeseburgers. But this law sometimes gives a counterintuitive result: the best bicycle helmets are built to break. The unbreakable ones pass the energy of the blow to the rider's skull; the crushable ones absorb the shock and break. A cracked helmet has done exactly what it is supposed to do. Tall buildings obey the same law of conservation, and yet they are designed to sway so that they do not crack. A perfectly rigid tower would take the full force of a gale, with nowhere for the energy to go, and could crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
+Tall buildings obey the same law with the opposite trick: they are designed to sway, so that they do not crack. A tower that sways turns the wind's energy into motion, and dampers inside it turn that motion into a little heat. Energy has to go somewhere, and engineers design where it goes.
 
 ::: {.column-margin}
 A calorie is a unit of energy. The "calorie" on a food label is the energy needed to warm a liter of water by one degree Celsius.
 :::
 
-Start with the ideal table, then add the real one: the felt, the soft cushions. The ball slows, but nothing is lost.
+Now try to break the law. Start with an ideal table, and push the ball. Then make the table real: add the felt, then the soft cushions. The orange line is the total. Can you move it without touching the ball again?^[To feel the trade between height and speed, try PhET's free [*Energy Skate Park*](https://phet.colorado.edu/en/simulations/energy-skate-park) (University of Colorado Boulder). It lets you build a ramp and watch a skater swap one for the other, with friction or without.]
 
 ::: {#wid-break-the-law}
-{{< widget break-the-law alt="A pool table with one ball and a column of energy: motion, warmth in the felt, warmth in the cushions, and an orange total." >}}
+{{< widget break-the-law alt="A pool table with one ball, its track in the felt and dents in the cushions. Below, its energy over time: motion shrinks, warmth grows, and the orange total on top stays flat." >}}
 
-**Try to break the law.** Push the ball, then add felt and soft cushions. Motion turns into warmth; the total does not change unless you push again.
+**Try to Break the Law.** Motion turns into warmth. The total moves only when you push.
 :::
 
 ::: {.column-margin}
 The ideal table, where nothing slows the ball, is Galileo's trick. He imagined a ball on a perfectly smooth, level plane and argued it would roll on forever. No such plane exists. But strip away the friction in your mind and the law shows itself; add the friction back and it is still there, hidden in the warmth. Idealization is not a lie about the world. It is how physics sees through the clutter. More in Chapter 4.^[*Two New Sciences*, the Fourth Day: a body "projected along a horizontal plane without friction" moves "with a motion which is uniform and perpetual, provided the plane has no limits" [@galilei1914discourses, p. 244].]
 :::
 
-::: {.column-margin}
-Want to feel the trade between height and speed? PhET's free [*Energy Skate Park*](https://phet.colorado.edu/en/simulations/energy-skate-park) (University of Colorado Boulder) lets you build a ramp and watch a skater swap one for the other, with friction or without.
-:::
+The ball slows and stops, and the line does not bend. Physics keeps its books this way. However wild the day, with balls ricocheting and particles colliding, the books close clean. Energy in, energy out.
 
-Physics keeps its books this way. However wild the day---balls ricocheting, particles colliding---the books close clean. Energy in, energy out.
-
-::: {.column-margin}
-Why should anything be kept at all? Hold that question. @sec-three-names has an answer, and it comes from Emmy Noether.
-:::
+But why should anything be kept at all? Hold on to that question.
 
 Physics hides its treasures in invariants.
 
 ## The Lawful Coin {#sec-lawful-coin}
 
-A curious reader might object: not all outcomes are replicable the way billiard collisions are. What about random events, like flipping a coin? Where is the invariance there?
+A curious reader might object: not everything repeats the way a billiard shot does. What about random events, like flipping a coin? What stays the same there?
 
 Flip a coin ten times and the results tell you little: seven heads, maybe, or three. But flip it a hundred times, a thousand, and something remarkable happens: the share of heads stops jumping around and settles near one half. Noise gives way to pattern.
 
 Here is a way to see that share. Put the tails on one end of a ruler and the heads on the other, and balance it on your finger. The ruler balances at the share of heads: right in the middle if they are even, nearer the heads end if heads are ahead. It is Archimedes' lever, put to work on chance.
 
-::: {#wid-lawful-coin}
-{{< widget lawful-coin alt="A balance beam with tails on the left pan and heads on the right; an orange fulcrum under the beam at the share of heads; below, a line of the share as coins are added, settling near one half." >}}
+Flip the first few coins yourself. Then press Run, and watch where the beam balances as the coins pile up.
 
-**The lawful coin.** The beam balances at the share of heads: wild with a few coins, steady near one half with thousands, inside bands predicted in advance.
+::: {#wid-lawful-coin}
+{{< widget lawful-coin alt="A balance beam with tails on the left pan and heads on the right, and an orange fulcrum where it balances. Below, an orange line traces the share of heads as coins are added: wild at first, then steady near one half." >}}
+
+**The Lawful Coin.** Wild with a few coins, steady with thousands. The shade was worked out before the first flip.
 :::
 
-Watch where the beam balances as the coins pile up. This is the [law of large numbers]{.term}: the more times you repeat a chancy experiment, the closer the average comes to a fixed value. Jacob Bernoulli, who first proved it, called it his *golden theorem*.^[Published after his death, in *Ars Conjectandi* (*The Art of Conjecturing*) [-@bernoulli2006art].] Casinos thrive on it. Insurance companies rely on it. No single bet can be predicted, and the house still wins.
+This is the [law of large numbers]{.term}: the more times you repeat a chancy experiment, the closer the average comes to a fixed value. Jacob Bernoulli, who first proved it, called it his *golden theorem*.^[Published after his death, in *Ars Conjectandi* (*The Art of Conjecturing*) [-@bernoulli2006art].] Casinos thrive on it. Insurance companies rely on it. No single bet can be predicted, and the house still wins.
 
-But hidden in the proof is an often overlooked clause: every toss must be a fair copy of every other. Your previous toss must not interfere with the next; a toss here or there, today or tomorrow, makes no difference, as if all these tosses were drawn from the same deck. Swap in a bent coin halfway through, or let the coin wear down a little with each toss, and the average has nothing to settle on.
+But hidden in the proof is an often overlooked clause: every toss must be a fair copy of every other. Your previous toss must not interfere with the next, and a toss here or there, today or tomorrow, must make no difference, as if all of them came from one and the same coin. Swap in a bent coin halfway through, or let the coin wear down a little with each toss, and the average has nothing to settle on.
 
 ::: {.column-margin}
-Statisticians call this clause [independent and identically distributed]{.term}, or *i.i.d.* Independent: no toss affects another. Identically distributed: every toss has the same odds.
+Statisticians call this clause [independent and identically distributed]{.term}, or *i.i.d.* Independent: no toss affects another. Identically distributed: every toss has the same odds. We will meet it again in Chapter 3, when we study how machines learn from data.
 :::
 
 This is Hume's principle in disguise: uniformity all over again. Even chance keeps a law only if nature keeps its habits across time and space.
 
-Now trade the pool table for a box of gas. Shrink the balls to molecules, thousands of them, flying in every direction and never slowing down. Make one wall of the box a piston held back by a spring, like the plunger inside a tire gauge. Each molecule that hits the piston knocks it back a little, and the spring pushes it home. With three molecules, the piston jerks: a knock, then nothing, then two knocks at once. With thousands, the knocks become a hum. The piston settles at one spot and only trembles there. No single hit can be predicted. Their sum can.
+Now trade the pool table for a box of gas. Shrink the balls to molecules, thousands of them, flying in every direction and never slowing down. Make one wall of the box a piston held back by a spring, like the plunger inside a tire gauge. Each molecule that hits the piston knocks it back a little, and the spring pushes it home. With three molecules, the piston jerks: a knock, then nothing, then two knocks at once. With thousands, the knocks become a hum. The piston settles at one spot and only trembles there.^[An honest note on the figure. A real piston would barely move; the drawing exaggerates it so you can see the reading. And only 400 of the molecules are drawn. The rest are counted with a tested shortcut: in this model the molecules never meet, so their pushes simply add up.] No single hit can be predicted. Their sum can.
+
+::: {.column-margin}
+{{< widget pressure-gauge alt="A box of gas whose right wall is an orange piston on a spring, drawn twice. With 3 molecules, the shade behind the piston is wide: it jerks. With 10,000, it is a sliver." >}}
+
+Slide from three molecules to ten thousand. The shade marks where the piston has been in the last few seconds.
+:::
 
 That steady push has a name: [pressure]{.term}. The air around you is a box like this, with countless molecules striking every surface they meet, your skin included. No one tracks them one by one. The pressure is steady anyway. It is the law of large numbers, working inside physics.
 
-::: {.column-margin}
-[Temperature]{.term} is the same trick: a measure of how fast the molecules move, on average. Heat the air and the hits get harder, and the push grows.
-:::
-
-::: {#wid-pressure-gauge}
-{{< widget pressure-gauge alt="A box of gas with a piston on a spring; below, a line of the push per molecule as molecules are added, wild at first, then steady." >}}
-
-**The pressure gauge.** Molecules knock on a piston held by a spring: a few give knocks, thousands a steady push, which is pressure. Piston motion exaggerated.
-:::
-
-::: {.column-margin}
-An honest note on the widget. A real piston would barely move; the drawing exaggerates it so you can see the reading. And only 400 of the molecules are drawn. The rest are counted with a tested shortcut: in this model the molecules never meet, so their pushes simply add up.
-:::
+[Temperature]{.term} is the same trick. It measures the average energy of the molecules' motion: the hotter the air, the faster they fly. So the two are connected. Heat the air in a closed box, and the hits get harder and come more often, and the pressure rises.
 
 ::: {.column-margin}
 Hold on to this move: what cannot be predicted one by one can be predicted on average. It returns in Chapter 6, where the weather cannot be forecast a month ahead, but the climate a decade from now can be studied.
@@ -173,58 +159,47 @@ Hold on to this move: what cannot be predicted one by one can be predicted on av
 
 Only when such invariance holds can statistics, probability, and the sciences built on them exist at all. Even in randomness, invariance survives, as long as every toss is a fair copy of the last.
 
-## Three Names, One Bet {#sec-three-names}
+## Three Names, One Hope {#sec-three-names}
 
-Physics is built on a particular type of invariance, called [symmetry]{.term}. We know the idea from everyday life: my left hand mirrors my right. Hold it up to a mirror, and the image is my right hand. That mirroring is the symmetry.
+Physics is built on a particular kind of invariance, called [symmetry]{.term}. We know the idea from everyday life. My left hand mirrors my right: hold it up to a mirror, and the image is a right hand.
 
-Mathematicians make the idea exact. A symmetry of a shape is a move that leaves it looking exactly as it did. Take a square. Turn it a quarter of the way around: still the same square. A half turn, three quarters: the same. Doing nothing at all counts too; it is the dullest symmetry, but a symmetry. Flip it over, left to right, top to bottom, or across either diagonal: the same again. Four turns and four flips. A square has eight symmetries, and no more.^[For the mathematician's definition, see ["Symmetry"](https://encyclopediaofmath.org/wiki/Symmetry) in the *Encyclopedia of Mathematics*: a figure is symmetric when some group of moves maps it onto itself. The square's eight moves form what mathematicians call the dihedral group of order eight.]
+Mathematicians make the idea exact. A symmetry of a shape is a move that leaves it looking exactly as it did. Take a square. Turn it a quarter of the way around: still the same square. A half turn, three quarters: the same. Doing nothing at all counts too; it is the dullest symmetry, but a symmetry. Flip it over, left to right, top to bottom, or across either diagonal: the same again. Turning backward adds nothing new: a quarter turn backward lands the square exactly where three quarters forward does, and a full turn lands where doing nothing does. So, four turns and four flips: a square has eight symmetries, and no more.^[For the mathematician's definition, see ["Symmetry"](https://encyclopediaofmath.org/wiki/Symmetry) in the *Encyclopedia of Mathematics*: a figure is symmetric when some group of moves maps it onto itself. The square's eight moves form what mathematicians call the dihedral group of order eight.]
 
-
-::: {.column-margin}
-Why not count turning backward? A quarter turn backward lands the square exactly where three quarters forward does, so it is not a new move. And a full turn lands where doing nothing does.
-:::
-
-Try harder shapes.
+Now you try, with three other shapes. Turn each one, flip it, and let go. The dashed outline tells you whether it still fits.
 
 ::: {#wid-find-symmetries}
 {{< widget find-symmetries alt="One shape at a time: a flower in a pot, a triangle with equal sides, a circle. Each can be turned and flipped; a dashed outline shows where it started, and a ring around it records every move that fits." >}}
 
-**Find the symmetries.** Turn and flip each shape. The flower fits its outline 2 ways, the triangle 6, the circle endlessly many.
+**Find the Symmetries.** Which moves leave a shape exactly as it was?
 :::
 
-Most shapes allow only jumps: a quarter turn, a flip, a sixth of a turn for a snowflake. Anything in between spoils them. The circle is different. Turn it by any amount, a half, a tenth, a hair, and it is still the same circle. Its symmetry never jumps. Mathematicians call it [continuous]{.term}, and it is the kind that physics cares about.
-
-::: {.column-margin}
-A globe goes further: turn it about any axis, by any amount, and it looks the same.
-:::
+The flower fits two ways and the triangle six. Like most shapes, they allow only jumps: a flip, a third of a turn, a sixth of a turn for a snowflake. Anything in between spoils them. The circle is different. Turn it by any amount, a half, a tenth, a hair, and it is still the same circle. Its symmetry never jumps. A globe goes further: turn it about any axis, by any amount, and it looks the same. Mathematicians call this kind of symmetry [continuous]{.term}, and it is the kind that physics cares about.
 
 Now give the circle a job. Cut it into a table as a smooth, round groove, and set a marble running in it. Give it one push and leave it alone. In an ideal groove, with no friction, the marble goes around and around. Its direction changes every moment, but its pace around the circle never does.
 
 Why not? Because nothing in the marble's world can speed it up or slow it down. For the marble, the groove *is* the world, and that world looks the same at every point along the way. No stretch of the circle is steeper, rougher, or different from any other. So no part of the trip pushes harder than any other part.
 
-Now bend the groove a little: push one short stretch of it outward.
+Flick the marble, and let it go around a few times. Each slice is swept in the same short time, so equal slices mean a steady pace. Then tap the groove to bend it, and watch the slices.
 
 ::: {#wid-groove}
-{{< widget groove alt="A marble running in a circular groove, seen from above, cutting thin slices of pie in equal times. A dashed perfect circle runs along the groove; a bend pushes part of the groove away from it." >}}
+{{< widget groove alt="A marble running in a circular groove, seen from above, cutting thin slices of pie in equal times. A bend pushes part of the groove off a dashed perfect circle. Below, the slices stand side by side: an even row, with a dip for each trip over the bend." >}}
 
-**The groove.** Each slice is swept in the same short time. Equal slices mean a steady pace around, until a bend makes the groove less than a perfect circle.
+**The Groove.** Equal times, equal slices, as long as the groove is a perfect circle.
 :::
 
-With the bend, the groove is no longer a perfect circle, and the marble's world no longer looks the same all the way around. One place is different, and in that place the pace changes. Out on the bend the marble keeps its speed, but it swings wide, so its pace around the center drops; back on the circle it picks up again. The circle's symmetry is gone, and so is the steady pace. Make the groove round again, and both come back together.
+With the bend, the marble's world no longer looks the same all the way around. One place is different, and in that place the pace changes. Out on the bend the marble keeps its speed, but it swings wide, so its pace around the center drops; back on the circle it picks up again. The circle's symmetry is gone, and so is the steady pace. Make the groove round again, and both come back together.
 
-That is the whole pattern in miniature. Where the marble's world looks the same however you turn it, something about the marble's motion is kept. Break the symmetry, and you lose what was kept.
+That is the whole pattern in miniature. When the marble's world looks the same however you turn it, something about the marble's motion is kept. Break the symmetry, and you lose what was kept.
 
 ::: {.column-margin}
-Physicists call what the groove keeps [angular momentum]{.term}: roughly, how much a thing is circling. In a round groove the marble's distance from the center never changes, so keeping its angular momentum means keeping its pace around.^[In general angular momentum is mass times speed times distance from the center, counting only the part of the speed that goes around the center. A skater who pulls in her arms spins faster for this reason: less distance, more pace, the same total. On the bend, the marble's distance grows while its speed stays the same, so its angular momentum changes. [TODO: Appendix A works the groove out properly; write it.]{.todo}]
+Physicists call what the groove keeps [angular momentum]{.term}: roughly, how much a thing is circling. In a round groove the marble's distance from the center never changes, so keeping its angular momentum means keeping its pace around.^[In general angular momentum is mass times speed times distance from the center, counting only the part of the speed that goes around the center. A skater who pulls in her arms spins faster for this reason: less distance, more pace, the same total. On the bend, the marble's distance grows while its speed stays the same, so its angular momentum changes.]
 :::
 
-Now straighten the groove. Make it a perfectly straight line, running on forever in both directions, and give the marble one push. Every stretch of the groove looks like every other, so nothing along the way can speed the marble up or slow it down. It slides on forever, at the same speed, in the same direction.
-
-::: {.column-margin}
-This is Galileo's ideal plane from @sec-many-knobs, and Newton's first law: left alone, a moving thing keeps moving. What the straight groove keeps is *momentum*, roughly the amount of straight-line motion.
-:::
+Now straighten the groove. Make it a perfectly straight line, running on forever in both directions, and give the marble one push. Every stretch of the groove looks like every other, so nothing along the way can speed the marble up or slow it down. It slides on forever, at the same speed, in the same direction. This is Newton's first law: left alone, a moving thing keeps moving in a straight line. Galileo's ideal plane was a step on the way. What the straight groove keeps is *momentum*, roughly the amount of straight-line motion.
 
 Two grooves, two symmetries. The circle looks the same however far you turn along it, and the marble keeps its pace around. The straight line looks the same however far you slide along it, and the marble keeps its speed. Spoil the groove anywhere, with a bend or a bump, and what was kept is lost.
+
+## What Noether Saw {#sec-noether}
 
 But a groove is a thing we carved. Now take it away.
 
@@ -238,154 +213,145 @@ So symmetry in physics is not, in the end, about objects. Objects are lumpy: the
 Physicists have a word for each: space that looks the same in every direction is *isotropic*; space that looks the same at every place is *homogeneous*.
 :::
 
-Add time to the stage, so that what happens today would happen the same way tomorrow, and we are back at the pool table.
-
-This is what Ding Yi was celebrating at the pool table: *the laws of physics are invariant across space and time.* His "great principle" is a claim about symmetry. Not the symmetry of any object, but of the whole world: turn all of it, move all of it, or start all of it a day later, and nothing changes.
+Add time to the stage, so that what happens today would happen the same way tomorrow, and we are back at Ding Yi's table. This is what he was celebrating: *the laws of physics are invariant across space and time.* His "great principle" is a claim about symmetry. Not the symmetry of any object, but of the whole world: turn all of it, move all of it, or start all of it a day later, and nothing changes.
 
 ::: {.column-margin}
-Notice the assumption inside it: that every place, every direction, and every moment is as good as any other, a uniform stage on which things happen. Newton pictured space and time this way. Einstein's space and time can bend, and in an expanding universe, the "same tomorrow as today" no longer holds everywhere. What space and time are, and how much of that is our choice of measures, is the question of Chapter 2.^[For a readable account of why energy is not conserved in an expanding universe, see @carroll2010energy.]
+Notice the assumption inside it: that every place, every direction, and every moment is as good as any other, a uniform stage on which things happen. Newton pictured space and time this way. Einstein's can bend, and then "the same tomorrow as today" no longer holds everywhere at once. What space and time are, and how much of that is our choice of measures, is the question of Chapter 2.^[For a readable account of what becomes of energy when space itself expands, see @carroll2010energy.]
 :::
 
-In 1918, Emmy Noether, a German mathematician lecturing at the University of Göttingen without pay---merely because she was a woman---published a secret mathematical architecture beneath the laws of physics. She proved that, loosely speaking, whenever a physical system behaves the same regardless of where it is, when it is, or how it is oriented, there must exist a law of conservation.^[Hilbert and Felix Klein brought Noether to Göttingen in 1915, and she worked on the problem there for three years. Klein presented her paper to the Göttingen academy on 26 July 1918 [@noether1918invariante]. For years her lectures were advertised under Hilbert's name. "Loosely speaking": the theorem applies to systems whose laws can be written in a particular mathematical form, which covers the fundamental laws of physics but not, for instance, a table with friction treated on its own. The full statement, and the groove worked out properly, are in Appendix A.]
+In 1918, Emmy Noether, a German mathematician lecturing at the University of Göttingen without pay, merely because she was a woman, uncovered a hidden mathematical architecture beneath the laws of physics. She proved that, loosely speaking, whenever a physical system behaves the same regardless of where it is, when it is, or how it is oriented, there must exist a law of conservation.^[Hilbert and Felix Klein brought Noether to Göttingen in 1915 to help with a puzzle about energy in Einstein's new theory, and she worked on it for three years. Chapter 2 tells that story. Klein presented her paper to the Göttingen academy on 26 July 1918 [@noether1918invariante]. For years her lectures were advertised under Hilbert's name. "Loosely speaking": the theorem applies to systems whose laws can be written in a particular mathematical form, which covers the fundamental laws of physics but not, for instance, a table with friction treated on its own.]
 
 ::: {.column-margin}
 Göttingen's faculty debated for years whether a woman could lecture. David Hilbert is said to have answered, "We are a university, not a bathhouse."^[Widely repeated, and possibly apocryphal; it is reported in Auguste Dick's biography [@dick1981emmy, p. 32] and by @lederman2011symmetry []. Read more in *Emmy Noether's Wonderful Theorem* [@neuenschwander2017emmy], *Symmetry and the Beautiful Universe* [@lederman2011symmetry], and the biography *Proving It Her Way* [@RoweKoreuber2020].]
 :::
 
-Every continuous symmetry guarantees a conservation law. The marble's groove was a small version of one of them. Not the objects in the world, but the world itself, the space that things are in, looks the same however it is turned. That is a picture of what the world is like: one view of how it could be. If the picture is right, the circling of things, their angular momentum, is conserved: for spinning planets and skaters alike. And the same logic works for the other ways of moving the whole world:
+Every continuous symmetry guarantees a conservation law. The marble's groove was a small version of one of them. Now take the whole world. Suppose that space itself, and not just this or that thing in it, looks the same however it is turned. That is a picture of what the world is like: one view of how it could be. If the picture is right, the circling of things, their angular momentum, is conserved, for spinning planets and skaters alike. The same logic works for the other ways of moving the whole world:
 
 - The world is the same whichever way it faces → angular momentum is conserved.
-- The world is the same here as twelve inches, or any distance, to the left or right, front or back → momentum, roughly the amount of straight-line motion, is conserved.
-- The world is the same today as tomorrow, or yesterday, or the next nanosecond → energy is conserved.
+- The world is the same here as twelve inches, or any distance, to the left or right, front or back → momentum is conserved.
+- The world is the same now as tomorrow, or yesterday, or any moment in between, however close → energy is conserved.
 
 ::: {.column-margin}
-This answers the question from @sec-many-knobs. When you tried to break the law on the pool table and could not, the reason was this last line. Energy is kept *because* the laws are the same from one moment to the next.
+This answers the question from "[Many Knobs, One Number](#sec-many-knobs)." When you tried to break the law on the pool table and could not, the reason was this last line. Energy is kept *because* the laws are the same from one moment to the next.
 :::
 
-Notice that we have now met the same idea three times. Philosophers call it the uniformity of nature. Statisticians call it the i.i.d. assumption. Physicists call it symmetry, and conservation laws are its fingerprints. But no matter what we call it, it is about finding something that does not change throughout time or throughout space, so that what we learn here and now will also apply elsewhere and in the future. Three names, one bet.
+Notice that we have now met the same hope three times. Philosophers state it in its broadest form: the uniformity of nature. Statisticians have their own version, the i.i.d. assumption. Physicists have theirs, symmetry, and conservation laws are its fingerprints. But no matter what we call it, it is about finding something that does not change across time or across space, so that what we learn here and now will also apply elsewhere and in the future. Keep an eye on the word "same." It looks like the plainest word of all. It is not, and it will come back in the next two chapters.
 
-And Noether's theorem cuts both ways. A continuous symmetry guarantees a conservation law, so if a conservation law ever failed, a symmetry would have failed with it. Either we left something out of the count, some push or pull we never thought to count, or the world itself is not the same everywhere, in every direction, at every moment. If it is the second, then the stage we have been standing on all along was an assumption.
+Three names, one hope.
+
+And Noether's theorem cuts both ways. A continuous symmetry guarantees a conservation law. So if a conservation law ever seemed to fail, there would be only two ways out. Either we left something out of the count, some push or pull we never thought of. Or a symmetry has failed, too, and the world itself is not the same everywhere, in every direction, at every moment. If it is the second, then the stage we have been standing on all along was an assumption.
 
 What if it is?
 
-
 ## The Ghost Particle {#sec-ghost-particle}
 
-Now, imagine you are a particle detective on a cosmic crime scene. When a radioactive nucleus undergoes [beta decay]{.term}, a neutron turns into a proton and emits an electron, much as firewood turns into ash and warmth. Burn a log, and if you could weigh and measure everything left, the ash, the smoke, the heat, nothing would be missing. The nucleus should be the same. It always gives up the same amount of energy, so every electron should fly out with the same energy.
+Imagine you are a particle detective at a cosmic crime scene. When a radioactive nucleus undergoes [beta decay]{.term}, a neutron turns into a proton and emits an electron, much as firewood turns into ash and warmth. Burn a log, and if you could weigh and measure everything left, the ash, the smoke, the heat, nothing would be missing. The same should be true of the nucleus. It always gives up the same amount of energy, so every electron should fly out with the same energy.
 
 ::: {.column-margin}
 Only an analogy: burning rearranges atoms, while decay changes the particles themselves. What carries over is the bookkeeping. Before and after must balance.
 :::
 
-Yet in this crime scene, something does not add up. The emitted electrons do not carry the expected amount of energy. They come out with a spread, some fast, some slow, nearly all of them short of the total, as if the cake is cut and served but the calories are lost. And when physicists later checked, some momentum was missing too. What do you conclude?^[The spread was first reported by James Chadwick in 1914 [@chadwick1914intensitatsverteilung] and settled in 1927 by Charles Ellis and William Wooster, who caught all the heat from decaying radium E [@ellis1927average]. The missing momentum was measured only later, from the recoil of the decaying nucleus: roughly by Alexander Leipunski in 1936 [@leipunski1936determination], then decay by decay, in a cloud chamber, by H. R. Crane and J. Halpern in 1938--39 [@crane1939further].]
+Yet at this crime scene, something does not add up. The emitted electrons do not carry the expected amount of energy. They come out with a spread, some fast, some slow, nearly all of them short of the total, as if the cake had been cut and served but some of the calories were lost. And when physicists later checked, some momentum was missing too. What do you conclude?^[The spread was first reported by James Chadwick in 1914 [@chadwick1914intensitatsverteilung] and settled in 1927 by Charles Ellis and William Wooster, who caught all the heat from decaying radium E [@ellis1927average]. The missing momentum was measured only later, from the recoil of the decaying nucleus: roughly by Alexander Leipunski in 1936 [@leipunski1936determination], then decay by decay, in a cloud chamber, by H. R. Crane and J. Halpern in 1938--39 [@crane1939further].]
 
-This was a profound crisis for physicists in the 1920s and 1930s, and it is exactly the fork at the end of the last section. By Noether's theorem, one of two things must be true. One possibility is that, somehow, for beta decay, the continuous symmetries of space and time do not hold. The stage itself is not the same from one moment to the next, at least down here, inside the atom. Niels Bohr was ready to consider it: perhaps energy was kept only on average.^[Bohr floated the idea around 1929–30, among other places in his Faraday Lecture to the Chemical Society in 1930, printed two years later [@bohr1932faraday].] The other possibility is that something is missing.
-
-::: {.column-margin}
-For beta decay alone, space and time could be discrete, forming a kind of lattice, as if particles are jumping on an infinite chessboard from one grid to another. A chessboard has no in-between: you can move a whole square, but not a hair. The smooth symmetry is gone, and with it the conservation law that Noether guarantees.
-:::
-
-The second was Wolfgang Pauli's proposal in 1930: an unknown particle carries away the missing energy and momentum, like a thief who had made off with some of the loot.
-
-But the second possibility is equally mysterious. To have gone unseen, the thief had to slip past everything. This unknown particle would have to escape detection, meaning that it almost never interacts with an electron or a nucleus that it meets. Like a ghost, it could pass through the entire Earth.
-
-Pauli knew how this sounded. He did not publish it. He put it in a letter to colleagues gathered at a meeting in Tübingen, addressed to the "radioactive ladies and gentlemen," and called it a "desperate remedy."^[The letter is dated 4 December 1930; Pauli called his particle a "neutron." The original is in the Pauli Archive at CERN; an English translation is widely reprinted. He first spoke of the idea in public in June 1931, at a meeting in Pasadena, and it first appeared in print in the discussion after Heisenberg's report at the 1933 Solvay conference, published in 1934. See @brown1978idea [], which includes an English translation of the letter.] To a friend, he is said to have confessed that he had done a terrible thing: he had proposed a particle that could never be detected.^[The friend is usually named as the astronomer Walter Baade; the remark is reported secondhand, not in Pauli's letters. @zee2015fearful [p. 36] tells it. [TODO (Dan): check Zee p. 36 at the desk; the earliest printed source for the Baade story is still unknown.]{.todo}] Pauli was among the boldest physicists alive. That he called his own idea desperate shows how much was at stake. Giving up a symmetry of space and time was unthinkable; inventing an invisible particle was barely better. Physicists do not just use their symmetries as working assumptions. They believe in them, the way Yang Dong and the physicists of the novel believed in their physics, with what Ding Yi calls "almost religious faith."^[@liu2016three [p. 71].]
-
-For a quarter century, the ghost particle remained a phantom. By then it had a name, [neutrino]{.term}, Italian for "little neutral one." Neutrinos, ghostlike as they are, do leave traces. There is a very small, but non-zero chance that one strikes a nucleus. So the detectives became ghost hunters. They piled an enormous number of nuclei in front of a stream of neutrinos, and waited, listening for the faintest creak of the floorboards in a vast haunted house. In 1956, beside a nuclear reactor in South Carolina, Clyde Cowan and Frederick Reines heard it. Pauli had been wrong about one thing: his ghost could be caught.^[@cowan1956detection.]
+This was a profound crisis for physicists in the 1920s and 1930s, and it is exactly the fork at the end of the last section. By Noether's theorem, one of two things must be true. Either, somehow, for beta decay, the continuous symmetries of space and time do not hold. The stage itself is not the same from one moment to the next, at least down here, inside the atom. Niels Bohr was ready to consider it: perhaps energy was kept only on average.^[Bohr floated the idea around 1929--30, among other places in his Faraday Lecture to the Chemical Society in 1930, printed two years later [@bohr1932faraday].] Or something is missing.
 
 ::: {.column-margin}
-The name is Enrico Fermi's, who built Pauli's guess into a working theory of beta decay in 1933–34. The reactor was at the Savannah River Plant, near Aiken.
+What would such a world look like? Perhaps space and time are not smooth but come in steps, like the squares of an infinite chessboard, with particles jumping from one square to the next. A chessboard has no in-between: you can move a whole square, but not a hair. The smooth symmetry is gone, and with it Noether's guarantee.^[Physicists have taken the idea seriously. In a letter to Bohr in 1930, Werner Heisenberg sketched a "lattice world," with space divided into tiny cells. He was after other puzzles of the day, Bohr did not like it, and Heisenberg never published it; see @carazza1995heisenberg. A lattice still has a symmetry, the jump by a whole square, and something weaker than ordinary momentum survives with it.]
 :::
 
-Noether's theorem, and with it the architecture of physics---symmetry---was saved. And the rescue became a habit. Today, when a particle collision comes up short on energy, physicists do not doubt the conservation laws. They go looking for a new particle. As the Nobel laureate Leon Lederman and the theoretical physicist Christopher Hill put it, their "faith, or should we say confidence" in the symmetries of space and time "would, at this point, be very hard to shake."^[@lederman2011symmetry [p. 109].]
+The second was Wolfgang Pauli's proposal in 1930: an unknown particle carries away the missing energy and momentum, like a thief who has made off with some of the loot.
 
-Notice what saved the law. Not a measurement: for twenty-six years, no one could see the thief. What saved it was the bet. Physicists trusted the symmetry of the stage more than their own count, and they invented a ghost to keep it.
+But Pauli's way out was just as mysterious. To have gone unseen, the thief must slip past everything, almost never touching the electrons and nuclei it meets. Like a ghost, it could pass through the entire Earth.
+
+Pauli knew how this sounded. He did not publish it. He put it in a letter to colleagues gathered at a meeting in Tübingen, addressed to the "radioactive ladies and gentlemen," and called it a "desperate remedy."^[The letter is dated 4 December 1930; Pauli called his particle a "neutron." The original is in the Pauli Archive at CERN; an English translation is widely reprinted. He first spoke of the idea in public in June 1931, at a meeting in Pasadena, and it first appeared in print in the discussion after Heisenberg's report at the 1933 Solvay conference, published in 1934. See @brown1978idea [], which includes an English translation of the letter.] To a friend, he is said to have confessed that he had done a terrible thing: he had proposed a particle that could never be detected.^[The friend is usually named as the astronomer Walter Baade. The remark is secondhand; I know of no record of it from Pauli himself. @zee2015fearful [p. 36] tells the story.] Pauli was among the boldest physicists alive. That he called his own idea desperate shows how much was at stake. Giving up a symmetry of space and time was almost unthinkable; inventing an invisible particle was barely better. Physicists do not just use their symmetries as working assumptions. They believe in them, the way Yang Dong and the physicists of the novel believed in their physics, with what Ding Yi calls "almost religious faith."^[@liu2016three [p. 71].]
+
+For a quarter century, the ghost particle remained a phantom. By then it had a name, [neutrino]{.term}, Italian for "little neutral one."^[The name came out of Enrico Fermi's group in Rome. Edoardo Amaldi, a young member of the group, is said to have coined it as a joke; Fermi took it up and made it stick [@amaldi1984discovery]. Fermi also built Pauli's guess into a working theory of beta decay in 1933--34.] Neutrinos, ghostlike as they are, do leave traces. Once in a very long while, one strikes a nucleus. So the detectives became ghost hunters. They piled an enormous number of nuclei in front of a stream of neutrinos, and waited, listening for the faintest creak of the floorboards in a vast haunted house. In 1956, beside a nuclear reactor in South Carolina, Clyde Cowan and Frederick Reines heard it. Pauli had been wrong about one thing: his ghost could be caught.^[@cowan1956detection. The reactor was at the Savannah River Plant, near Aiken. For the whole story, from Pauli's letter to today's detectors, see [*The History of the Neutrino*](https://neutrino-history.in2p3.fr/).]
+
+The conservation laws were saved, and with them the symmetries, the architecture of physics. And the rescue became a habit. Today, when a particle collision comes up short on energy, physicists do not doubt the conservation laws. They go looking for a new particle. As the Nobel laureate Leon Lederman and the theoretical physicist Christopher Hill put it, their "faith, or should we say confidence" in the symmetries of space and time "would, at this point, be very hard to shake."^[@lederman2011symmetry [p. 109].]
+
+But notice what had kept the law alive until then. Not a measurement: for twenty-six years, no one could see the thief.^[Photographs in the timeline: Los Alamos National Laboratory. They are not covered by this book's license; they are reproduced under the Laboratory's [notice](https://www.lanl.gov/misc/copyright.html), which reads: "Unless otherwise indicated, this information has been authored by an employee or employees of the Triad National Security, LLC, operator of the Los Alamos National Laboratory with the U.S. Department of Energy. The U.S. Government has rights to use, reproduce, and distribute this information. The public may copy and use this information without charge, provided that this Notice and any statement of authorship are reproduced on all copies. Neither the Government nor Triad makes any warranty, express or implied, or assumes any liability or responsibility for the use of this information."] It was the bet. Physicists trusted the symmetry of the stage more than their own count, and they invented a ghost to keep it.
 
 ::: {#wid-ghost-hunt}
 {{< widget ghost-hunt alt="A timeline from 1910 to 1960, drawn to scale. The beta-decay puzzle (1914, 1927), Bohr and Pauli around 1930, Fermi in 1933–34, then a long empty stretch until the hunt and the detection in 1953–56." >}}
 
-**The ghost hunt.** Drawn to scale: Pauli proposed the particle in 1930, and for twenty-six years no one saw it.
+**The Ghost Hunt.** Drawn to scale: the empty stretch is how long physicists held their bet.
 :::
 
-::: {.column-margin}
-For the whole story, from Pauli's letter to today's detectors, see *[The History of the Neutrino](https://neutrino-history.in2p3.fr/)*.
-
-Photographs in the timeline: Los Alamos National Laboratory. They are not covered by this book's license; they are reproduced under the Laboratory's [notice](https://www.lanl.gov/misc/copyright.html), which reads: "Unless otherwise indicated, this information has been authored by an employee or employees of the Triad National Security, LLC, operator of the Los Alamos National Laboratory with the U.S. Department of Energy. The U.S. Government has rights to use, reproduce, and distribute this information. The public may copy and use this information without charge, provided that this Notice and any statement of authorship are reproduced on all copies. Neither the Government nor Triad makes any warranty, express or implied, or assumes any liability or responsibility for the use of this information."
-:::
-
-Even one bet on a ghost is hard to make. Yang Dong's world is crueler. In the novel, no experiment repeats, not even as a statistical pattern. We won our bet. We do not live in her world. Or do we?
-
+Even one bet on a ghost is hard to make. Yang Dong's world is crueler. In the novel, no experiment at the accelerators repeats, not even as a statistical pattern. We won our bet. We do not live in her world. Or do we?
 
 ## Through the Looking-Glass {#sec-looking-glass}
 
 Alice, who adventured in Wonderland, once again steps across the threshold. This time, she climbs through a looking-glass, a mirror. The world in the mirror should look the same, only reversed. The left hand becomes right, the teacup is still a teacup, the chessboard is still a chessboard. The rules stay the same.
 
-Now watch Ding Yi's strikes on the pool table, but through a mirror. Nothing in the mirror looks out of place. After all, the laws of physics stay invariant across space and time. Surely the same holds for a mirrored galaxy.
+Now watch that game of pool again, but through a mirror. Nothing in the mirror looks out of place. The laws of physics stay the same across space and time. Surely they stay the same in a mirror, too.
 
 This is the promise of [parity]{.term} in physics: flip the world as a mirror does, and the laws still hold. Whatever happens, its mirror image could happen too. Nature has no favorite hand.
 
-Notice what kind of symmetry this is. Unlike a turn or a slide, a mirror flip cannot be done a little at a time. You have already seen this in @sec-three-names. There is no half of a mirror image. In other words, parity is [discrete]{.term}.
+Notice what kind of symmetry this is. Unlike a turn or a slide, a mirror flip cannot be done a little at a time. You have already seen this in "[Three Names, One Hope](#sec-three-names)." There is no such thing as half a mirror image. In other words, parity is [discrete]{.term}.
 
 So Noether's theorem cannot guarantee a conservation law for it. Yet physicists believed in it, because every time they looked, it held. For decades, they assumed parity was as absolute as the other symmetries. It seemed too obvious to doubt.
 
 But then came a puzzle that cracked the mirror.
 
-In the early 1950s, physicists ran into a riddle. If a thing walks like a duck and quacks like a duck, it must be a duck. But when two identical ducks lay eggs, one always lays two; the other always lays three. And by the rules of thumb of duck genetics, as everyone knew them, a duck that lays in pairs and a duck that lays in threes cannot be the same kind of duck. Either these are two entirely different ducks, or there is something wrong with our assumed rules in duck genetics.
+In the early 1950s, physicists ran into a riddle. If a thing walks like a duck and quacks like a duck, it must be a duck. But here were two ducks, identical in every way, except that one always laid two eggs and the other always laid three. And by the rules of duck genetics, as everyone knew them, a duck that lays in pairs and a duck that lays in threes cannot be the same kind of duck. Either these were two entirely different ducks, or something was wrong with the rules of duck genetics.
 
-The ducks were two subatomic particles, the tau and the theta. They matched in every way physicists could measure: same mass, same charge, same lifetime. Like most subatomic particles, they do not last. After about a hundred-millionth of a second, each one falls apart on its own into lighter particles. Physicists call this [decay]{.term}; the beta decay of @sec-ghost-particle was one case. In physics the duck does not survive laying: it vanishes, and only the eggs are left. The eggs here are lighter particles called *pions*. The theta left two. The tau left three.
+The ducks were two subatomic particles, the tau and the theta. They matched in every way physicists could measure: same mass, same charge, same lifetime. Like most subatomic particles, they do not last. After about a hundred-millionth of a second, each one falls apart on its own into lighter particles. Physicists call this [decay]{.term}; the beta decay of "[The Ghost Particle](#sec-ghost-particle)" was one case. In physics the duck does not survive laying: it vanishes, and only the eggs are left. The eggs here are lighter particles called *pions*. The theta left two. The tau left three.
 
-Every particle carries a mirror label, plus or minus: does it come back unchanged, or flipped, when every point in space is swapped for its opposite? If nature has no favorite hand, the label cannot change when a particle decays, so you can read the parent's label off its eggs. Two pions read plus. Three read minus. So the theta was plus, the tau was minus, and one particle cannot be both.
-
-::: {.column-margin}
-Physicists call this flip **P**, for parity: swap left and right, up and down, front and back, all at once. Time is left alone; flipping time is a different test, and we meet it in the next section.
-:::
+Every particle carries a mirror label, plus or minus: does it come back unchanged, or flipped, when every point in space is swapped for its opposite? Physicists call this flip **P**, for parity: left and right, up and down, front and back, all swapped at once, while time is left alone. If nature has no favorite hand, the label cannot change when a particle decays, so you can read the parent's label off its eggs. Two pions read plus. Three read minus. So the theta was plus, the tau was minus, and one particle cannot be both.
 
 ::: {.column-margin}
-Why two pions read plus: each pion is minus, and labels multiply. Minus times minus is plus; three minuses make minus. (Appendix A.)
+Why two pions read plus: each pion is minus, and labels multiply. Minus times minus is plus; three minuses make minus.
 :::
 
-Two different ducks, or a broken rule? Few physicists liked either answer. As with Pauli's ghost, they had to choose the lesser evil, and no one could tell which one it was. Yang later compared their situation to a man in a dark room, groping for a way out: he knows there must be a door somewhere, but not in which direction.^[@yang1957law [p. 398].]
+Two different ducks, or a broken rule? Few physicists liked either answer. As with Pauli's ghost, they had to choose the lesser evil, and no one could tell which one it was. The physicist Chen-Ning Yang, who was working on the riddle, later likened their situation to that of a man in a dark room, groping for a way out: he knows there must be a door somewhere, but not in which direction.^[@yang1957law [p. 398].]
 
-In 1956, two young Chinese American physicists, Tsung-Dao Lee and Chen-Ning Yang, took the second option seriously: maybe the rule of thumb was wrong. They went back through the literature on experiments with beta decay and checked: had anyone ever tested the mirror in the [weak force]{.term}, the force behind decays like the tau's and the theta's, and behind the beta decay that sent Pauli looking for his ghost? No one had. The mirror had been tested where atoms and nuclei hold together, and it held there. In the weak force, it had simply been assumed.
+In 1956, Yang and Tsung-Dao Lee, two young physicists from China working in the United States, took the second option seriously: maybe the rule was wrong. They went back through the published experiments on beta decay with one question. Had anyone ever tested the mirror in the [weak force]{.term}? This is the force behind decays like the tau's and the theta's, and behind the beta decay that sent Pauli looking for his ghost. No one had. The mirror had been tested in the forces that hold atoms and nuclei together, and it held there. In the weak force, it had simply been assumed.
 
-Theory is cheap. Experiment is king. Lee and Yang talked to the experimental physicist Chien-Shiung Wu, or Madame Wu, as she is universally known, Lee's colleague at Columbia and the leading expert on beta decay.^[In 1956 Lee was at Columbia and Yang at the Institute for Advanced Study in Princeton [@hudson2001reversal]. Their paper is @lee1956question.]
+Theory is cheap. Experiment is king. Lee and Yang turned to Chien-Shiung Wu, Lee's colleague at Columbia and the leading experimenter on beta decay. Everyone in physics knows her as Madame Wu.^[In 1956 Lee was at Columbia and Yang at the Institute for Advanced Study in Princeton [@hudson2001reversal]. Their paper is @lee1956question.]
 
-Her plan was simple to say and very hard to do. Take cobalt-60, a radioactive cobalt whose nuclei undergo beta decay. Each nucleus spins, like a tiny top. Normally the tops point every which way. Wu cooled the cobalt to a hair above absolute zero, so cold that even atoms are almost frozen still in their crystal. Then she used a strong magnet to line the tops up, all spinning the same way, and the cold kept heat from knocking them out of line. Finally, she counted the electrons: how many flew out of each end of the tops.^[The crystal was cooled to about 0.003 kelvin [@hudson2001reversal], and it stayed cold enough for only a few minutes at a time [@wu1957experimental].]
+Her plan was simple to say and very hard to do. Take cobalt-60, a radioactive cobalt whose nuclei undergo beta decay. Each nucleus spins, like a tiny top. Normally the tops point every which way. Wu cooled the cobalt to a hair above absolute zero, so cold that even atoms are almost frozen still in their crystal. Then she used a magnet to line the tops up, all spinning the same way, and the cold kept heat from knocking them out of line. Finally, she counted the electrons: how many flew out of each end of the tops.^[The crystal was cooled to about 0.003 kelvin [@hudson2001reversal], and it stayed cold enough for only a few minutes at a time [@wu1957experimental].]
 
 Why would that settle anything? Picture one of the spinning tops. Look at it from one end, and it turns counterclockwise. Look from the other end, and the very same spin looks clockwise. So the top has two ends that differ in only one way: the clockwise end and the counterclockwise end. Now hold the experiment up to a mirror that runs along the top, parallel to its axis. The mirror swaps clockwise and counterclockwise, but leaves the two ends where they were. In the mirror, the end that turned counterclockwise now turns clockwise.
 
-So which end should the electrons favor? Neither. The two ends are alike in everything except the way the spin looks from them, and telling them apart means telling clockwise from counterclockwise: left from right. If nature has no favorite hand, it has no reason to send more electrons out of one end than the other. It is the fair coin of @sec-lawful-coin again: heads and tails differ only in their pictures, so neither comes up more often. Count more on one end, and the mirror is showing you an experiment that never happens.
+::: {.column-margin}
+{{< widget one-top alt="A spinning top and its mirror image, turned over. The two now spin the same way, but the top sends its electrons down and the image sends them up." >}}
+
+Suppose our top sends more electrons out of its lower end (only those are drawn). So does its image. Now turn the image over, so that it spins like ours. Its electrons fly up. If the laws were the same in the mirror, both kinds of top would exist, and no end would be special.
+:::
+
+So which end should the electrons favor? Neither. The two ends are alike in everything except the way the spin looks from them, and telling them apart means telling clockwise from counterclockwise: left from right. If nature has no favorite hand, it has no reason to send more electrons out of one end than the other. It is the fair coin of "[The Lawful Coin](#sec-lawful-coin)" again: heads and tails differ only in their pictures, so neither comes up more often. Count more on one end, and the mirror is showing you an experiment that never happens.
+
+Your turn in the cold. Slide the temperature down, switch on the magnet, and catch a few electrons by hand. Then press Run and let the detector count ten thousand. The shade shows where a fair coin would land.
 
 ::: {#wid-wu-cobalt}
-{{< widget wu-cobalt alt="Cobalt nuclei drawn as balls with turning rings, between two detector plates that stand on a scale from 0 to 1; electrons fly left and right, and below, a chart traces the share flying right against the bands a fair coin gives." >}}
+{{< widget wu-cobalt alt="Cobalt nuclei drawn as balls with turning rings, between two detector plates that stand on a scale from 0 to 1; electrons fly left and right. Below, an orange line traces the share flying right, well outside the shade where a fair coin would land." >}}
 
-**Wu's cobalt.** Cool the crystal and line up the nuclei. Catch electrons, or Run: each hit nudges the pointer, and the share settles outside a fair coin's bands.
+**Wu's Cobalt.** The shade is what a fair coin would do.
 :::
 
 ::: {.column-margin}
-Getting this right was hard. Wu's team spent about six months building the apparatus, and each run lasted only as long as the crystal stayed cold. Then it warmed, and they had to cool it again, run after run, just as in the widget. As it warmed, the lopsidedness faded with the nuclei's alignment: the check that it came from the lined-up spins, not from the apparatus.^[Wu et al. (1957): the asymmetry disappeared "with that of gamma anisotropy", warm-up about six minutes; six-month work-up: NIST SP 958. See @wu1957experimental; @hudson2001reversal.]
+Getting this right was hard. Wu's team spent about six months getting it to work, and each run lasted only as long as the crystal stayed cold. Then it warmed, and they had to cool it again, run after run, just as in the widget. As it warmed, the lopsidedness faded with the nuclei's alignment: the check that it came from the lined-up spins, not from the apparatus.^[Wu et al. (1957): the asymmetry disappeared "with that of gamma anisotropy", warm-up about six minutes; six-month work-up: NIST SP 958. See @wu1957experimental; @hudson2001reversal.]
 :::
 
-If parity were sacred, the count would be even. It was not. In January 1957, Wu and her collaborators announced that more electrons flew out of one end than the other, run after run; when they turned the magnet round, the lopsidedness turned with it. At the same time a team at Columbia, among them Leon Lederman, found the same lopsidedness with a different particle; the two papers appeared side by side.^[@wu1957experimental; @garwin1957observations. Both papers were received on 15 January 1957 and printed one after the other in the same issue of *Physical Review*.] In the weak force, at least, nature can tell left from right.
+If parity were sacred, the count would be even, inside the shade. It was not. In January 1957, Wu and her collaborators announced that more electrons flew out of one end than the other, run after run. When they turned the magnet round, the lopsidedness turned with it. At the same time, a team at Columbia, among them Leon Lederman, found the same kind of lopsidedness with a different particle. The two papers appeared side by side.^[@wu1957experimental; @garwin1957observations. Both papers were received on 15 January 1957 and printed one after the other in the same issue of *Physical Review*.] In the weak force, at least, nature can tell left from right.
 
 ::: {.column-margin}
 A mirror flip is a jump, like the square's flips, not a continuous move. So Noether's theorem says nothing about it, and when Wu's experiment showed that nature can tell left from right, no conservation law of Noether's kind was broken. That made it no less of a shock.
 :::
 
-And a shock it was. On 17 January 1957, before Wu's results reached him, Pauli wrote to Victor Weisskopf: "I don't believe that the Lord is a weak left-hander, and I am ready to bet a very high sum that the experiment will give a symmetric angular distribution of electrons."^[Letter to Weisskopf, 17 January 1957, as quoted in "The Weak Force: From Fermi to Feynman," arXiv:0911.0058, §2.6; see also APS News, October 2022, "October 1956: Lee and Yang Crack the Mirror of Parity." The handwritten original is in the Pauli Archive at CERN.] Soon after, he wrote in a letter, "Now after the first shock is over, I begin to collect myself. Yes, it was very dramatic."^[@Myneni1984ParityViolation] Feynman had bet his fellow physicist Norman Ramsey fifty dollars to one that parity would hold. He paid up.^[@franklin2005easy. The odds: APS News, October 2022, "October 1956: Lee and Yang Crack the Mirror of Parity," quoting Franklin.]
+And a shock it was. On 17 January 1957, before Wu's results reached him, Pauli wrote to Victor Weisskopf: "I don't believe that the Lord is a weak left-hander, and I am ready to bet a very high sum that the experiment will give a symmetric angular distribution of electrons."^[Letter to Weisskopf, 17 January 1957, as quoted in "The Weak Force: From Fermi to Feynman," arXiv:0911.0058, §2.6; see also APS News, October 2022, "October 1956: Lee and Yang Crack the Mirror of Parity." The handwritten original is in the Pauli Archive at CERN.] Soon after, he wrote to Weisskopf again: "Now after the first shock is over, I begin to collect myself. Yes, it was very dramatic."^[Quoted in @Myneni1984ParityViolation.] Feynman had bet his fellow physicist Norman Ramsey fifty dollars to one that parity would hold. He paid up.^[@franklin2005easy. The odds: APS News, October 2022, "October 1956: Lee and Yang Crack the Mirror of Parity," quoting Franklin.]
 
 ::: {.column-margin}
 Lee and Yang received the Nobel Prize that same year, 1957, just over a year after their paper appeared. Wu, whose experiment made the case, was not included.
 :::
 
-This discovery was disturbing philosophically. Physicist A. Zee later made it clear:
+The discovery was philosophically disturbing. The physicist A. Zee explains why:
 
 > The crucial idea which came to Lee and Yang is that Nature may respect parity in many of her laws, but not in the laws governing the weak interaction between particles. Imagine that one of the fundamental principles of our legal system, that the accused is presumed innocent until proven otherwise, is decreed to hold only for certain crimes, while for other crimes the opposite is to be the case. Just as judicial philosophers would surely cringe at this notion, physicists find Nature's selective violation of parity rather discomforting philosophically.^[*Fearful Symmetry* [@zee2015fearful, p. 29].]
 
 Set this beside the ghost particle. When beta decay seemed to lose energy, physicists could save the law by adding something to the count. Here there was nothing to add. Every electron was there, measured and accounted for; they simply favored one end. No ghost could fix that. The bet had lost, in plain view, in the one place no one had thought to look.
 
-Yet the mirror cracked the same way every time Wu ran it. Each decay was random; the lopsidedness was lawful.
-
+Yet the mirror cracked the same way every time Wu ran the experiment. Each decay was random; the lopsidedness was lawful.
 
 ## Beyond the Mirror: CP, T, and CPT {#sec-beyond-mirror}
 
@@ -393,52 +359,56 @@ Alice's looking-glass was one mirror. Physicists have three, and each reflects a
 
 The second flips charge. Every particle has a twin with the opposite electric charge, its antiparticle. The electron's twin is the positron. Swap every particle for its twin, and you have a mirror between matter and antimatter. Physicists call it C, for charge. In the weak force, it cracked too.^[The second of the two 1957 papers already says so in its title: "the failure of conservation of parity and charge conjugation" [@garwin1957observations].]
 
-Parity was gone, but physicists clung to hope. Maybe if you combined the two mirrors, flipping space and swapping matter for antimatter at once---CP---the universe would be restored. A mirrored world of antiparticles should behave like ours.
+Parity was gone, but physicists clung to hope. Maybe if you combined the two mirrors, flipping space and swapping matter for antimatter at once, balance would be restored. Physicists call this double mirror CP. A mirrored world of antiparticles should behave like ours.
 
-Until it was not.
+Until it did not.
 
-In 1964, James Cronin and Val Fitch found that neutral kaons---particles flickering between matter and antimatter---sometimes decayed in ways forbidden by CP symmetry.^[@christenson1964evidence.] Kaons were cousins of the ducks of the last section: the tau and the theta turned out to be one particle, a charged kaon. Not often. Just rarely enough to unsettle faith. CP, too, was broken. This won them the Nobel Prize in 1980.
+The news came from a cousin of the ducks. The tau and the theta had turned out to be one particle after all, now called the charged kaon, and it has neutral relatives. In 1964, James Cronin and Val Fitch found that neutral kaons, particles that flicker between matter and antimatter, sometimes decay in a way that CP symmetry forbids.^[@christenson1964evidence.] Not often, about twice in a thousand. But often enough to unsettle faith. CP, too, was broken. The finding won them the Nobel Prize in 1980.
 
-The third mirror flips time. Imagine a movie of particles colliding---play it backward. That is T, for time. For most forces, the reversed movie looks physically possible. If CP fails, then by the structure of physics, time reversal must fail too. In the weak interaction, once in a rare while, the backward movie shows something that never happens.
+The third mirror flips time. Film particles colliding, and play the movie backward. That is T, for time. For most forces, the reversed movie looks physically possible.
 
-And yet, there is one last covenant: CPT symmetry, all three mirrors at once. If you flip left and right, swap matter for antimatter, and reverse the arrow of time all at once, the world plays fair again. This is not just a guess; it is a theorem. As long as physics obeys the basic assumptions of relativity and quantum fields, CPT cannot fail. And in every experiment so far, CPT holds.
+And yet there is one last covenant: CPT symmetry, all three mirrors at once. Flip left and right, swap matter for antimatter, and reverse the arrow of time, and the world plays fair again. This is not just a guess; it is a theorem. As long as physics obeys the basic assumptions of relativity and quantum fields, CPT cannot fail. And in every experiment so far, CPT holds.
 
-So at certain levels the laws hold, and at certain levels they do not. But holding or breaking is still repeatable. Wu's cobalt electrons always favor the end opposite the spin. Kaons always betray CP at the same tiny fraction. The mirror lies, but it lies consistently. The breaking of a symmetry is itself a law that holds.
+This last covenant has a price. If all three mirrors together must give the world back unchanged, then one of them cannot crack alone. Think of plus and minus again. The three mirrors at once must read plus. When CP read minus, in those rare kaon decays, T had to read minus too, because only minus times minus makes plus. So time's mirror had to be cracked as well, in just the way that makes up for the other two. For decades, physicists had little more than the theorem's word for it. Then, in 2012, an experiment in California caught the crack directly: certain particles change from one state into another more often than they change back. Once in a rare while, in the weak force, the backward movie shows something that does not happen as often as the forward one.^[@lees2012observation. An earlier experiment, at CERN in 1998, had seen a similar imbalance in kaons, but physicists disagreed about whether it could separate T from CP. The plus and minus signs here are a shorthand for the logic, not a calculation.]
 
-Remember the three names: uniformity of nature, the fair-copy clause of the lawful coin, symmetry. Each was a bet that something stays the same across space and time. Physics lost some of those bets. Yet the invariance of the variances is still a kind of invariance. The bet still pays, one level up.
+So some mirrors hold, and some crack. But whether they hold or crack, they do it repeatably. Wu's cobalt electrons always favor the end opposite the spin. Kaons always betray CP at the same tiny fraction. The mirror lies, but it lies consistently. The breaking of a symmetry is itself a law that holds.
+
+Remember the three names: uniformity of nature, the fair-copy clause of the lawful coin, symmetry. Behind each is the same hope, that something stays the same across space and time. Physicists turned the hope into bets: that the mirror holds, that the double mirror holds. They lost both. Yet a crack that never varies is itself an invariant. The hope survives, one level up.
 
 So physics in our world has not broken the way it broke for Yang Dong. In our world, the mirrors crack but do not shatter.
 
-::: {.todo}
-TODO, §9 (2026-11-26). Why CP failing means T fails too (the CPT theorem), and the theorem's assumptions, go to Appendix A.
-:::
-
 ## The Demon's Table {#sec-demons-table}
 
-"I still don't understand what you're getting at," Wang asked. How is the pool table relevant to Yang's suicide?
+"I still don't understand what you're getting at," Wang said. How is the pool table relevant to Yang Dong's suicide?
 
-Ding lit a cigarette. "Imagine another set of results. The first time, the white ball drove the black ball into the pocket. The second time, the black ball bounced away. The third time, the black ball flew onto the ceiling. The fourth time, the black ball shot around the room like a frightened sparrow, finally taking refuge in your jacket pocket. The fifth time, the black ball flew away at nearly the speed of light, breaking the edge of the pool table, shooting through the wall, and leaving the Earth and Solar system, just like Asimov once described. What would you think then?"
+Ding lit a cigarette. "Imagine another set of results. The first time, the white ball drove the black ball into the pocket. The second time, the black ball bounced away. The third time, the black ball flew onto the ceiling. The fourth time, the black ball shot around the room like a frightened sparrow, finally taking refuge in your jacket pocket. The fifth time, the black ball flew away at nearly the speed of light, breaking the edge of the pool table, shooting through the wall, and leaving the Earth and Solar system, just like Asimov once described. What would you think then?"^[@liu2016three [p. 70].]
 
-Indeed, a demon's pool table. After a long silence, Ding explained that physicists' expensive "pool tables"---high-energy particle accelerators---constructed on different continents, have been consistently failing to yield the same results with the same experimental setup.
+Indeed, a demon's pool table. After a long silence, Ding explained. Physicists have expensive pool tables of their own: high-energy particle accelerators, built on different continents. Lately, the same experiment, set up the same way, had stopped giving the same result.
 
-But one could argue: there must be missing variables. Add more knobs, strike thousands upon thousands of times, and count how many times each outcome occurs under each setting of the knobs. If the counts stabilize with enough experiments, and with particular settings of the knobs, like the lawful coin, then we actually have some kind of statistical pattern, or should we say statistical law, similar to the actual history of physics: Wu's cobalt, the kaons. The pool table would look strange, but nonetheless lawful one level up.
+But one could argue that there must be a missing knob. Add more knobs, strike thousands upon thousands of times, and count how often each outcome occurs at each setting. If the counts settle down, like the lawful coin, then we have a pattern after all: a statistical law. That is how it went in the actual history of physics, with Wu's cobalt and with the kaons. The pool table would look strange, but it would be lawful, one level up.
 
 It is probably not that simple.
 
-Wang Miao met something worse. The numbers began to appear in his photographs, and then in his own eyes: a countdown, ticking toward some unknown end. It is weird to see a countdown in places it is not supposed to show up. And a countdown is no lack of pattern. Ten, nine, eight: it is more orderly than any coin. What is wrong is its kind. It is not noise to be averaged. It is a message, out of place, aimed at one man, as if someone were talking to him. It is not something that can be captured by a statistical pattern. It is so beyond human comprehension that a phenomenon like this could exist at all.
+::: {#wid-demons-table}
+{{< widget demons-table alt="A table with one black ball, like the one in Try to Break the Law." >}}
 
-So the question is not whether laws break. In our world they do, and they break the same way every time. Ding Yi's great principle still stands one level up: whether a law holds or breaks is itself the same across space and time. Imagine a world in which the laws do not repeat. But at what level? At the level of single results, our physics already lives there. At the level of statistics, we would still have the lawful coin. At the level where the world answers you back, there is nothing left to count.
+**The Demon's Table.**
+:::
 
-This is where Yang's world begins to differ from ours. We design experiments so they can be replicated. We build theories so they can predict. We subject hypotheses to conditions where they might be falsified. We measure, so results can be compared; we use statistics, so noisy samples yield stable generalizations; we expose findings to peer scrutiny, so knowledge accumulates. All of these methods presuppose that the world itself is stable enough for yesterday's data to apply tomorrow. Even failures to replicate should be invariant. That is what won Lee and Yang the Nobel Prize: Wu's result was replicated by other physicists as well. It withstood the scrutiny of testing, so a negative result was still a positive result in the meta sense. A good scientist like Yang can live with error and with noise; she cannot live with the treachery that makes her methods useless.
+Wang Miao was about to meet something worse. Soon, numbers began to appear in his photographs, and then in his own eyes: a countdown, ticking toward some unknown end. A countdown does not lack a pattern. Ten, nine, eight: it is more orderly than any coin. What is wrong is its kind. It is not noise to be averaged. It is a message, out of place, aimed at one man, as if someone were talking to him. No statistics can capture it, and it is beyond comprehension that it should exist at all.
 
-What Yang Dong saw was against everything that she knew about the natural world. If someone, or something, can write on the particles, then every experiment is a sentence in its hand, and physics was never ours to begin with.
+::: {.column-margin}
+A confession: the table above is run by a program, so it does follow a law. A real demon's table could not be programmed. If the number has followed you down here, [this reset]{.demon-reset} will remove it.
+:::
+
+So the question is not whether laws break. In our world they do, and they break the same way every time. Ding Yi's great principle still stands one level up: whether a law holds or breaks is itself the same across space and time. Now imagine a world in which the laws do not repeat. But at what level? At the level of single results, our physics already lives there. At the level of statistics, we would still have the lawful coin. At the level where the world answers you back, there is nothing left to count.
+
+This is where Yang Dong's world begins to differ from ours. We design experiments so they can be replicated. We build theories so they can predict. We subject hypotheses to conditions where they might be falsified. We measure, so results can be compared; we use statistics, so noisy samples yield stable generalizations; we expose findings to peer scrutiny, so knowledge accumulates. All of these methods take for granted that the world is stable enough for yesterday's data to apply tomorrow. Even a broken law should break the same way for everyone. That is what won Lee and Yang the Nobel Prize: other physicists found what Wu had found. The result withstood the scrutiny of testing, so even the loss of a law was a finding. A good scientist like Yang Dong can live with error and with noise; she cannot live with the treachery that makes her methods useless.
+
+What Yang Dong saw went against everything she knew about the natural world. Physicists in our world have lost bets and kept the hope behind them. Yang Dong lost the hope. If someone, or something, can write on the particles, then every experiment is a sentence in its hand, and physics was never ours to begin with.
 
 > Physics has never existed, and will never exist.
 
 ::: {.reader-links .chapter-end}
 *Want the next chapter when it's finished? [Email me](mailto:danlibp0913@gmail.com?subject=Send%20me%20new%20chapters%20of%20Unlawful%20Laws&body=Please%20add%20me%20to%20the%20list%20for%20new%20chapters.) and I'll send it, about once every three months.*
-:::
-
-::: {.todo}
-TODO, §10 (2026-11-26). Check Ding's speech, including "just like Asimov once described," against the Tor trade paperback (around pp. 69–70) and cite the page.
 :::
