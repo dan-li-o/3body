@@ -1,0 +1,12 @@
+[
+  { "page": "intro.qmd", "out": "preface.png", "style": "text",
+    "label": "Preface", "title": "Trust science with your eyes open",
+    "line": "Believing in science blindly is superstition too." },
+  { "page": "chapters/part1/ch1_physics-never-existed.qmd", "out": "ch1.png", "style": "framed", "widget": "one-top",
+    "label": "Chapter 1", "title": "Physics has never existed" },
+  { "page": "chapters/part1/ch2_induction-at-the-edge.qmd", "out": "ch2.png", "style": "framed", "widget": "reach-the-edge",
+    "label": "Chapter 2", "title": "Induction on edge" },
+  { "page": "author.qmd", "out": "author.png", "style": "text",
+    "label": "About the author", "title": "Dan Li",
+    "line": "A philosopher of science, writing this book in the open." }
+]

@@ -174,6 +174,8 @@ npm test              engine unit tests (no install needed; runs in CI)
 npm run posters       regenerate posters (needs playwright-core and sharp: npm install)
 npm run posters:check fail if a committed poster no longer matches its poster.js
 npm run smoke         browser smoke test + screenshots (same)
+npm run social        each page's social-media preview card, from its widget's poster
+                      (tools/social-cards.json; writes assets/social/, same needs)
 ```
 
 The tools use a headless Chromium. Run `npx playwright-core install chromium`
