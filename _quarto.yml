@@ -12,6 +12,7 @@ resources:
   - css/**
   - assets/**
   - google58f45f5f357148a5.html   # Google Search Console ownership check; keep
+  - w/**                          # share links, one per widget (tools/share-links.mjs)
 
 book:
   title: "Unlawful Laws"

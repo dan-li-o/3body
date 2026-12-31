@@ -176,6 +176,8 @@ npm run posters:check fail if a committed poster no longer matches its poster.js
 npm run smoke         browser smoke test + screenshots (same)
 npm run social        each page's social-media preview card, from its widget's poster
                       (tools/social-cards.json; writes assets/social/, same needs)
+node tools/share-links.mjs  a share link per widget, w/<slug>/, with its own preview
+                      (tools/share-links.json; no install needed)
 ```
 
 The tools use a headless Chromium. Run `npx playwright-core install chromium`
