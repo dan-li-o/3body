@@ -1,6 +1,15 @@
 ---
 title: "Induction on edge"
 description: "Why past patterns can't prove the future: Russell's turkey, Hume's problem, Poincaré's disk and Einstein's clocks, starting from the shooter and the farmer in The Three-Body Problem."
+# Social preview (link cards on Bluesky, X, etc.): its own text and card for this page.
+# Without these, every page would show the book's subtitle. Cards: tools/social-cards.json (npm run social).
+image: /assets/social/ch2.png
+open-graph:
+  description: "A turkey fed every morning, a disk whose rulers shrink toward the edge, clocks flown around the world. We bring the ruler; the world decides what it reads."
+  image-alt: "Unlawful Laws, Chapter 2: Induction on edge. A walker crossing a disk full of shrinking houses, 92% of the way to the rim, while to her the plain stays open and level."
+twitter-card:
+  description: "A turkey fed every morning, a disk whose rulers shrink toward the edge, clocks flown around the world. We bring the ruler; the world decides what it reads."
+  image-alt: "Unlawful Laws, Chapter 2: Induction on edge. A walker crossing a disk full of shrinking houses, 92% of the way to the rim, while to her the plain stays open and level."
 ---
 
 All night long, Wang Miao dreamed of pool balls. They flew in the dark without any pattern. He woke up in a sweat and thought of the shooter hypothesis and the farmer hypothesis, which the members of the Frontiers of Science often discussed. Both are about the fundamental nature of the laws of the universe.

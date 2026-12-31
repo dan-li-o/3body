@@ -1,5 +1,14 @@
 ---
 description: "From the iodized-salt panic after Fukushima to vaccine doubt: why treating science as infallible backfires, and why this book turns to The Three-Body Problem."
+# Social preview (link cards on Bluesky, X, etc.): its own text and card for this page.
+# Without these, every page would show the book's subtitle. Cards: tools/social-cards.json (npm run social).
+image: /assets/social/preface.png
+open-graph:
+  description: "A salt panic after Fukushima, a science talk in Beijing: why blind belief in science and blind belief against it are the same mistake."
+  image-alt: "Unlawful Laws, Preface: Trust science with your eyes open. Believing in science blindly is superstition too."
+twitter-card:
+  description: "A salt panic after Fukushima, a science talk in Beijing: why blind belief in science and blind belief against it are the same mistake."
+  image-alt: "Unlawful Laws, Preface: Trust science with your eyes open. Believing in science blindly is superstition too."
 ---
 
 # Preface {.unnumbered}

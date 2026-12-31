@@ -1,5 +1,14 @@
 ---
 description: "Dan Li is a philosopher of science who works on computational methods in climate science, and the author of Unlawful Laws, an open book on The Three-Body Problem."
+# Social preview (link cards on Bluesky, X, etc.): its own text and card for this page.
+# Without these, every page would show the book's subtitle. Cards: tools/social-cards.json (npm run social).
+image: /assets/social/author.png
+open-graph:
+  description: "Dan Li is a philosopher of science who works on computational methods in climate science. She is writing Unlawful Laws in the open, one chapter at a time."
+  image-alt: "Unlawful Laws, About the author: Dan Li, a philosopher of science, writing this book in the open."
+twitter-card:
+  description: "Dan Li is a philosopher of science who works on computational methods in climate science. She is writing Unlawful Laws in the open, one chapter at a time."
+  image-alt: "Unlawful Laws, About the author: Dan Li, a philosopher of science, writing this book in the open."
 ---
 
 # About the Author {.unnumbered}

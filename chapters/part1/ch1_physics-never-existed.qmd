@@ -1,6 +1,15 @@
 ---
 title: "Physics has never existed"
 description: "Why do the laws of physics hold everywhere and always? A pool table from The Three-Body Problem leads to symmetry, Noether's theorem, Pauli's ghost particle and Chien-Shiung Wu's broken mirror."
+# Social preview (link cards on Bluesky, X, etc.): its own text and card for this page.
+# Without these, every page would show the book's subtitle. Cards: tools/social-cards.json (npm run social).
+image: /assets/social/ch1.png
+open-graph:
+  description: "Yang Dong wrote that physics has never existed. From a pool table to Pauli's ghost particle and Wu's broken mirror: how physicists lose bets on laws without losing physics."
+  image-alt: "Unlawful Laws, Chapter 1: Physics has never existed. A spinning top and its mirror image, turned over: same spin, but the electrons fly out of the other end."
+twitter-card:
+  description: "Yang Dong wrote that physics has never existed. From a pool table to Pauli's ghost particle and Wu's broken mirror: how physicists lose bets on laws without losing physics."
+  image-alt: "Unlawful Laws, Chapter 1: Physics has never existed. A spinning top and its mirror image, turned over: same spin, but the electrons fly out of the other end."
 ---
 
 Yang Dong was a physicist. A string theorist. And she killed herself.

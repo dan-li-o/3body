@@ -8,6 +8,12 @@ description: "A free, interactive book by philosopher Dan Li. It uses Liu Cixin'
 include-in-header:
   - file: theme/book-jsonld.html
   - text: '<meta name="google-site-verification" content="UTRCYhQtEhL3hc3RRPw6Ut5vgN6_o6QtY09mm1ts7uQ" />'   # Google Search Console; keep
+# Social preview (link cards on Bluesky, X, etc.): its own text and card for this page.
+# Without these, every page would show the book's subtitle. Cards: tools/social-cards.json (npm run social).
+open-graph:
+  description: "In Liu Cixin's The Three-Body Problem, the laws of physics stop working. This free, interactive book asks how far that is from our own world, and how to live with it."
+twitter-card:
+  description: "In Liu Cixin's The Three-Body Problem, the laws of physics stop working. This free, interactive book asks how far that is from our own world, and how to live with it."
 ---
 
 # Welcome {.unnumbered}
