@@ -177,7 +177,11 @@ npm run smoke         browser smoke test + screenshots (same)
 npm run social        each page's social-media preview card, from its widget's poster
                       (tools/social-cards.json; writes assets/social/, same needs)
 node tools/share-links.mjs  a share link per widget, w/<slug>/, with its own preview
-                      (tools/share-links.json; no install needed)
+                      (every widget in the book, found by tools/share-list.mjs; captions give the
+                      name and line, tools/share-links.json overrides them; no install needed)
+
+The publish workflow runs both before each render, so a new widget gets its share link and
+card by itself. Running them locally only refreshes the committed copies.
 ```
 
 The tools use a headless Chromium. Run `npx playwright-core install chromium`
