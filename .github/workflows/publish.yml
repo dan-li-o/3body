@@ -31,6 +31,19 @@ jobs:
         if: hashFiles('package.json') != ''
         run: npm test
 
+      # Share links and preview cards (tools/share-list.mjs finds every widget in the book), so a
+      # new widget gets its own link and card with no extra step. Never blocks publishing: if this
+      # fails, the site goes out with the cards and links already committed.
+      - name: Share links and preview cards
+        if: hashFiles('package.json') != ''
+        continue-on-error: true
+        run: |
+          npm ci --no-audit --no-fund
+          node tools/share-links.mjs
+          npm run social
+        env:
+          CHROME: /usr/bin/google-chrome
+
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.11.9

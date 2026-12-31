@@ -1,30 +1,24 @@
-// Write a share link for every widget in tools/share-links.json:
-//   node tools/share-links.mjs        (no install needed)
+// Write a share link for every widget in the book (tools/share-list.mjs finds them):
+//   node tools/share-links.mjs        (no install needed; the publish workflow runs it too)
 // Each link is a tiny page, w/<slug>/index.html (https://dan-li-o.github.io/3body/w/<slug>/),
 // with that widget's own preview (card, title, description) for Bluesky, X and the like,
 // which read one preview per address and ignore the #part that points inside a chapter.
 // A reader who opens it is sent straight on to the widget in its chapter (#<slug>).
-// Cards: assets/social/w/<slug>.png (npm run social). Commit the pages and cards.
+// Cards: assets/social/w/<slug>.png (npm run social). The publish workflow writes both before
+// each render, so a new widget needs nothing; committed copies are for local previews.
 // The pages are copied as they are (resources in _quarto.yml) and stay out of the sitemap and search.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { shareLinks } from './share-list.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = 'https://dan-li-o.github.io/3body';
-const links = JSON.parse(await readFile(join(ROOT, 'tools', 'share-links.json'), 'utf8'));
+const links = await shareLinks();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// The widget's alt text, as written in its page's shortcode.
-async function altFor(page, slug) {
-  const qmd = await readFile(join(ROOT, page.replace(/\.html$/, '.qmd')), 'utf8');
-  const m = qmd.match(new RegExp(`\\{\\{< widget ${slug}\\b[^>]*?alt="([^"]*)"`));
-  if (!m) throw new Error(`${slug}: no {{< widget ${slug} alt="…" >}} in ${page}`);
-  return m[1];
-}
-
 for (const l of links) {
-  const alt = `${l.name}, from Unlawful Laws, ${l.label}: ${await altFor(l.page, l.slug)}`;
-  const target = `../../${l.page}#${l.slug}`, url = `${SITE}/w/${l.slug}/`, img = `${SITE}/assets/social/w/${l.slug}.png`;
+  const alt = `${l.name}, from Unlawful Laws, ${l.label}${l.alt ? `: ${l.alt}` : ''}`;
+  const target = `../../${l.page}#${l.anchor}`, url = `${SITE}/w/${l.slug}/`, img = `${SITE}/assets/social/w/${l.slug}.png`;
   const title = `${l.name} – Unlawful Laws`;
   const html = `<!doctype html>
 <html lang="en">
@@ -70,5 +64,5 @@ for (const l of links) {
 `;
   await mkdir(join(ROOT, 'w', l.slug), { recursive: true });
   await writeFile(join(ROOT, 'w', l.slug, 'index.html'), html);
-  console.log(`wrote /w/${l.slug}/ → ${l.page}#${l.slug}`);
+  console.log(`wrote /w/${l.slug}/ → ${l.page}#${l.anchor}`);
 }

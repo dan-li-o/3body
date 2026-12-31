@@ -1,7 +1,8 @@
 // Draw each page's own social-media preview card (Open Graph / Twitter), 1200 × 630:
 //   npm run social              (every card in tools/social-cards.json)
 //   npm run social -- ch1.png   (one)
-// Also one card per widget share link in tools/share-links.json (assets/social/w/<slug>.png).
+// Also one card per widget share link (tools/share-list.mjs; assets/social/w/<slug>.png).
+// The publish workflow runs this before each render (CHROME=/usr/bin/google-chrome on GitHub).
 // Writes assets/social/<out>. Commit them; the page's front matter points at its card
 // (`image: /assets/social/<out>`). The Welcome page keeps assets/social-card.png (tools/social-card.mjs).
 //
@@ -13,12 +14,13 @@ import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { serve, launch, ROOT } from './browser.mjs';
+import { shareLinks } from './share-list.mjs';
 
 export const SHARE_LINE = 'Run it yourself.';   // under the widget's name on a share-link card
 
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const pages = JSON.parse(await readFile(join(ROOT, 'tools', 'social-cards.json'), 'utf8'));
-const shares = JSON.parse(await readFile(join(ROOT, 'tools', 'share-links.json'), 'utf8')).map((l) => (
+const shares = (await shareLinks()).map((l) => (
   { page: `w/${l.slug}/`, out: `w/${l.slug}.png`, style: 'framed', widget: l.slug, label: l.label, title: l.name, line: SHARE_LINE }));
 const cards = [...pages, ...shares].filter((c) => !only.length || only.includes(c.out));
 await mkdir(join(ROOT, 'assets', 'social', 'w'), { recursive: true });
